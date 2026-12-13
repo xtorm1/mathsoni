@@ -98,7 +98,7 @@ html.cb canvas{filter:url(#cbf)}
 </head>
 <body>
 <div class="wrap">
-<div id="login"><div class="lg">🦉</div><h1>MathSoni</h1><p class="sub">Escolha seu personagem (deslize para ver mais) e digite seu nome.<br>Use só o primeiro nome ou um apelido!</p><div id="avs"></div><input id="nm" maxlength="16" placeholder="Seu nome ou apelido" autocomplete="off"><input id="cl" maxlength="12" placeholder="Turma (opcional) ex.: 7A" autocomplete="off" style="font-size:16px;margin-top:0"><div id="lgc"></div><button onclick="loginClick()" style="font-size:20px;padding:12px 40px">Entrar</button><p class="hint" id="lmsg"></p></div>
+<div id="login"><div class="lg">🦉</div><h1>MathSoni</h1><p class="sub">Escolha seu personagem (deslize para ver mais) e digite seu nome.<br>Use só o primeiro nome ou um apelido!</p><div id="avs"></div><input id="nm" maxlength="16" placeholder="Seu nome ou apelido" autocomplete="off"><input id="cl" type="hidden"><div id="lgc"></div><button onclick="loginClick()" style="font-size:20px;padding:12px 40px">Entrar</button><p class="hint" id="lmsg"></p></div>
 <div id="menu" style="display:none">
   <div id="hdr"></div>
   <div id="tab0"><div id="board"></div><div id="task"></div><div id="miss"></div><div id="home"></div><p class="hint" id="best"></p></div>
@@ -1960,7 +1960,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');cle
 function setBests(){const b=n=>(ME.mods[n]&&ME.mods[n].best)||0;best=b(1);best2=b(2);best3=b(3);best4=b(4);best5=b(5);best6=b(6);best7=b(7);best8=b(8);best9=b(9);best10=b(10);best11=b(11);for(let n=12;n<=19;n++)BEST[n]=b(n)}
 const normCls=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
 var clsSel='',editCl=false;
-function loginClick(){const v=$('nm').value.trim();if(!v){$('lmsg').textContent='Digite um nome para entrar.';return}doLogin(v,$('cl').value,selAv)}
+function loginClick(){const v=$('nm').value.trim();if(!v){$('lmsg').textContent='Digite um nome para entrar.';return}const id=slug(v.replace(/\s+/g,' ').trim().slice(0,16)),staff=id==='soni'||!!STAFF[id],c=normCls($('cl').value);if(!staff&&(!c||!allCls().includes(c))){$('lmsg').textContent=allCls().length?'Escolha a sua turma para entrar.':'Ainda não há turmas. Peça ao professor para criar.';return}$('lmsg').textContent='';doLogin(v,staff?'':$('cl').value,selAv)}
 $('nm').addEventListener('keydown',e=>{if(e.key=='Enter')loginClick()});
 async function saveMe(){if(!ME)return;const all=localAll();all[ME.id]=ME;lsSet('ms_players',JSON.stringify(all));PLAYERS[ME.id]=ME;if(DB){try{await DB.doc('players/'+ME.id).set(docOf(ME));ME.pend=false}catch(e){ME.pend=true}}else ME.pend=true}
 const PINH=1897705733,pinHash=v=>{let h=5381;for(const ch of 'ms|'+v)h=(h*33^ch.charCodeAt(0))>>>0;return h};let pinOkMem=false,pinFail=0,pinLock=0;
@@ -1980,11 +1980,13 @@ lsSet('ms_name',name);if(cls)lsSet('ms_cls',cls);
  setBests();hideAll();$('menu').style.display='block';tab(0);renderAll();
  if(DB){try{const sn=await Promise.race([DB.doc('players/'+id).get(),new Promise(r=>setTimeout(r,3000))]);
   if(sn&&sn.exists&&ME&&ME.id==id){ME=Object.assign({},DEF,sn.data(),{name});if(cls)ME.cls=cls;if(av)ME.av=av;clsSel=ME.cls||'';setBests();renderAll()}}catch(e){}}
- if(ME&&ME.id==id){if(!ME.av)ME.av=selAv;if(cls||av)saveMe();if(!ME.ob)showOnb()}}
+ if(ME&&ME.id==id){if(!ME.av)ME.av=selAv;const z=expirePts(ME);if(z){setBests();renderAll()}if(cls||av||z)saveMe();if(!ME.ob)showOnb()}}
 function logout(){ME=null;setTimeout(renderLgCls,0);hideAll();$('login').style.display='block';$('nm').value='';$('cl').value='';$('lmsg').textContent=''}
 function tab(n){for(let i=0;i<5;i++){$('tab'+i).style.display=i==n?'block':'none';document.querySelectorAll('.tb')[i].classList.toggle('on',i==n)}if(ME)renderAll()}
 const list=()=>Object.entries(online?PLAYERS:localAll()).map(([id,d])=>Object.assign({id},d)),listC=()=>list().filter(p=>!clsSel||p.cls===clsSel),clsList=()=>[...new Set(list().map(p=>p.cls).filter(Boolean))].sort(),nWins=p=>Object.values(p.mods||{}).filter(m=>m.wins>0).length;
-function rankFor(n){const L=listC();if(!n)return L.filter(p=>p.tr>0||p.last).sort((a,b)=>b.tr-a.tr);
+const lastTs=p=>(p.last&&p.last.ts)||((p.hist&&p.hist[0]&&p.hist[0].ts)||0),ativo=p=>Date.now()-lastTs(p)<=15*864e5;
+const expirePts=d=>{const t=lastTs(d);if(!t||Date.now()-t<=15*864e5)return false;let ch=!!(d.tr||d.bn);d.tr=0;d.bn=0;Object.values(d.mods||{}).forEach(m=>{if(m.tr){m.tr=0;ch=true}});return ch};
+function rankFor(n){const L=listC().filter(ativo);if(!n)return L.filter(p=>p.tr>0||p.last).sort((a,b)=>b.tr-a.tr);
  return L.filter(p=>p.mods&&p.mods[n]&&p.mods[n].bt).sort((a,b)=>a.mods[n].bt-b.mods[n].bt||a.mods[n].bs.e-b.mods[n].bs.e)}
 function rows(r,n,max){return r.slice(0,max||15).map((p,i)=>{const m=n&&p.mods[n],pt=n?fmtT(m.bs.t)+' + '+m.bs.e+' erro(s)':AR[arenaOf(p.tr)][2]+' · '+nWins(p)+' mód.',v=n?'⏱ '+fmtT(m.bt):'🏆 '+p.tr;
  return '<div class="rw'+(ME&&p.id==ME.id?' me':'')+'"><span>'+(['🥇','🥈','🥉'][i]||'#'+(i+1))+'</span><span class="nm">'+esc(p.name||p.id)+(p.cls&&!clsSel?' <span class="mut sm">· '+esc(p.cls)+'</span>':'')+'</span><span class="mut sm">'+pt+'</span><b>'+v+'</b></div>'}).join('')||'<div class="mut sm">'+(n?'Ninguém concluiu este módulo ainda. Seja o primeiro!':'Ninguém ainda. Seja o primeiro!')+'</div>'}
@@ -2014,7 +2016,7 @@ async function report(n,res){
  if(!ME)return;const now=Date.now();if(lastRep&&now-lastRep<3000)return;lastRep=now;
  const [sc,co,li]=MS[n](),tm=Date.now()-T0,er=res=='win'?3-li:3;let base=ME;
  if(DB){try{const sn=await Promise.race([DB.doc('players/'+ME.id).get(),new Promise(r=>setTimeout(r,2500))]);if(sn&&sn.exists)base=Object.assign({id:ME.id},sn.data(),{name:ME.name})}catch(e){}}
- const d0=JSON.parse(JSON.stringify(base));d0.mods=d0.mods||{};const before=d0.tr||0,ai=arenaOf(before);
+ const d0=JSON.parse(JSON.stringify(base));d0.mods=d0.mods||{};expirePts(d0);const before=d0.tr||0,ai=arenaOf(before);
  const mo=d0.mods[n]||{tr:0,best:0,plays:0,wins:0,pts:0},_pw=mo.wins||0,_pp=mo.plays||0,_pbt=mo.bt,_T=TASKS[d0.cls||ME.cls],_was=_T?tkDone(d0,_T):false,delta=res=='win'?30+li*5:Math.floor(co/4)-6;
  mo.tr=Math.max(0,mo.tr+delta);mo.best=Math.max(mo.best,sc);mo.plays++;mo.pts+=sc;mo.te=(mo.te||0)+er;if(res=='win'){mo.wins++;mo.lw=now;if(er==0)mo.fl=(mo.fl||0)+1;const ot=tm+er*10000;if(!mo.bt||ot<mo.bt){mo.bt=ot;mo.bs={t:tm,e:er}}}d0.mods[n]=mo;
  touchStreak(d0);let bonus=false;if(res=='win'&&n==missionMod()&&d0.md!==todayS()){d0.md=todayS();d0.bn=(d0.bn||0)+10;bonus=true}d0.nb=mergeNb(d0.nb,NBQ.splice(0));d0.tr=Object.values(d0.mods).reduce((s,m)=>s+m.tr,0)+(d0.bn||0);d0.ach=d0.ach||{};d0.tn=d0.tn||0;if(base.cls===undefined&&ME.cls)d0.cls=ME.cls;if(!d0.cls&&ME.cls)d0.cls=ME.cls;if(TTSUSED){d0.ouv=(d0.ouv||0)+1;TTSUSED=false}if(_T&&_T.ts!=d0.tkl&&!_was&&tkDone({mods:d0.mods,hist:[{m:n,co,ts:now}].concat(d0.hist||[])},_T)){d0.tkd=(d0.tkd||0)+1;d0.tkl=_T.ts;d0.tkdt=todayS();if(_T.due&&todayS()<=_T.due)d0.tko=(d0.tko||0)+1}d0.tc=(d0.tc||0)+co;if(res=='win'&&tm<600000&&d0.shd!=todayS()){d0.sh=(d0.sh||0)+1;d0.shd=todayS()}const _pv=(d0.hist||[]).find(h=>h.m==n&&h.res=='win');const ng=awards(d0,{sp:spDate(),mb:res=='win'&&!!_pv&&_pv.e!=null&&er<_pv.e,res,er,tm,co,pb:res=='win'&&!!_pbt&&mo.bt<_pbt,cb:res=='win'&&_pp>0&&_pw==0});
@@ -2194,7 +2196,7 @@ try{TASKS=JSON.parse(lsGet('ms_tasks')||'{}')}catch(e){TASKS={}}
 let CLASSES={};try{CLASSES=JSON.parse(lsGet('ms_classes')||'{}')}catch(e){CLASSES={}}
 const allCls=()=>[...new Set([...Object.keys(CLASSES),...clsList()])].sort();
 function clsChips(inp){const L=allCls();return L.length?'<div class="mut sm" style="margin:6px 0 2px">Toque na sua turma:</div>'+L.map(t=>'<button class="chip" onclick="$(\''+inp+'\').value=\''+t+'\';this.parentNode.querySelectorAll(\'.chip\').forEach(b=>b.classList.remove(\'on\'));this.classList.add(\'on\')">'+esc(t)+'</button>').join(''):''}
-function renderLgCls(){const e=$('lgc');if(e)e.innerHTML=clsChips('cl')}
+function renderLgCls(){const e=$('lgc');if(e)e.innerHTML=clsChips('cl')||'<div class="mut sm" style="margin:6px 0">Ainda não há turmas. O professor precisa criar as turmas primeiro.</div>'}
 function mkCls(){const v=normCls($('ncN').value);if(!isTch()||!v)return;CLASSES[v]={by:ME.name,ts:Date.now()};lsSet('ms_classes',JSON.stringify(CLASSES));if(DB)try{DB.doc('classes/'+v).set(CLASSES[v])}catch(e){}teacherSel=v;toast('👥 Turma '+v+' criada!');renderAll()}
 let delAsk='';
 function askDel(v){delAsk=v;renderTeacher()}
@@ -2392,7 +2394,7 @@ spdChg(0);
 (async()=>{
  try{
   if(window.firebase&&window.FB_CFG){
-   firebase.initializeApp(window.FB_CFG);const F=firebase.firestore();
+   firebase.initializeApp(window.FB_CFG);const F=firebase.firestore();try{F.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
    const wt=p=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),8000))]);
    DB={collection:n=>F.collection(n),doc:p=>{const d=F.doc(p);return{get:()=>d.get(),delete:()=>wt(d.delete()),set:(v,o)=>wt(d.set(JSON.parse(JSON.stringify(v)),o))}}};
   }else DB=(window.claude&&window.claude.use)?await window.claude.use('db'):null
