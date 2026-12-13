@@ -1,6 +1,8 @@
 <!DOCTYPE html>
+<!-- MathSoni © 2026 S. R. Beltrame. Todos os direitos reservados. Obra protegida pela Lei 9.610/1998. Proibida a cópia, modificação, redistribuição ou uso comercial sem autorização do autor (S. R. Beltrame). -->
 <html lang="pt-BR">
 <head>
+<meta name="copyright" content="© 2026 S. R. Beltrame - MathSoni. Todos os direitos reservados.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MathSoni</title>
@@ -101,7 +103,7 @@ html.cb canvas{filter:url(#cbf)}
 </head>
 <body>
 <div class="wrap">
-<div id="login"><div class="lg">🦉</div><h1>MathSoni</h1><p class="sub">Escolha seu personagem (deslize para ver mais) e digite seu nome.<br>Use só o primeiro nome ou um apelido!</p><div id="avs"></div><input id="nm" maxlength="16" placeholder="Seu nome ou apelido" autocomplete="off"><input id="cl" type="hidden"><div id="lgc"></div><div id="gms"></div><button onclick="loginClick()" style="font-size:20px;padding:12px 40px">Entrar</button><p class="hint" id="lmsg"></p></div>
+<div id="login"><div class="lg">🦉</div><h1>MathSoni</h1><p class="sub">Escolha seu personagem (deslize para ver mais) e digite seu nome.<br>Use só o primeiro nome ou um apelido!</p><div id="avs"></div><input id="nm" maxlength="16" placeholder="Seu nome ou apelido" autocomplete="off"><input id="cl" type="hidden"><div id="lgc"></div><div id="gms"></div><button onclick="loginClick()" style="font-size:20px;padding:12px 40px">Entrar</button><p class="hint" id="lmsg"></p><p class="mut sm" style="margin-top:14px;opacity:.7;text-align:center">© 2026 S. R. Beltrame - MathSoni · Todos os direitos reservados.<br>Proibida a cópia, redistribuição ou uso comercial sem autorização.</p></div>
 <div id="menu" style="display:none">
   <div id="hdr"></div>
   <div id="tab0"><div id="board"></div><div id="task"></div><div id="miss"></div><div id="home"></div><p class="hint" id="best"></p></div>
@@ -2022,7 +2024,7 @@ function rollP(d){const k=cycIdx(),y=brtYear();
 function ptsAdd(d,g,v){v=+v||0;rollP(d);for(const o of [d.cy,d.ya]){o.t=Math.max(0,(o.t||0)+v);o[g]=Math.max(0,(o[g]||0)+v)}}
 const cyOf=(p,k)=>p.cy&&p.cy.k===k?p.cy:(p.pc&&p.pc.k===k?p.pc:null);
 const cyPts=(p,g)=>{if(cycIdx()<0)return 0;const c=cyOf(p,cycIdx());return c?(c[g||'t']||0):0};
-const yaPts=(p,g)=>{if(p.ya&&p.ya.y===brtYear())return p.ya[g||'t']||0;if(!p.ya&&brtYear()===2026)return g?trM(p,g):(p.tr||0);return 0};
+const yaPts=(p,g)=>{if(p.ya&&p.ya.y===brtYear())return p.ya[g||'t']||0;if((!p.ya||p.ya.y===undefined)&&brtYear()===2026)return g?trM(p,g):(p.tr||0);return 0};
 var rkM='',rkV='c';const trM=(p,g)=>p.tg&&p.tg.m!==undefined?(p.tg[g]||0):(g=='m'?(p.tr||0):0);
 function rankFor(n){const L=listC().filter(ativo);if(!n){const f=rkV=='y'?yaPts:cyPts,wv=p=>{const c=cyOf(p,cycIdx());return c?c.w||0:0};return L.filter(p=>f(p,rkM)>0).sort((a,b)=>f(b,rkM)-f(a,rkM)||(rkV=='c'?wv(b)-wv(a):0)||(a.name||'').localeCompare(b.name||''))}
  return L.filter(p=>p.mods&&p.mods[n]&&p.mods[n].bt).sort((a,b)=>a.mods[n].bt-b.mods[n].bt||a.mods[n].bs.e-b.mods[n].bs.e)}
@@ -2285,7 +2287,7 @@ try{TASKS=JSON.parse(lsGet('ms_tasks')||'{}')}catch(e){TASKS={}}
 let CLASSES={};try{CLASSES=JSON.parse(lsGet('ms_classes')||'{}')}catch(e){CLASSES={}}
 const allCls=()=>[...new Set([...Object.keys(CLASSES),...clsList()])].sort((a,b)=>((x=>/^convidad/i.test(String(x).trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'')))(a)?-1:0)-((x=>/^convidad/i.test(String(x).trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'')))(b)?-1:0)||a.localeCompare(b,'pt-BR',{numeric:true}));
 function clsChips(inp){const L=allCls();return L.length?'<div class="mut sm" style="margin:6px 0 2px">Toque na sua turma:</div>'+L.map(t=>'<button class="chip" onclick="$(\''+inp+'\').value=\''+t+'\';this.parentNode.querySelectorAll(\'.chip\').forEach(b=>b.classList.remove(\'on\'));this.classList.add(\'on\')">'+esc(t)+'</button>').join(''):''}
-let GM=(['f','m','d'].includes(lsGet('ms_gm'))?lsGet('ms_gm'):'m');const GMN={f:'🟢 Fácil',m:'🟡 Moderado',d:'🔴 Expert'},GMF={f:.25,m:1,d:2},GMD={f:'Contas simples · pontos ÷4 · sem Chefão',m:'O jogo normal',d:'Pontos em dobro'};
+let GM=(['f','m','d'].includes(lsGet('ms_gm'))?lsGet('ms_gm'):'m');const GMN={f:'🟢 Fácil',m:'🟡 Moderado',d:'🔴 Expert'},GMF={f:.5,m:1,d:1.5},GMD={f:'Contas simples · pontos ÷2 · sem Chefão',m:'O jogo normal',d:'Pontos ×1,5'};
 function setGM(g){GM=g;lsSet('ms_gm',g);renderGms()}
 function renderGms(){const e=$('gms');if(e)e.innerHTML='<div class="mut sm" style="margin:6px 0 2px">Escolha o modo de jogo:</div>'+['f','m','d'].map(g=>'<button class="chip'+(GM==g?' on':'')+'" onclick="setGM(\''+g+'\')">'+GMN[g]+'</button>').join('')+'<div class="mut sm" style="margin:2px 0 8px">'+GMD[GM]+'</div>'}
 function renderLgCls(){renderGms();const e=$('lgc');if(e)e.innerHTML=clsChips('cl')||'<div class="mut sm" style="margin:6px 0">Ainda não há turmas. O professor precisa criar as turmas primeiro.</div>'}
