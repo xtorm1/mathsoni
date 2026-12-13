@@ -2283,7 +2283,7 @@ STOPS.push(rStop);
 const AVL=['👦🏿','👨🏾','👧🏿','👩🏾','👸','👱‍♀️','🦋','🧚‍♀️','🧜‍♀️','🦄','🌸','💖','⚽','🏀','🏐','🏈','🎾','🏓','🚗','🏍️','🚲','🛹','🚀','✈️','🎮','🎸','🤖'];let selAv=lsGet('ms_av')||'⚽',TASKS={},NBQ=[],AC=null,teacherSel='';
 try{TASKS=JSON.parse(lsGet('ms_tasks')||'{}')}catch(e){TASKS={}}
 let CLASSES={};try{CLASSES=JSON.parse(lsGet('ms_classes')||'{}')}catch(e){CLASSES={}}
-const allCls=()=>[...new Set([...Object.keys(CLASSES),...clsList()])].sort((a,b)=>(a=='CONVIDADO'?-1:b=='CONVIDADO'?1:0)||a.localeCompare(b,'pt-BR',{numeric:true}));
+const allCls=()=>[...new Set([...Object.keys(CLASSES),...clsList()])].sort((a,b)=>((x=>/^convidad/i.test(String(x).trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'')))(a)?-1:0)-((x=>/^convidad/i.test(String(x).trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'')))(b)?-1:0)||a.localeCompare(b,'pt-BR',{numeric:true}));
 function clsChips(inp){const L=allCls();return L.length?'<div class="mut sm" style="margin:6px 0 2px">Toque na sua turma:</div>'+L.map(t=>'<button class="chip" onclick="$(\''+inp+'\').value=\''+t+'\';this.parentNode.querySelectorAll(\'.chip\').forEach(b=>b.classList.remove(\'on\'));this.classList.add(\'on\')">'+esc(t)+'</button>').join(''):''}
 let GM=(['f','m','d'].includes(lsGet('ms_gm'))?lsGet('ms_gm'):'m');const GMN={f:'🟢 Fácil',m:'🟡 Moderado',d:'🔴 Expert'},GMF={f:.25,m:1,d:2},GMD={f:'Contas simples · pontos ÷4 · sem Chefão',m:'O jogo normal',d:'Pontos em dobro'};
 function setGM(g){GM=g;lsSet('ms_gm',g);renderGms()}
