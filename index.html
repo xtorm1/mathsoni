@@ -2098,7 +2098,7 @@ async function report(n,res){
  const en={m:n,sc,co,res,d:d0.tr-before,ts:now,t:tm,e:er,gm:ME.gm||'m'};d0.hist=[en,...(d0.hist||[])].slice(0,40);d0.last=Object.assign({tr:d0.tr},en);
  ME=d0;PLAYERS[ME.id]=ME;setBests();
  const all=localAll();all[ME.id]=ME;lsSet('ms_players',JSON.stringify(all));
- OV={n,gm:ME.gm||'m',d:en.d,res,up:arenaOf(d0.tr)>ai,saving:!!DB,t:tm,e:er,ng};renderAll();if(ng.length)toast('🏅 Nova conquista: '+ng.map(a=>a.ic+' '+a.nm).join(' · '));else if(wch)toast('🏁 Desafio da semana cumprido! +'+wch+' 🏆');else if(bonus)toast('🎯 Missão do dia cumprida! +10 🏆');fx(res=='win'?'win':'over');
+ OV={n,gm:ME.gm||'m',d:en.d,res,up:arenaOf(d0.tr)>ai,saving:!!DB,t:tm,e:er,ng};renderAll();if(ng.length)toast('🏅 Nova conquista: '+ng.map(a=>(a.ix||a.ic)+' '+a.nm).join(' · '));else if(wch)toast('🏁 Desafio da semana cumprido! +'+wch+' 🏆');else if(bonus)toast('🎯 Missão do dia cumprida! +10 🏆');fx(res=='win'?'win':'over');
  if(DB){try{await DB.doc('players/'+ME.id).set(docOf(ME));OV.saving=false;ME.pend=false}catch(e){OV.saving=false;OV.err=1;ME.pend=true}renderOv()}else ME.pend=true}
 /* ===== CONQUISTAS ===== */
 const cntM=(d,f)=>Object.values(d.mods||{}).filter(f).length,NMOD=Object.keys(MN).length;
@@ -2116,19 +2116,25 @@ function chgAv(a){if(!ME||ME.av==a)return;ME.av=a;lsSet('ms_av',a);saveMe();gran
 const plays=d=>Object.values(d.mods||{}).reduce((s,m)=>s+(m.plays||0),0);
 function podium(d,cls){if(cls&&!d.cls)return false;try{for(const n of Object.keys(MN)){const mo=d.mods&&d.mods[n];if(!(mo&&mo.wins>0&&mo.bt))continue;const pool=list().filter(p=>p.id!=d.id&&p.mods&&p.mods[n]&&p.mods[n].wins>0&&p.mods[n].bt&&(!cls||p.cls===d.cls&&!STAFF[p.id]&&p.id!='soni')).map(p=>p.mods[n].bt);if(pool.length+1<(cls?4:5))continue;if(pool.filter(b=>b<mo.bt).length<3)return true}}catch(e){}return false}
 const cmN=(d,g)=>d.cm&&d.cm.m!==undefined?new Set(d.cm[g]||[]).size:(g=='m'?cntM(d,m=>m.wins>0):0);
+const SV=b=>'<svg viewBox="0 0 48 48" width="1em" height="1em" style="vertical-align:-.12em;display:inline-block" aria-hidden="true">'+b+'</svg>';
+const CROWN={
+f:SV('<path d="M9 33L7 17L17 24L24 11L31 24L41 17L39 33Z" fill="#8fd67f" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="33" width="30" height="7" rx="2" fill="#c8f0bd" stroke="#2e7d32" stroke-width="2"/><circle cx="24" cy="36.5" r="2.6" fill="#2e7d32"/><circle cx="7" cy="16" r="2.6" fill="#c8f0bd" stroke="#2e7d32" stroke-width="1.5"/><circle cx="24" cy="10" r="2.6" fill="#c8f0bd" stroke="#2e7d32" stroke-width="1.5"/><circle cx="41" cy="16" r="2.6" fill="#c8f0bd" stroke="#2e7d32" stroke-width="1.5"/><path d="M24 6C24 2 28 1 30 2C30 5 27 7 24 6Z" fill="#43a047"/>'),
+m:SV('<path d="M8 34L5 15L16 23L24 8L32 23L43 15L40 34Z" fill="#f6c93a" stroke="#9a6a07" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="34" width="32" height="7" rx="2" fill="#ffe27a" stroke="#9a6a07" stroke-width="2"/><circle cx="15" cy="37.5" r="2.2" fill="#e53935"/><circle cx="24" cy="37.5" r="2.6" fill="#1e88e5"/><circle cx="33" cy="37.5" r="2.2" fill="#e53935"/><circle cx="5" cy="14" r="3" fill="#ffe27a" stroke="#9a6a07" stroke-width="1.5"/><circle cx="24" cy="7" r="3" fill="#ffe27a" stroke="#9a6a07" stroke-width="1.5"/><circle cx="43" cy="14" r="3" fill="#ffe27a" stroke="#9a6a07" stroke-width="1.5"/>'),
+d:SV('<path d="M24 1C28 6 31 8 29 13C27.5 11 26 11 26 11C27 7 24 6 24 1Z" fill="#ff7a1a"/><path d="M24 4C26 7 26.5 9 25 11L23 11C22 9 23 7 24 4Z" fill="#ffd23a"/><path d="M5 35L2 13L12 23L18 8L24 21L30 8L36 23L46 13L43 35Z" fill="#c2162f" stroke="#3b0a12" stroke-width="2" stroke-linejoin="round"/><path d="M12 23L18 8L24 21" fill="none" stroke="#ff5a6e" stroke-width="1.2"/><rect x="5" y="35" width="38" height="8" rx="2" fill="#f6c93a" stroke="#3b0a12" stroke-width="2"/><circle cx="24" cy="39" r="4.2" fill="#ff2d55" stroke="#3b0a12" stroke-width="1.5"/><circle cx="22.6" cy="37.6" r="1.2" fill="#fff"/><circle cx="12" cy="39" r="2" fill="#1a1a1a"/><circle cx="36" cy="39" r="2" fill="#1a1a1a"/><circle cx="2.5" cy="12" r="2.8" fill="#f6c93a" stroke="#3b0a12" stroke-width="1.5"/><circle cx="18" cy="7" r="2.8" fill="#f6c93a" stroke="#3b0a12" stroke-width="1.5"/><circle cx="30" cy="7" r="2.8" fill="#f6c93a" stroke="#3b0a12" stroke-width="1.5"/><circle cx="45.5" cy="12" r="2.8" fill="#f6c93a" stroke="#3b0a12" stroke-width="1.5"/>')};
+const CUP=c=>SV('<path d="M13 6H35V20C35 27 30 32 24 32C18 32 13 27 13 20Z" fill="#f6c93a" stroke="#9a6a07" stroke-width="2" stroke-linejoin="round"/><path d="M13 9H7C7 17 10 21 14 22M35 9H41C41 17 38 21 34 22" fill="none" stroke="#9a6a07" stroke-width="2.5" stroke-linecap="round"/><rect x="21" y="32" width="6" height="6" fill="#e0aa1c" stroke="#9a6a07" stroke-width="1.5"/><rect x="14" y="38" width="20" height="6" rx="2" fill="'+c+'" stroke="#3b3b3b" stroke-width="1.5"/><path d="M24 11L26 16L31.5 16.5L27.5 20L28.7 25.5L24 22.7L19.3 25.5L20.5 20L16.5 16.5L22 16Z" fill="'+c+'" stroke="#fff" stroke-width="1"/>');
 const ACH=[
  {id:'ccg',ic:'👑',nm:'Campeão do Ciclo · Geral',ds:'Fique em 1º lugar da turma no ranking geral de um ciclo',t:(d,c)=>!!(c&&c.cc=='g')},
- {id:'ccf',ic:'🟢',nm:'Campeão do Ciclo · Fácil',ds:'Fique em 1º lugar da turma no ranking do modo Fácil em um ciclo',t:(d,c)=>!!(c&&c.cc=='f')},
- {id:'ccm',ic:'🟡',nm:'Campeão do Ciclo · Moderado',ds:'Fique em 1º lugar da turma no ranking do modo Moderado em um ciclo',t:(d,c)=>!!(c&&c.cc=='m')},
- {id:'ccd',ic:'🔴',nm:'Campeão do Ciclo · Expert',ds:'Fique em 1º lugar da turma no ranking do modo Expert em um ciclo',t:(d,c)=>!!(c&&c.cc=='d')},
+ {id:'ccf',ic:CUP('#2ea043'),ix:'🟢🏆',nm:'Campeão do Ciclo · Fácil',ds:'Fique em 1º lugar da turma no ranking do modo Fácil em um ciclo',t:(d,c)=>!!(c&&c.cc=='f')},
+ {id:'ccm',ic:CUP('#e6a800'),ix:'🟡🏆',nm:'Campeão do Ciclo · Moderado',ds:'Fique em 1º lugar da turma no ranking do modo Moderado em um ciclo',t:(d,c)=>!!(c&&c.cc=='m')},
+ {id:'ccd',ic:CUP('#d62839'),ix:'🔴🏆',nm:'Campeão do Ciclo · Expert',ds:'Fique em 1º lugar da turma no ranking do modo Expert em um ciclo',t:(d,c)=>!!(c&&c.cc=='d')},
  {id:'ext',ic:'☠️',nm:'Exterminador de Chefões',ds:'Derrote os Chefões de todos os '+NMOD+' módulos',t:d=>(d.bd||[]).length>=NMOD},
- {id:'rkf',ic:'🟢',nm:'Rei do Modo Fácil',ds:'Conclua todos os '+NMOD+' módulos no modo Fácil',t:d=>cmN(d,'f')>=NMOD},
- {id:'rkm',ic:'🟡',nm:'Rei do Modo Moderado',ds:'Conclua todos os '+NMOD+' módulos no modo Moderado',t:d=>cmN(d,'m')>=NMOD},
+ {id:'rkf',ic:CROWN.f,ix:'🟢👑',nm:'Rei do Modo Fácil',ds:'Conclua todos os '+NMOD+' módulos no modo Fácil',t:d=>cmN(d,'f')>=NMOD},
+ {id:'rkm',ic:CROWN.m,ix:'🟡👑',nm:'Rei do Modo Moderado',ds:'Conclua todos os '+NMOD+' módulos no modo Moderado',t:d=>cmN(d,'m')>=NMOD},
  {id:'xmod',ic:'🧭',nm:'Explorador de Modos',ds:'Conclua pelo menos 1 módulo em cada modo: Fácil, Moderado e Expert',t:d=>cmN(d,'f')>=1&&cmN(d,'m')>=1&&cmN(d,'d')>=1},
  {id:'b1',ic:'👹',nm:'Primeiro Sangue',ds:'Derrote o seu primeiro Chefão',t:d=>(d.bd||[]).length>=1},
  {id:'b5',ic:'🛡️',nm:'Caçador de Chefões',ds:'Derrote 5 Chefões diferentes',t:d=>(d.bd||[]).length>=5},
  {id:'xperf',ic:'💎',nm:'Expert Perfeito',ds:'Conclua um módulo no modo Expert sem errar',t:(d,c)=>!!(c&&c.res=='win'&&c.er==0&&c.gm=='d')},
- {id:'rkd',ic:'🔴',nm:'Rei do Modo Expert',ds:'Conclua todos os '+NMOD+' módulos no modo Expert',t:d=>cmN(d,'d')>=NMOD},
+ {id:'rkd',ic:CROWN.d,ix:'🔴👑',nm:'Rei do Modo Expert',ds:'Conclua todos os '+NMOD+' módulos no modo Expert',t:d=>cmN(d,'d')>=NMOD},
  {id:'first',ic:'🥇',nm:'Primeira vitória',ds:'Conclua qualquer módulo',t:(d,c)=>c&&c.res=='win'},
  {id:'flaw',ic:'🎯',nm:'Sem errar',ds:'0 erros em um módulo',t:(d,c)=>c&&c.res=='win'&&c.er==0},
  {id:'thread',ic:'😅',nm:'Por um fio',ds:'Conclua um módulo com só 1 vida',t:(d,c)=>c&&c.res=='win'&&c.er==2},
@@ -2209,10 +2215,10 @@ function tNext(){if(!T.run)return;const sel=[...T.sel];let a,b,dv,k=0;T.seen=T.s
  $('tOpts').innerHTML=m.opts.map(o=>'<button onclick="tAns(this,'+o+')">'+o+'</button>').join('')}
 function tAns(btn,v){if(T.lock||!T.run)return;T.lock=true;const q=T.q;
  if(v===q.ans){T.ok++;T.st++;T.bs=Math.max(T.bs,T.st);btn.classList.add('ok');$('tFb').textContent='✔ Muito bem!';$('tFb').style.color='#2e9b4f';
-  if(T.st==20&&ME){const ng=awards(ME,{streak:T.st});if(ng.length){toast('🏅 Nova conquista: '+ng.map(a=>a.ic+' '+a.nm).join(' · '));saveMe();renderAch()}}
+  if(T.st==20&&ME){const ng=awards(ME,{streak:T.st});if(ng.length){toast('🏅 Nova conquista: '+ng.map(a=>(a.ix||a.ic)+' '+a.nm).join(' · '));saveMe();renderAch()}}
   tStats();setTimeout(tNext,550)}
  else{T.no++;T.st=0;T.miss[q.key]=(T.miss[q.key]||0)+1;btn.classList.add('no');[...$('tOpts').children].forEach(b=>{if(+b.textContent===q.ans)b.classList.add('ok')});$('tFb').textContent='✖ '+q.key+' = '+q.ans;$('tFb').style.color='#d9473f';tStats();setTimeout(tNext,1900)}}
-function tFlush(){if(!T.run)return false;T.run=false;if(ME&&T.ok>0){ME.tn=(ME.tn||0)+T.ok;if(T.no==0&&T.ok>=10)ME.tbp=[...new Set((ME.tbp||[]).concat([...T.sel]))];const ng=awards(ME,{streak:T.bs});if(ng.length)toast('🏅 Nova conquista: '+ng.map(a=>a.ic+' '+a.nm).join(' · '));saveMe();renderAch()}return true}
+function tFlush(){if(!T.run)return false;T.run=false;if(ME&&T.ok>0){ME.tn=(ME.tn||0)+T.ok;if(T.no==0&&T.ok>=10)ME.tbp=[...new Set((ME.tbp||[]).concat([...T.sel]))];const ng=awards(ME,{streak:T.bs});if(ng.length)toast('🏅 Nova conquista: '+ng.map(a=>(a.ix||a.ic)+' '+a.nm).join(' · '));saveMe();renderAch()}return true}
 function tStop(){if(!tFlush())return;const tot=T.ok+T.no,acc=tot?Math.round(100*T.ok/tot):0,ms=Object.entries(T.miss).sort((a,b)=>b[1]-a[1]).slice(0,5);
  $('tQ').style.display='none';$('tOpts').style.display='none';$('tFb').textContent='';$('tStopB').style.display='none';$('tStats').textContent='';
  $('tSum').style.display='block';$('tSum').innerHTML='<h3>Treino concluído! 🎉</h3><p style="font-size:18px">✔ '+T.ok+' acertos · ✖ '+T.no+' erros · '+acc+'% de acerto<br>🔥 Melhor sequência: '+T.bs+'</p>'+(ms.length?'<p><b>Para revisar:</b> '+ms.map(m=>esc(m[0])+' ('+m[1]+'×)').join(' · ')+'</p>':'<p>Nenhum erro. Perfeito!</p>')+'<button onclick="startT()" style="background:#2e9b4f">Treinar de novo</button> <button class="g" onclick="menu()">Menu</button>'}
@@ -2386,7 +2392,7 @@ function revDraw(){let o=$('revm');if(!o){o=document.createElement('div');o.id='
  else box(hd+'<div style="font-size:1.2em;margin:8px 0">'+(REV.good?'✅ Certo! 🎉':'❌ Ainda não. ')+'</div><div style="margin-bottom:8px">'+esc(x.a||'')+'</div>'+(!REV.good&&tipOf(x)?'<div class="sm" style="margin-bottom:8px">💡 '+esc(tipOf(x))+'</div>':'')+'<button onclick="REV.i++;REV.st=\'ask\';revDraw()">Próxima ➜</button>')}
 function revAns(){const x=REV.q[REV.i],v=String(($('revin')||{}).value||'').trim().replace(',','.');if(!v)return;REV.good=Math.abs(parseFloat(v)-parseFloat(revNum(x.a)))<1e-9;revMark(x,REV.good);REV.st='res';revDraw()}
 function revRes(g){const x=REV.q[REV.i];REV.good=!!g;revMark(x,g);REV.i++;REV.st='ask';revDraw()}
-function revMark(x,g){if(g){REV.ok++;ME.rv=(ME.rv||0)+1;ME.nb=(ME.nb||[]).filter(y=>!(y.m==x.m&&y.t==x.t));const ng=awards(ME,{clean:!ME.nb.length});if(ng.length)toast('🏅 Nova conquista: '+ng.map(a=>a.ic+' '+a.nm).join(' · '));saveMe()}}
+function revMark(x,g){if(g){REV.ok++;ME.rv=(ME.rv||0)+1;ME.nb=(ME.nb||[]).filter(y=>!(y.m==x.m&&y.t==x.t));const ng=awards(ME,{clean:!ME.nb.length});if(ng.length)toast('🏅 Nova conquista: '+ng.map(a=>(a.ix||a.ic)+' '+a.nm).join(' · '));saveMe()}}
 /* professor */
 function errType(x){const t=String(x&&x.t||'');const ns=(t.match(/\d+/g)||[]).map(Number),big=ns.some(n=>n>=10);
  if(/√/.test(t))return 'raízes';if(/[²³⁴⁵⁶⁷⁸⁹^]/.test(t))return 'potências';if(/%/.test(t))return 'porcentagem';
@@ -2467,7 +2473,7 @@ function confetti(n){const E=['🎉','⭐','✨','🎊','💜','🟡'];for(let i
 function fx(k){if(k=='win'){confetti(46);snd(523,.12);setTimeout(()=>snd(659,.12),120);setTimeout(()=>snd(784,.25),240);if(CFG.snd&&navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(e){}}else{snd(220,.3,'triangle')}}
 function S_wrongFx(){snd(200,.25,'sawtooth');if(CFG.snd&&navigator.vibrate)try{navigator.vibrate(120)}catch(e){}}
 let pv={g:null,c:0,l:0,h:3},strk=0,sq=0,lostG=false;
-function grantCtx(c){if(!ME)return;const ng=awards(ME,c);if(ng.length){toast('🏅 Nova conquista: '+ng.map(a=>a.ic+' '+a.nm).join(' · '));saveMe()}}
+function grantCtx(c){if(!ME)return;const ng=awards(ME,c);if(ng.length){toast('🏅 Nova conquista: '+ng.map(a=>(a.ix||a.ic)+' '+a.nm).join(' · '));saveMe()}}
 function lifeOf(n){return +n>=12?MODS[n].lives:eval('lives'+n)}
 function setLife(n,v){if(+n>=12)MODS[n].lives=v;else eval('lives'+n+'='+v);const e=$('hp'+n);if(e)e.textContent='❤️'.repeat(v)+'🖤'.repeat(Math.max(0,3-v))}
 function curGame(){const g=[...document.querySelectorAll('div[id^=game]')].find(d=>d.id!='gameT'&&d.style.display=='block');return g?(g.id=='game'?'':g.id.slice(4)):null}
