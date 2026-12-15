@@ -1607,7 +1607,8 @@ function balloon(c,x,y,col,n,st,al){c.save();c.globalAlpha=al;c.strokeStyle='rgb
  if(st==4){c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.ellipse(x,y,33,39,0,0,7);c.stroke()}
  c.fillStyle='rgba(255,255,255,.88)';rrY(c,x-17,y-12,34,24,8);c.fillStyle='#2a1a3a';c.font='bold '+(String(n).length>2?18:22)+'px Nunito, Trebuchet MS, sans-serif';c.textAlign='center';c.fillText(n,x,y+7);c.restore()}
 /* --- M12: Festa de Balões --- */
-function gen12(L){
+function gen12(L){const q=gen12r(L);if(q.opts)q.opts=shuf(q.opts.slice());return q}
+function gen12r(L){
  const k=L==5?PICK(['pr','mdc','mmc','mmc','div','mdc']):L==4?PICK(['mdc','mmc']):L==3?'pr':L==2?'div':'mul';
  if(k=='mul'){const n=PICK([2,3,4,5]),mu=[];for(let x=n;x<=30;x+=n)mu.push(x);const ok=shuf(mu.slice()).slice(0,3),no=[];while(no.length<5){const x=rnd(2,30);if(x%n&&!no.includes(x))no.push(x)}
   return{lab:'MÚLTIPLOS',txt:'Estoure os múltiplos de '+n,mode:'multi',nums:shuf([...ok,...no]),isOk:x=>x%n==0,rev:'os múltiplos de '+n}}
@@ -1689,7 +1690,8 @@ const M13=Mod(13,{accent:'#5ad1ff',panelBg:'rgba(10,30,52,.93)',secs:[34,36,38,4
   if(py>=sy+64&&py<=sy+116&&Math.abs(px-a.w/2)<100&&S.v>0){if(S.v===q.ans){S.boom(a.w/2,a.y+60,'#ffd24d');S.boom(a.w/2,a.y+60,'#5ad1ff');S.right()}else S.wrong(S.v>q.ans?'Muito alto! Tente de novo':'Muito baixo! Tente de novo')}}});
 start13=M13.start;over13=M13.over;win13=M13.win;
 /* --- M14: Caça ao Tesouro --- */
-function gen14(L){
+function gen14(L){const q=gen14r(L);if(q.opts)q.opts=shuf(q.opts.slice());return q}
+function gen14r(L){
  const tr=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]],tr5=[...tr,[12,16,20],[15,20,25],[7,24,25],[10,24,26],[12,35,37],[9,40,41]],nm=(ans,extra)=>shuf([...new Set([ans+1,ans-1,ans+2,ans-2,ans*2,...extra].filter(v=>v>0&&v!==ans))]).slice(0,2);
  const tapQ=(g)=>{let x,y;do{x=rnd(g.min,g.max);y=rnd(g.min,g.max)}while(!x&&!y);return{kind:'tap',lab:'COORDENADAS · TOQUE NO MAPA',txt:'Cave em ('+x+', '+y+')',g,t:[x,y],rev:'('+x+', '+y+')'}};
  const readQ=(g)=>{let x,y;do{x=rnd(g.min,g.max);y=rnd(g.min,g.max)}while(!x&&!y);const f=(p,q)=>'('+p+', '+q+')',ans=f(x,y),ds=shuf([...new Set([f(y,x),f(-x,y),f(x,-y),f(x+1,y),f(x,y-1),f(-x,-y)].filter(s=>s!==ans))]).slice(0,2);return{kind:'read',lab:'COORDENADAS · ONDE ESTÁ O BAÚ?',txt:'Onde está o baú?',g,t:[x,y],ans,opts:[ans,...ds],rev:ans}};
