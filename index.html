@@ -248,6 +248,10 @@ html.cb canvas{filter:url(#cbf)}
 #fiEntry .fie-go{font-size:12px;padding:7px 9px;border-radius:12px}
 @media(max-width:380px){#fiEntry .fie-tx b{font-size:17px}#fiEntry .fie-ic{width:40px;height:40px;font-size:26px}}
 
+.rkseg{display:flex;gap:6px;margin:0 0 8px}
+.rkseg button{flex:1;font-family:inherit;font-weight:900;font-size:13px;padding:8px 6px;border-radius:12px;border:2px solid #2b2350;background:#fff;color:#2b2350;cursor:pointer}
+.rkseg button.on{background:linear-gradient(90deg,#7c5cff,#ff5fa2);color:#fff}
+
 </style>
 </head>
 <body>
@@ -2968,8 +2972,18 @@ const slug=n=>n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 const idx=()=>{try{return JSON.parse(ls.get(KP+'idx')||'[]')}catch(e){return[]}};
 const loadP=id=>{try{const p=JSON.parse(ls.get(KP+'p_'+id)||'null');return p}catch(e){return null}};
 const allP=()=>idx().map(loadP).filter(Boolean);
-function saveP(){if(!P)return;ls.set(KP+'p_'+P.id,JSON.stringify(P));const ix=idx();if(!ix.includes(P.id)){ix.push(P.id);ls.set(KP+'idx',JSON.stringify(ix))}ls.set(KP+'cur',P.id)}
+function saveP(){if(!P)return;if(!P.uid)P.uid=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-5);syncSoon();ls.set(KP+'p_'+P.id,JSON.stringify(P));const ix=idx();if(!ix.includes(P.id)){ix.push(P.id);ls.set(KP+'idx',JSON.stringify(ix))}ls.set(KP+'cur',P.id)}
 const stars=p=>Object.values(p.lv||{}).reduce((s,a)=>s+a.reduce((x,y)=>x+y,0),0)+Object.values(p.act||{}).reduce((x,y)=>x+y,0);
+
+/* ===== ranking online (Firestore, coleção 'efi') ===== */
+let syncT=null,lastSync='',OR=null,ORerr=false,ORbusy=false,ORt=0,rkMode='on';
+const getDB=()=>{try{return typeof DB!=='undefined'?DB:null}catch(e){return null}};
+const wtp=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms||8000))]);
+function payload(p){const s=stars(p),have=ACH.filter(x=>p.ach&&p.ach[x[0]]);return{n:p.name,a:p.av,s,p:p.pts,ok:p.ok||0,m:have.length,me:have.slice(-4).map(x=>x[1]).join(''),sc:s*100000+Math.min(p.pts,99999),u:Date.now()}}
+function syncSoon(){clearTimeout(syncT);syncT=setTimeout(syncNow,2500)}
+async function syncNow(){clearTimeout(syncT);const D=getDB();if(!D||!P||!P.uid||!(P.pts>0))return false;const pl=payload(P),key=JSON.stringify({...pl,u:0});if(key===lastSync)return true;
+ try{await wtp(D.doc('efi/'+P.uid).set(pl,{merge:true}));lastSync=key;return true}catch(e){return false}}
+async function loadOR(){ORt=Date.now();const D=getDB();if(!D){ORerr=true;return}try{const sn=await wtp(D.collection('efi').orderBy('sc','desc').limit(100).get());OR=sn.docs.map(d=>({id:d.id,...d.data()}));ORerr=false}catch(e){ORerr=true}}
 const full=(p,id)=>{const a=(p.lv||{})[id]||[];return a.length>=3&&a.every(s=>s>=1)};
 const dayStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function dayStreak(p){const set=new Set(p.days||[]);let n=0,d=new Date();if(!set.has(dayStr(d)))d=new Date(Date.now()-864e5);while(set.has(dayStr(d))){n++;d=new Date(d.getTime()-864e5)}return n}
@@ -3028,16 +3042,24 @@ function gameEnd(n,res){const m=ACTS.find(x=>x.n==n);if(!m||!P)return;const a=MS
  if(!P.act)P.act={};const old=P.act[m.id]||0;if(st>old)P.act[m.id]=st;P.pts+=co*3+st*10;P.ok+=co;const today=dayStr(new Date());if(!P.days.includes(today))P.days.push(today);
  const got=[];ACH.forEach(x=>{if(!P.ach[x[0]]&&x[4](P,null)){P.ach[x[0]]=Date.now();got.push(x)}});saveP();
  try{$('oext').innerHTML='<div style="font-size:34px;margin:6px 0">'+[1,2,3].map(k=>k<=st?'⭐':'☆').join('')+'</div>'+(st>old?'<p style="font-weight:900;color:#2ea043;margin:2px 0">+'+(st-old)+' ⭐ nova'+(st-old>1?'s':'')+'! (Fundamental I)</p>':'<p class="sub" style="margin:2px 0">Fundamental I · melhor: '+['☆☆☆','⭐☆☆','⭐⭐☆','⭐⭐⭐'][P.act[m.id]]+'</p>')+got.map(x=>'<p style="font-weight:900;margin:2px 0">'+x[1]+' Medalha nova: '+x[2]+'!</p>').join('')}catch(e){}}
-function back(){window.FIM=false;try{hideAll()}catch(e){}try{$('oext').innerHTML=''}catch(e){}$('fi').style.display='block';document.body.style.overflow='hidden';home()}
+function back(){syncNow();window.FIM=false;try{hideAll()}catch(e){}try{$('oext').innerHTML=''}catch(e){}$('fi').style.display='block';document.body.style.overflow='hidden';home()}
 function quit(){G1=null;try{speechSynthesis.cancel()}catch(e){}levels(cur)}
-function rank(){scr='rk';tabN=1;const L=allP().map(p=>({p,s:stars(p)})).sort((a,b)=>b.s-a.s||b.p.pts-a.p.pts);
- shell(topBar()+'<h2>🏆 Ranking Fundamental I</h2><p class="sub" style="margin-bottom:8px">Só jogadores do Fundamental I, neste aparelho. Mais ⭐ vence; empate = mais pontos.</p>'+L.map((x,i)=>'<div class="rk'+(x.p.id==P.id?' me2':'')+'"><span class="pos">'+(['🥇','🥈','🥉'][i]||i+1)+'</span><span class="av">'+x.p.av+'</span><span class="nm"><b>'+x.p.name+'</b><span class="sub">'+title(x.s)[1]+' '+title(x.s)[2]+' · '+x.p.pts+' pts</span></span><b>⭐ '+x.s+'</b></div>').join('')+(L.length<2?'<p class="sub" style="text-align:center">Chame um amigo para jogar neste aparelho e entrar no ranking! 👫</p>':''),1)}
+function rkRow(x,i,me){return '<div class="rk'+(me?' me2':'')+'"><span class="pos">'+(['🥇','🥈','🥉'][i]||i+1)+'</span><span class="av">'+x.a+'</span><span class="nm"><b>'+x.n+'</b><span class="sub">'+title(x.s)[1]+' '+title(x.s)[2]+' · '+x.p+' pts'+(x.m?' · 🏅 '+x.m+(x.me?' '+x.me:''):'')+'</span></span><b>⭐ '+x.s+'</b></div>'}
+function rank(){scr='rk';tabN=1;
+ const loc=allP().map(p=>({...payload(p),id:p.uid||p.id})).sort((a,b)=>b.sc-a.sc),my=P&&(P.uid||P.id);
+ const seg='<div class="rkseg"><button class="'+(rkMode=='on'?'on':'')+'" onclick="FI.rkm(\'on\')">🌎 Online</button><button class="'+(rkMode=='loc'?'on':'')+'" onclick="FI.rkm(\'loc\')">📱 Neste aparelho</button></div>';
+ let sub,L,note='';
+ if(rkMode=='loc'||(!OR&&ORerr)){L=loc;sub='Só jogadores deste aparelho. Mais ⭐ vence; empate = mais pontos.';if(rkMode=='on')note='<p class="sub" style="text-align:center;margin:6px 0">📡 Sem conexão com o ranking online agora. Mostrando só este aparelho.</p>'}
+ else if(!OR){L=loc;sub='⏳ Carregando o ranking online…'}
+ else{L=OR;sub='Ranking online de todos os jogadores do Fundamental I. Mais ⭐ vence; empate = mais pontos.';const pos=L.findIndex(x=>x.id==my);note=pos>=0?'<p class="sub" style="text-align:center;margin:6px 0;font-weight:900">Você está em <b>'+(pos+1)+'º</b> lugar de '+L.length+' 🎉</p>':'<p class="sub" style="text-align:center;margin:6px 0">Jogue mais para entrar no Top 100! 💪</p>'}
+ shell(topBar()+'<h2>🏆 Ranking Fundamental I</h2>'+seg+'<p class="sub" style="margin-bottom:8px">'+sub+'</p>'+note+L.map((x,i)=>rkRow(x,i,x.id==my)).join('')+(rkMode=='loc'&&L.length<2?'<p class="sub" style="text-align:center">Chame um amigo para jogar neste aparelho e entrar no ranking! 👫</p>':''),1)
+ if(rkMode=='on'&&!ORbusy&&Date.now()-ORt>20000){ORbusy=true;syncNow().then(loadOR).then(()=>{ORbusy=false;if(scr=='rk')rank()})}}
 function achs(){scr='ac';tabN=2;const n=ACH.filter(x=>P.ach[x[0]]).length;
  shell(topBar()+'<h2>🏅 Medalhas · '+n+'/'+ACH.length+'</h2><div class="ach">'+ACH.map(x=>'<div class="ac'+(P.ach[x[0]]?'':' off')+'"><span class="i">'+x[1]+'</span><b>'+x[2]+'</b>'+x[3]+'</div>').join('')+'</div>',1)}
 function tab(n){if(n==0)home();else if(n==1)rank();else achs()}
 function open(){const id=ls.get(KP+'cur'),p=id&&loadP(id);$('fi').style.display='block';document.body.style.overflow='hidden';if(p){P=p;home()}else who()}
-function close(){$('fi').style.display='none';document.body.style.overflow='';window.FIM=false;try{speechSynthesis.cancel()}catch(e){}G1=null;if(usedGame){usedGame=false;let me=null;try{me=ME}catch(e){}if(me&&typeof menu=='function')menu();else $('login').style.display='block'}}
-window.FI={act:actIntro,launch,gameEnd,back,_G:G,_cur:()=>G1&&G1.qs[G1.i],open,close,tab,home:()=>home(),who:()=>{try{speechSynthesis.cancel()}catch(e){}who()},mod:levels,start,ans:answer,quit,
+function close(){syncNow();$('fi').style.display='none';document.body.style.overflow='';window.FIM=false;try{speechSynthesis.cancel()}catch(e){}G1=null;if(usedGame){usedGame=false;let me=null;try{me=ME}catch(e){}if(me&&typeof menu=='function')menu();else $('login').style.display='block'}}
+window.FI={rkm:m=>{rkMode=m;if(m=='on'){OR=null;ORt=0}rank()},sync:syncNow,act:actIntro,launch,gameEnd,back,_G:G,_cur:()=>G1&&G1.qs[G1.i],open,close,tab,home:()=>home(),who:()=>{try{speechSynthesis.cancel()}catch(e){}who()},mod:levels,start,ans:answer,quit,
  say:()=>{if(G1)spk(supSpeak(G1.qs[G1.i].p))},toggleVoice:()=>{voiceOn=!voiceOn;ls.set(KP+'voice',voiceOn?'1':'0');if(!voiceOn)try{speechSynthesis.cancel()}catch(e){}if(scr=='home')home();else if(scr=='lv')levels(cur);else if(scr=='rk')rank();else if(scr=='ac')achs();else if(scr=='play'){const q=G1&&G1.qs[G1.i];const t=document.querySelector('#fi .top .ear');if(t)t.textContent=voiceOn?'🔊 Voz ligada':'🔇 Voz'}},
  pickP:id=>{P=loadP(id);if(P){ls.set(KP+'cur',id);home()}},av:a=>{window._fiAv=a;document.querySelectorAll('#fiAvs button').forEach(b=>b.classList.toggle('on',b.textContent==a))},
  create:()=>{const nm=($('fiNm').value||'').replace(/\s+/g,' ').trim().slice(0,14);if(!nm){toast('Digite seu nome ou apelido');return}const id=slug(nm),ex=loadP(id);if(ex){P=ex;P.av=window._fiAv||P.av}else P={id,name:nm,av:window._fiAv||'🐱',lv:{},pts:0,ok:0,ok1:0,bs:0,days:[],ach:{}};saveP();home()}};
