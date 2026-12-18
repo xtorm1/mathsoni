@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Jogadores do jogo principal (apelido + progresso). Ninguém apaga.
+    match /players/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 70
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 24;
+      allow delete: if false;
+    }
+
+    // Ranking online do Fundamental I (id = código aleatório do aparelho). Ninguém apaga.
+    match /efi/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 20
+        && request.resource.data.size() <= 12
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.sc is number
+        && request.resource.data.sc >= 0
+        && request.resource.data.sc <= 1000000000
+        && request.resource.data.p is number
+        && request.resource.data.p >= 0;
+      allow delete: if false;
+    }
+
+    // Turmas, tarefas, mural/bloqueios/campeões, professores e medalhas de ajudante
+    match /{col}/{id} {
+      allow read: if col in ['classes','tasks','board','staff','kudos'];
+      allow create, update: if col in ['classes','tasks','board','staff','kudos']
+        && id.size() <= 60
+        && request.resource.data.size() <= 20;
+      allow delete: if col in ['classes','tasks','board','staff','kudos'];
+    }
+  }
+}
