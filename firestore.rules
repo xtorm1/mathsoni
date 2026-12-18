@@ -33,6 +33,20 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Perfil do Fundamental I guardado por apelido (para recuperar em outro aparelho). Ninguém apaga.
+    match /efip/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 30
+        && request.resource.data.size() <= 4
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.d is string
+        && request.resource.data.d.size() <= 30000
+        && request.resource.data.u is number;
+      allow delete: if false;
+    }
+
     // Campeões de cada ciclo do Fundamental I: só pode ser criado uma vez (nunca alterado nem apagado)
     match /efichamps/{id} {
       allow read: if true;

@@ -3142,9 +3142,23 @@ const loadP=id=>{try{const p=JSON.parse(ls.get(KP+'p_'+id)||'null');return p}cat
 const allP=()=>idx().map(loadP).filter(Boolean);
 /* rega a Planta do Saber do jogo normal (uma só), se o aluno estiver logado lá */
 function waterPlant(){try{if(typeof ME!=='undefined'&&ME&&typeof touchStreak=='function'){const d0=ME.sd;touchStreak(ME);if(ME.sd!==d0&&typeof saveMe=='function')saveMe()}}catch(e){}}
-function saveP(){if(!P)return;if(!P.uid)P.uid=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-5);syncSoon();ls.set(KP+'p_'+P.id,JSON.stringify(P));const ix=idx();if(!ix.includes(P.id)){ix.push(P.id);ls.set(KP+'idx',JSON.stringify(ix))}ls.set(KP+'cur',P.id)}
+function saveP(){if(!P)return;if(!P.uid)P.uid=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-5);P.upd=Date.now();syncSoon();pSyncSoon();ls.set(KP+'p_'+P.id,JSON.stringify(P));const ix=idx();if(!ix.includes(P.id)){ix.push(P.id);ls.set(KP+'idx',JSON.stringify(ix))}ls.set(KP+'cur',P.id)}
 const stars=p=>Object.values(p.lv||{}).reduce((s,a)=>s+a.reduce((x,y)=>x+y,0),0)+Object.values(p.act||{}).reduce((x,y)=>x+y,0);
 
+/* ===== perfil online por apelido (Firestore, coleção 'efip') ===== */
+let pT=null;
+const scOf=p=>stars(p)*100000+Math.min(p.pts||0,99999);
+function parseOn(d){try{const o=JSON.parse(d.d);if(o&&o.id&&o.lv){o.upd=o.upd||d.u||0;return o}}catch(e){}return null}
+function pSyncSoon(){clearTimeout(pT);pT=setTimeout(pushP,3000)}
+async function writeP(me){const D=getDB();if(!D)return false;me.syn=1;try{await wtp(D.doc('efip/'+me.id).set({n:me.name,d:JSON.stringify(me),u:me.upd||Date.now()}));ls.set(KP+'p_'+me.id,JSON.stringify(me));return true}catch(e){me.syn=0;return false}}
+function takeP(o){o.syn=1;P=o;ls.set(KP+'p_'+o.id,JSON.stringify(o));const ix=idx();if(!ix.includes(o.id)){ix.push(o.id);ls.set(KP+'idx',JSON.stringify(ix))}ls.set(KP+'cur',o.id);if(scr=='home')home();else if(scr=='lv')levels(cur)}
+async function pullP(){const D=getDB();if(!D||!P||G1)return;const me=P;try{const sn=await wtp(D.doc('efip/'+me.id).get(),5000);if(!sn||P!==me||G1)return;
+ if(!sn.exists){await writeP(me);return}
+ const o=parseOn(sn.data());if(!o){await writeP(me);return}
+ if(!me.syn){if(scOf(o)>scOf(me))takeP(o);else await writeP(me);return}
+ if((o.upd||0)>(me.upd||0)+1000)takeP(o);else if((me.upd||0)>(o.upd||0))await writeP(me)}catch(e){}}
+async function pushP(){const D=getDB();if(!D||!P)return false;const me=P;if(!me.syn){await pullP();return true}return writeP(me)}
+try{document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P){const e=document.getElementById('fi');if(e&&e.style.display&&e.style.display!='none')pullP()}})}catch(e){}
 /* ===== ranking online (Firestore, coleção 'efi') ===== */
 let syncT=null,lastSync='',OR=null,ORerr=false,ORbusy=false,ORt=0,rkMode='cy';
 const getDB=()=>{try{return typeof DB!=='undefined'?DB:null}catch(e){return null}};
@@ -3175,6 +3189,7 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 function confetti(){const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:26},()=>'<span style="left:'+rnd(0,96)+'%;animation-delay:'+(rnd(0,9)/10)+'s">'+pick(['🎉','⭐','✨','🎈','🌟'])+'</span>').join('');$('fi').appendChild(c);setTimeout(()=>c.remove(),3400)}
 function shell(inner,nav){root().innerHTML='<div class="fw">'+inner+'</div>'+(nav?'<div class="nav">'+[['🎮','Jogar',0],['🏆','Ranking',1],['🏅','Medalhas',2]].map(x=>'<button class="'+(tabN==x[2]?'on':'')+'" onclick="FI.tab('+x[2]+')"><span>'+x[0]+'</span>'+x[1]+'</button>').join('')+'</div>':'');$('fi').scrollTop=0}
 const topBar=(back)=>'<div class="top"><button class="bk" onclick="'+(back||'FI.close()')+'">← '+(back?'Voltar':'MathSoni')+'</button><span class="sp"></span><button class="ear" onclick="FI.toggleVoice()" title="Ler perguntas em voz alta">'+(voiceOn?'🔊 Voz ligada':'🔇 Voz')+'</button></div>';
+const esc1=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function who(){const ps=allP();let nm='';try{nm=(typeof ME!=='undefined'&&ME&&ME.name)||''}catch(e){}
  const sel=pick(AVS);window._fiAv=sel;
  shell('<div class="top"><button class="bk" onclick="FI.close()">← MathSoni</button></div><div class="card" style="text-align:center"><div style="font-size:60px">🧒</div><h2>Fundamental I</h2><p class="sub">Jogos de matemática para o 3º ao 5º ano!</p>'+
@@ -3246,12 +3261,18 @@ function rank(){scr='rk';tabN=1;const my=P&&(P.uid||P.id);let body,k=cycIdx();
 function achs(){scr='ac';tabN=2;const n=ACH.filter(x=>P.ach[x[0]]).length;
  shell(topBar()+'<h2>🏅 Medalhas · '+n+'/'+ACH.length+'</h2><div class="ach">'+ACH.map(x=>'<div class="ac'+(P.ach[x[0]]?'':' off')+'"><span class="i">'+x[1]+'</span><b>'+x[2]+'</b>'+x[3]+'</div>').join('')+'</div>',1)}
 function tab(n){if(n==0)home();else if(n==1)rank();else achs()}
-function open(){const id=ls.get(KP+'cur'),p=id&&loadP(id);$('fi').style.display='block';voiceOn=VOZ.on();try{VOZ.refresh()}catch(e){}document.body.style.overflow='hidden';if(p){P=p;home()}else who()}
+function open(){const id=ls.get(KP+'cur'),p=id&&loadP(id);$('fi').style.display='block';voiceOn=VOZ.on();try{VOZ.refresh()}catch(e){}document.body.style.overflow='hidden';if(p){P=p;home();pullP()}else who()}
 function close(){syncNow();$('fi').style.display='none';try{VOZ.refresh()}catch(e){}document.body.style.overflow='';window.FIM=false;try{speechSynthesis.cancel()}catch(e){}G1=null;if(usedGame){usedGame=false;let me=null;try{me=ME}catch(e){}if(me&&typeof menu=='function')menu();else $('login').style.display='block'}}
 window.FI={sync:syncNow,act:actIntro,launch,gameEnd,back,_G:G,_cur:()=>G1&&G1.qs[G1.i],open,close,tab,rkMd,home:()=>home(),who:()=>{try{speechSynthesis.cancel()}catch(e){}who()},mod:levels,start,ans:answer,quit,
  say:()=>{if(G1)spk(qSpeak(G1.qs[G1.i]))},toggleVoice:()=>{VOZ.set(!VOZ.on());voiceOn=VOZ.on();if(!voiceOn)try{speechSynthesis.cancel()}catch(e){}if(scr=='home')home();else if(scr=='lv')levels(cur);else if(scr=='rk')rank();else if(scr=='ac')achs();else if(scr=='play'){const q=G1&&G1.qs[G1.i];const t=document.querySelector('#fi .top .ear');if(t)t.textContent=voiceOn?'🔊 Voz ligada':'🔇 Voz'}},
- pickP:id=>{P=loadP(id);if(P){ls.set(KP+'cur',id);home()}},av:a=>{window._fiAv=a;document.querySelectorAll('#fiAvs button').forEach(b=>b.classList.toggle('on',b.textContent==a))},
- create:()=>{const nm=($('fiNm').value||'').replace(/\s+/g,' ').trim().slice(0,14);if(!nm){toast('Digite seu nome ou apelido');return}const id=slug(nm),ex=loadP(id);if(ex){P=ex;P.av=window._fiAv||P.av}else P={id,name:nm,av:window._fiAv||'🐱',lv:{},pts:0,ok:0,ok1:0,bs:0,days:[],ach:{}};saveP();home()}};
+ pickP:id=>{P=loadP(id);if(P){ls.set(KP+'cur',id);home();pullP()}},claim:()=>{const o=window._fiOn;if(!o)return;window._fiOn=null;takeP(o);saveP();home()},av:a=>{window._fiAv=a;document.querySelectorAll('#fiAvs button').forEach(b=>b.classList.toggle('on',b.textContent==a))},
+ create:async()=>{const nm=($('fiNm').value||'').replace(/\s+/g,' ').trim().slice(0,14);if(!nm){toast('Digite seu nome ou apelido');return}const id=slug(nm),ex=loadP(id),av=window._fiAv||'🐱';
+ const fresh=()=>{P={id,name:nm,av,lv:{},pts:0,ok:0,ok1:0,bs:0,days:[],ach:{}};saveP();home()};
+ if(ex){P=ex;P.av=window._fiAv||P.av;saveP();home();pullP();return}
+ const D=getDB();let on=null;if(D){try{const b=$('fiNm');if(b)b.disabled=true;const sn=await wtp(D.doc('efip/'+id).get(),4500);if(sn&&sn.exists)on=parseOn(sn.data())}catch(e){}}
+ if(!on){fresh();return}
+ window._fiOn=on;scr='ask';
+ shell('<div class="top"><button class="bk" onclick="FI.who()">← Voltar</button></div><div class="card" style="text-align:center"><div style="font-size:60px">'+(on.av||'🧒')+'</div><h2>Esse apelido já existe!</h2><p class="sub">'+esc1(on.name)+' · ⭐ '+stars(on)+' · '+(on.pts||0)+' pts</p><p style="font-size:18px;font-weight:800">É você?</p><button class="big-btn gr" onclick="FI.claim()">Sim, sou eu! 🎉</button><button class="big-btn sec2" onclick="FI.who()">Não, vou escolher outro apelido</button></div>')}};
 })();
 
 </script>
