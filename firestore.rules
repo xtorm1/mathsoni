@@ -17,7 +17,7 @@ service cloud.firestore {
     match /efi/{id} {
       allow read: if true;
       allow create, update: if id.size() <= 20
-        && request.resource.data.size() <= 12
+        && request.resource.data.size() <= 16
         && request.resource.data.n is string
         && request.resource.data.n.size() >= 1
         && request.resource.data.n.size() <= 20
@@ -25,8 +25,23 @@ service cloud.firestore {
         && request.resource.data.sc >= 0
         && request.resource.data.sc <= 1000000000
         && request.resource.data.p is number
-        && request.resource.data.p >= 0;
+        && request.resource.data.p >= 0
+        && (!('ck' in request.resource.data) || request.resource.data.ck is number)
+        && (!('cp' in request.resource.data) || (request.resource.data.cp is number && request.resource.data.cp >= 0))
+        && (!('pk' in request.resource.data) || request.resource.data.pk is number)
+        && (!('pv' in request.resource.data) || (request.resource.data.pv is number && request.resource.data.pv >= 0));
       allow delete: if false;
+    }
+
+    // Campeões de cada ciclo do Fundamental I: só pode ser criado uma vez (nunca alterado nem apagado)
+    match /efichamps/{id} {
+      allow read: if true;
+      allow create: if id.size() <= 10
+        && request.resource.data.size() <= 4
+        && request.resource.data.k is number
+        && request.resource.data.top is list
+        && request.resource.data.top.size() <= 3;
+      allow update, delete: if false;
     }
 
     // Turmas, tarefas, mural/bloqueios/campeões, professores e medalhas de ajudante
