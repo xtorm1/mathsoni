@@ -2288,7 +2288,7 @@ function askPin(done){let o=$('pinm');if(o)o.remove();o=document.createElement('
   else{pinFail++;inp.value='';if(pinFail>=5){pinLock=now+30000;pinFail=0;msg.textContent='PIN incorreto. Aguarde 30s.'}else msg.textContent='PIN incorreto.';inp.focus()}};
  $('pinyes').onclick=tryIt;inp.addEventListener('keydown',e=>{if(e.key=='Enter')tryIt()});
  $('pinno').onclick=()=>{close();try{localStorage.removeItem('ms_name')}catch(e){}ME=null;hideAll();$('login').style.display='block';$('nm').value='';$('lmsg').textContent=''}}
-async function doLogin(raw,cl,av){const name=raw.replace(/\s+/g,' ').trim().slice(0,16);if(!name)return;const id=slug(name),cls=normCls(cl)||undefined;
+async function doLogin(raw,cl,av){const name=raw.replace(/\s+/g,' ').trim().slice(0,16);if(!name)return;GM='f';lsSet('ms_gm','f');const id=slug(name),cls=normCls(cl)||undefined;
  if(isBlk(id)&&id!=='soni'&&!STAFF[id]){$('lmsg').textContent='Esse apelido não pode ser usado. Escolha outro nome.';return}
  if(id==='soni'&&!pinOk()){askPin(()=>doLogin(raw,cl,av));return}
 lsSet('ms_name',name);if(cls)lsSet('ms_cls',cls);
@@ -3190,18 +3190,20 @@ function question(){scr='play';const q=G1.qs[G1.i],m=MODS.find(x=>x.id==G1.id);G
  if(voiceOn)spk(supSpeak(q.p))}
 const PRAISE=['🎉 Muito bem!','🌟 Isso mesmo!','👏 Arrasou!','😄 Acertou!','🚀 Show!','🦉 Perfeito!'];
 function answer(i){if(!G1||G1.lock)return;const q=G1.qs[G1.i],btns=[...document.querySelectorAll('#fi .o')],b=btns[i],fb=$('fiFb');fb.style.visibility='visible';
- if(q.opts[i]===q.ans){G1.lock=true;b.classList.add('ok');btns.forEach(x=>x.disabled=true);const first=G1.tries==0;G1.c++;if(first){G1.f++;G1.run++;if(G1.run>P.bs)P.bs=G1.run}else G1.run=0;P.ok++;if(first)P.ok1++;saveP();P.pts+=first?10:5;G1.res.push(first?2:1);
+ if(q.opts[i]===q.ans){G1.lock=true;b.classList.add('ok');btns.forEach(x=>x.disabled=true);const first=G1.tries==0;G1.c++;if(first){G1.f++;G1.run++;if(G1.run>P.bs)P.bs=G1.run}else G1.run=0;P.ok++;if(first)P.ok1++;saveP();P.pts+=rpf('l'+G1.id+G1.L,first?10:5);G1.res.push(first?2:1);
   fb.className='fb good';fb.textContent=PRAISE[rnd(0,PRAISE.length-1)]+(first?'':' (na segunda tentativa!)');setTimeout(next,first?900:1300)}
  else{G1.tries++;G1.run=0;b.classList.add('no');b.disabled=true;
   if(G1.tries>=2){G1.lock=true;btns.forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.i]===q.ans)x.classList.add('ok')});G1.res.push(0);fb.className='fb bad';fb.innerHTML='A resposta era <b>&nbsp;'+q.ans+'</b>. Vamos para a próxima! 💪';setTimeout(next,2400)}
   else{fb.className='fb hint';fb.innerHTML='🤔 Quase! Tente de novo.<br><span style="font-weight:700">Dica: '+q.hint+'</span>';if(voiceOn)spk('Quase! Tente de novo. Dica: '+supSpeak(q.hint))}}}
 function next(){if(!G1)return;G1.i++;if(G1.i>=NQ)finish();else question()}
+function rpf(key,v){const k=cycIdx();if(!P.rp||P.rp.k!==k)P.rp={k,m:{}};const c=P.rp.m[key]||0;rpf.red=c>=1&&v>0;return c>=1?Math.ceil(v/10):v}
+const rpUp=key=>{P.rp.m[key]=(P.rp.m[key]||0)+1},RPMSG='<p class="sub" style="margin:2px 0">🔁 Repetição: só 10% dos pontos neste ciclo. Módulos novos valem 100%!</p>';
 function finish(){const g=G1,c=g.c,f=g.f;let st=0;if(c>=7)st=1;if(c>=9&&f>=8)st=2;if(c==10&&f>=9)st=3;
- const a=P.lv[g.id]||(P.lv[g.id]=[0,0,0]),old=a[g.L]||0;if(st>a[g.L])a[g.L]=st;P.pts+=st*10;
+ const a=P.lv[g.id]||(P.lv[g.id]=[0,0,0]),old=a[g.L]||0;if(st>a[g.L])a[g.L]=st;const rk='l'+g.id+g.L;P.pts+=rpf(rk,st*10);const red=rpf.red;if(st>=1)rpUp(rk);
  const today=dayStr(new Date());if(!P.days.includes(today))P.days.push(today);P.days=P.days.slice(-120);
  const got=[];ACH.forEach(x=>{if(!P.ach[x[0]]&&x[4](P,{c,f})){P.ach[x[0]]=Date.now();got.push(x)}});saveP();if(st>=1)waterPlant();scr='res';
  const pass=st>=1,m=MODS.find(x=>x.id==g.id),hasNext=pass&&g.L<2,msg=st==3?'Perfeito! Você é incrível! 🏆':st==2?'Muito bom! 👏':st==1?'Você passou! Continue assim! 💪':'Quase lá! Tente de novo, você consegue! 🌈';
- shell('<div class="card res"><div style="font-size:54px">'+(pass?'🎉':'🤗')+'</div><h2>'+msg+'</h2><div class="bs">'+[1,2,3].map(k=>'<span style="animation-delay:'+k*.25+'s">'+(k<=st?'⭐':'☆')+'</span>').join('')+'</div><p class="sub">'+c+' acertos de 10 · '+f+' de primeira</p>'+(st>old?'<p style="font-weight:900;color:#2ea043">+'+(st-old)+' ⭐ nova'+(st-old>1?'s':'')+'!</p>':'')+
+ shell('<div class="card res"><div style="font-size:54px">'+(pass?'🎉':'🤗')+'</div><h2>'+msg+'</h2><div class="bs">'+[1,2,3].map(k=>'<span style="animation-delay:'+k*.25+'s">'+(k<=st?'⭐':'☆')+'</span>').join('')+'</div><p class="sub">'+c+' acertos de 10 · '+f+' de primeira</p>'+(red?RPMSG:'')+(st>old?'<p style="font-weight:900;color:#2ea043">+'+(st-old)+' ⭐ nova'+(st-old>1?'s':'')+'!</p>':'')+
  (got.length?'<div class="card" style="background:#fff3b0;margin:10px 0 0">'+got.map(x=>'<div style="font-weight:900">'+x[1]+' Medalha nova: '+x[2]+'!</div>').join('')+'</div>':'')+'</div>'+
  (hasNext?'<button class="big-btn gr" onclick="FI.start('+(g.L+1)+')">Próximo nível: '+LV[g.L+1]+' ➡️</button>':'')+'<button class="big-btn" onclick="FI.start('+g.L+')">🔁 Jogar de novo</button><button class="big-btn sec2" onclick="FI.mod(\''+g.id+'\')">📋 Níveis do módulo</button><button class="big-btn sec2" onclick="FI.home()">🏠 Início</button>');
  if(pass)confetti();G1=null}
@@ -3209,9 +3211,9 @@ function actIntro(id){const m=ACTS.find(x=>x.id==id);scr='act';cur=id;shell(topB
 let usedGame=false;
 function launch(){const m=ACTS.find(x=>x.id==cur);window.FIM=true;usedGame=true;$('fi').style.display='none';document.body.style.overflow='';try{$('oext').innerHTML=''}catch(e){}if(m.n==1)window.start();else if(m.n==2)window.start2();else if(m.n==3)window.start3();else if(m.n==4)window.start4();else if(m.n==5)window.start5();else if(m.n==12)window.start12();else window.start11()}
 function gameEnd(n,res){const m=ACTS.find(x=>x.n==n);if(!m||!P)return;const a=MS[n](),co=a[1],li=a[2];let st=0;if(res=='win')st=li>=3?3:li==2?2:1;else if(co>=25)st=1;
- if(!P.act)P.act={};const old=P.act[m.id]||0;if(st>old)P.act[m.id]=st;P.pts+=co*3+st*10;P.ok+=co;const today=dayStr(new Date());if(!P.days.includes(today))P.days.push(today);
+ if(!P.act)P.act={};const old=P.act[m.id]||0;if(st>old)P.act[m.id]=st;const rk='a'+m.id;P.pts+=rpf(rk,co*3+st*10);const red=rpf.red;if(res=='win')rpUp(rk);P.ok+=co;const today=dayStr(new Date());if(!P.days.includes(today))P.days.push(today);
  const got=[];ACH.forEach(x=>{if(!P.ach[x[0]]&&x[4](P,null)){P.ach[x[0]]=Date.now();got.push(x)}});saveP();if(res=='win'||co>=10)waterPlant();
- try{$('oext').innerHTML='<div style="font-size:34px;margin:6px 0">'+[1,2,3].map(k=>k<=st?'⭐':'☆').join('')+'</div>'+(st>old?'<p style="font-weight:900;color:#2ea043;margin:2px 0">+'+(st-old)+' ⭐ nova'+(st-old>1?'s':'')+'! (Fundamental I)</p>':'<p class="sub" style="margin:2px 0">Fundamental I · melhor: '+['☆☆☆','⭐☆☆','⭐⭐☆','⭐⭐⭐'][P.act[m.id]]+'</p>')+got.map(x=>'<p style="font-weight:900;margin:2px 0">'+x[1]+' Medalha nova: '+x[2]+'!</p>').join('')}catch(e){}}
+ try{$('oext').innerHTML=(red?RPMSG:'')+'<div style="font-size:34px;margin:6px 0">'+[1,2,3].map(k=>k<=st?'⭐':'☆').join('')+'</div>'+(st>old?'<p style="font-weight:900;color:#2ea043;margin:2px 0">+'+(st-old)+' ⭐ nova'+(st-old>1?'s':'')+'! (Fundamental I)</p>':'<p class="sub" style="margin:2px 0">Fundamental I · melhor: '+['☆☆☆','⭐☆☆','⭐⭐☆','⭐⭐⭐'][P.act[m.id]]+'</p>')+got.map(x=>'<p style="font-weight:900;margin:2px 0">'+x[1]+' Medalha nova: '+x[2]+'!</p>').join('')}catch(e){}}
 function back(){syncNow();window.FIM=false;try{hideAll()}catch(e){}try{$('oext').innerHTML=''}catch(e){}$('fi').style.display='block';document.body.style.overflow='hidden';home()}
 function quit(){G1=null;try{speechSynthesis.cancel()}catch(e){}levels(cur)}
 function rkRow(x,i,me){return '<div class="rk'+(me?' me2':'')+'"><span class="pos">'+(['🥇','🥈','🥉'][i]||i+1)+'</span><span class="av">'+x.a+'</span><span class="nm"><b>'+x.n+'</b><span class="sub">'+title(x.s)[1]+' '+title(x.s)[2]+' · '+x.p+' pts'+(x.m?' · 🏅 '+x.m+(x.me?' '+x.me:''):'')+'</span></span><b>⭐ '+x.s+'</b></div>'}
