@@ -2870,7 +2870,7 @@ const VOZ=(()=>{
   UN.forEach(([u,n])=>{t=t.replace(new RegExp('(\\d|\\?)\\s*'+u+'(?![\\wÀ-ÿ])','g'),(m,d)=>d+' '+n+' ')});
   t=t.replace(/(^|\s)\?(?=\s+\S)/g,'$1 quanto ');
   return t.replace(/\s+/g,' ').trim()}
- function say(t,force){if(!has||!t)return;if(!force&&!on())return;try{const s=fala(t);if(!s)return;speechSynthesis.cancel();setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(s);u.lang='pt-BR';u.rate=.9;const V=speechSynthesis.getVoices();const v=V.find(v=>/^pt[-_]BR/i.test(v.lang))||V.find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}},60)}catch(e){}}
+ function say(t,force,cb){if(!has||!t){cb&&cb();return}if(!force&&!on()){cb&&cb();return}try{const s=fala(t);if(!s){cb&&cb();return}speechSynthesis.cancel();setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(s);u.lang='pt-BR';u.rate=.9;const V=speechSynthesis.getVoices();const v=V.find(v=>/^pt[-_]BR/i.test(v.lang))||V.find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;if(cb)u.onend=u.onerror=()=>cb();speechSynthesis.speak(u)}catch(e){cb&&cb()}},60)}catch(e){cb&&cb()}}
  const inE=()=>{const e=$('fi');return !!window.FIM||!!(e&&e.style.display&&e.style.display!='none')};
  const on=()=>inE()?!!CFG.vozE:!!CFG.voz;
  const q2=t=>t+(String(t).includes('=')?'':' = ?');
@@ -2889,7 +2889,7 @@ const VOZ=(()=>{
  function set(v){const k=inE()?'vozE':'voz';CFG[k]=!!v;lsSet('ms_'+k,v?'1':'0');refresh();last='';if(v){say(cur()||'Voz ligada. Os cálculos serão lidos em voz alta.',true)}else{try{speechSynthesis.cancel()}catch(e){}}try{renderCfg()}catch(e){}}
  ['rQ','tQ','bQ'].forEach(id=>{const e=$(id);if(e&&window.MutationObserver)new MutationObserver(()=>{if(on()&&vis(id)&&e.textContent)say(id=='bQ'?e.textContent:q2(e.textContent))}).observe(e,{childList:true,characterData:true,subtree:true})});
  setInterval(()=>{if(!has||!on())return;const ov=$('ov');if(ov&&ov.style.display=='flex'){last='';return}const n=active();if(!n){last='';return}let t='';try{t=G[n]()}catch(e){}if(!t)return;const k=n+'|'+t;if(k!==last){last=k;say(t)}},300);
- return{on,set,say,force:t=>say(t,true),fala,btns,refresh,cur}
+ return{on,set,say,force:(t,cb)=>say(t,true,cb),fala,btns,refresh,cur}
 })();
 function initUI(){applyCfg();document.querySelectorAll('div[id^=game]').forEach(g=>{if(g.id=='gameT')return;const n=g.id=='game'?'':g.id.slice(4),h=g.querySelector('.hud');if(!h)return;
   const q=document.createElement('button');q.className='hq';q.textContent='?';q.onclick=()=>help(n);h.appendChild(q);const sk=document.createElement('button');sk.className='hq hsp';sk.textContent='🔊';sk.title='Ler a tela em voz alta';sk.style.display='none';sk.onclick=speakScreen;h.appendChild(sk);VOZ.btns(h);
@@ -3163,6 +3163,10 @@ const title=s=>TT.filter(t=>s>=t[0]).pop(),nextT=s=>TT.find(t=>t[0]>s);
 /* ---------- voz ---------- */
 let voiceOn=VOZ.on();
 const spk=txt=>VOZ.force(txt);
+let spkTok=0;
+function spkThen(txt,cb){const t=++spkTok;let done=false;const go=()=>{if(done||t!==spkTok)return;done=true;cb()};VOZ.force(txt,go);setTimeout(go,14000)}
+const optsTxt=q=>{const o=q.opts.map(x=>supSpeak(String(x)));return o.length>1?o.slice(0,-1).join(', ')+' ou '+o[o.length-1]:o[0]}
+const qSpeak=q=>{const base=supSpeak(q.p).replace(/\s*=\s*\?\s*$/,' igual a quanto?');return base+(/[?.!]$/.test(base)?' ':'. ')+'Opções: '+optsTxt(q)+'.'};
 const supSpeak=h=>h.replace(/<sup>2<\/sup>/g,' ao quadrado').replace(/<sup>3<\/sup>/g,' ao cubo');
 /* ---------- UI ---------- */
 let scr='home',tabN=0,G1=null,cur=null;
@@ -3189,13 +3193,13 @@ function dots(){return '<div class="dots">'+G1.qs.map((_,i)=>'<i class="'+(i<G1.
 function question(){scr='play';const q=G1.qs[G1.i],m=MODS.find(x=>x.id==G1.id);G1.tries=0;G1.lock=false;
  shell(topBar('FI.quit()')+'<div class="card q"><div class="sub">'+m.ic+' '+m.nm+' · '+LV[G1.L]+' · conta '+(G1.i+1)+' de '+NQ+'</div>'+dots()+'<div class="p'+(q.big?' big':'')+'">'+q.p+'</div>'+(q.v?'<div class="vis">'+q.v+'</div>':'')+
  '<div class="opts o'+q.opts.length+'">'+q.opts.map((o,i)=>'<button class="o" data-i="'+i+'" onclick="FI.ans('+i+')">'+o+'</button>').join('')+'</div><div class="fb" id="fiFb" style="visibility:hidden"> </div><div style="margin-top:8px"><button class="ear" onclick="FI.say()">🔊 Ouvir a pergunta</button></div></div>');
- if(voiceOn)spk(supSpeak(q.p))}
+ if(voiceOn)spk(qSpeak(q))}
 const PRAISE=['🎉 Muito bem!','🌟 Isso mesmo!','👏 Arrasou!','😄 Acertou!','🚀 Show!','🦉 Perfeito!'];
 function answer(i){if(!G1||G1.lock)return;const q=G1.qs[G1.i],btns=[...document.querySelectorAll('#fi .o')],b=btns[i],fb=$('fiFb');fb.style.visibility='visible';
  if(q.opts[i]===q.ans){G1.lock=true;b.classList.add('ok');btns.forEach(x=>x.disabled=true);const first=G1.tries==0;G1.c++;if(first){G1.f++;G1.run++;if(G1.run>P.bs)P.bs=G1.run}else G1.run=0;P.ok++;if(first)P.ok1++;saveP();G1.res.push(first?2:1);
-  fb.className='fb good';fb.textContent=PRAISE[rnd(0,PRAISE.length-1)]+(first?'':' (na segunda tentativa!)');setTimeout(next,first?900:1300)}
+  fb.className='fb good';const pr=PRAISE[rnd(0,PRAISE.length-1)]+(first?'':' (na segunda tentativa!)'),g0=G1;fb.textContent=pr;if(voiceOn)spkThen(pr.replace(/[()]/g,''),()=>{if(G1===g0)setTimeout(next,300)});else setTimeout(next,first?900:1300)}
  else{G1.tries++;G1.run=0;b.classList.add('no');b.disabled=true;
-  if(G1.tries>=2){G1.lock=true;btns.forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.i]===q.ans)x.classList.add('ok')});G1.res.push(0);fb.className='fb bad';fb.innerHTML='A resposta era <b>&nbsp;'+q.ans+'</b>. Vamos para a próxima! 💪';setTimeout(next,2400)}
+  if(G1.tries>=2){G1.lock=true;btns.forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.i]===q.ans)x.classList.add('ok')});G1.res.push(0);fb.className='fb bad';fb.innerHTML='A resposta era <b>&nbsp;'+q.ans+'</b>. Vamos para a próxima! 💪';const g1=G1;if(voiceOn)spkThen('Não foi dessa vez. A resposta certa era '+supSpeak(String(q.ans))+'. Vamos para a próxima!',()=>{if(G1===g1)setTimeout(next,300)});else setTimeout(next,2400)}
   else{fb.className='fb hint';fb.innerHTML='🤔 Quase! Tente de novo.<br><span style="font-weight:700">Dica: '+q.hint+'</span>';if(voiceOn)spk('Quase! Tente de novo. Dica: '+supSpeak(q.hint))}}}
 function next(){if(!G1)return;G1.i++;if(G1.i>=NQ)finish();else question()}
 function rpf(key,v){const k=cycIdx();if(!P.rp||P.rp.k!==k)P.rp={k,m:{}};const c=P.rp.m[key]||0;rpf.red=c>=1&&v>0;return c>=1?Math.ceil(v/10):v}
@@ -3217,7 +3221,7 @@ function gameEnd(n,res){const m=ACTS.find(x=>x.n==n);if(!m||!P)return;const a=MS
  const got=[];ACH.forEach(x=>{if(!P.ach[x[0]]&&x[4](P,null)){P.ach[x[0]]=Date.now();got.push(x)}});saveP();if(res=='win'||co>=10)waterPlant();
  try{$('oext').innerHTML=(red?RPMSG:'')+'<div style="font-size:34px;margin:6px 0">'+[1,2,3].map(k=>k<=st?'⭐':'☆').join('')+'</div>'+(st>old?'<p style="font-weight:900;color:#2ea043;margin:2px 0">+'+(st-old)+' ⭐ nova'+(st-old>1?'s':'')+'! (Fundamental I)</p>':'<p class="sub" style="margin:2px 0">Fundamental I · melhor: '+['☆☆☆','⭐☆☆','⭐⭐☆','⭐⭐⭐'][P.act[m.id]]+'</p>')+got.map(x=>'<p style="font-weight:900;margin:2px 0">'+x[1]+' Medalha nova: '+x[2]+'!</p>').join('')}catch(e){}}
 function back(){syncNow();window.FIM=false;try{hideAll()}catch(e){}try{$('oext').innerHTML=''}catch(e){}$('fi').style.display='block';document.body.style.overflow='hidden';home()}
-function quit(){G1=null;try{speechSynthesis.cancel()}catch(e){}levels(cur)}
+function quit(){G1=null;spkTok++;try{speechSynthesis.cancel()}catch(e){}levels(cur)}
 const cyEnd=k=>new Date(CY0+(k+1)*CYD),dm=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'),cyRange=k=>dm(new Date(CY0+k*CYD))+' a '+dm(new Date(CY0+(k+1)*CYD-864e5));
 let ORc=null,ORct=0,CH=null,CHt=0,chkK=-9;
 function rkRow(x,i,me,cy){return '<div class="rk'+(me?' me2':'')+'"><span class="pos">'+(['🥇','🥈','🥉'][i]||i+1)+'</span><span class="av">'+x.a+'</span><span class="nm"><b>'+x.n+'</b><span class="sub">'+(cy?x.cp+' pts no ciclo · ⭐ '+x.s:title(x.s)[1]+' '+title(x.s)[2]+' · '+x.p+' pts')+(x.m?' · 🏅 '+x.m+(x.me?' '+x.me:''):'')+'</span></span><b>'+(cy?x.cp:'⭐ '+x.s)+'</b></div>'}
@@ -3245,7 +3249,7 @@ function tab(n){if(n==0)home();else if(n==1)rank();else achs()}
 function open(){const id=ls.get(KP+'cur'),p=id&&loadP(id);$('fi').style.display='block';voiceOn=VOZ.on();try{VOZ.refresh()}catch(e){}document.body.style.overflow='hidden';if(p){P=p;home()}else who()}
 function close(){syncNow();$('fi').style.display='none';try{VOZ.refresh()}catch(e){}document.body.style.overflow='';window.FIM=false;try{speechSynthesis.cancel()}catch(e){}G1=null;if(usedGame){usedGame=false;let me=null;try{me=ME}catch(e){}if(me&&typeof menu=='function')menu();else $('login').style.display='block'}}
 window.FI={sync:syncNow,act:actIntro,launch,gameEnd,back,_G:G,_cur:()=>G1&&G1.qs[G1.i],open,close,tab,rkMd,home:()=>home(),who:()=>{try{speechSynthesis.cancel()}catch(e){}who()},mod:levels,start,ans:answer,quit,
- say:()=>{if(G1)spk(supSpeak(G1.qs[G1.i].p))},toggleVoice:()=>{VOZ.set(!VOZ.on());voiceOn=VOZ.on();if(!voiceOn)try{speechSynthesis.cancel()}catch(e){}if(scr=='home')home();else if(scr=='lv')levels(cur);else if(scr=='rk')rank();else if(scr=='ac')achs();else if(scr=='play'){const q=G1&&G1.qs[G1.i];const t=document.querySelector('#fi .top .ear');if(t)t.textContent=voiceOn?'🔊 Voz ligada':'🔇 Voz'}},
+ say:()=>{if(G1)spk(qSpeak(G1.qs[G1.i]))},toggleVoice:()=>{VOZ.set(!VOZ.on());voiceOn=VOZ.on();if(!voiceOn)try{speechSynthesis.cancel()}catch(e){}if(scr=='home')home();else if(scr=='lv')levels(cur);else if(scr=='rk')rank();else if(scr=='ac')achs();else if(scr=='play'){const q=G1&&G1.qs[G1.i];const t=document.querySelector('#fi .top .ear');if(t)t.textContent=voiceOn?'🔊 Voz ligada':'🔇 Voz'}},
  pickP:id=>{P=loadP(id);if(P){ls.set(KP+'cur',id);home()}},av:a=>{window._fiAv=a;document.querySelectorAll('#fiAvs button').forEach(b=>b.classList.toggle('on',b.textContent==a))},
  create:()=>{const nm=($('fiNm').value||'').replace(/\s+/g,' ').trim().slice(0,14);if(!nm){toast('Digite seu nome ou apelido');return}const id=slug(nm),ex=loadP(id);if(ex){P=ex;P.av=window._fiAv||P.av}else P={id,name:nm,av:window._fiAv||'🐱',lv:{},pts:0,ok:0,ok1:0,bs:0,days:[],ach:{}};saveP();home()}};
 })();
