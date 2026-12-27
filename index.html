@@ -15,7 +15,7 @@ function g(k){try{return localStorage.getItem(k)}catch(e){return null}}function 
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.INSTALL_OK=true;var b=document.getElementById('inst');if(b&&b.style.display==='flex')show();});
 addEventListener('appinstalled',function(){p('ms_inst','done');hide();});
 function hide(){var b=document.getElementById('inst');if(b)b.style.display='none'}
-function gameOpen(){var l=document.querySelectorAll('div[id^=game],#gTR,#gBO,#fi,#ov'),i;for(i=0;i<l.length;i++){var s=l[i].style.display;if(s&&s!=='none')return true}return false}
+function gameOpen(){var l=document.querySelectorAll('div[id^=game],#gTR,#gBO,#fi,#ag,#ov'),i;for(i=0;i<l.length;i++){var s=l[i].style.display;if(s&&s!=='none')return true}return false}
 function build(){var b=document.createElement('div');b.id='inst';b.innerHTML='<img src="icon-coruja-192.png" alt=""><span>📲 Instale o MathSoni no celular<small id="instT"></small></span><button class="ok" id="instOk"></button><button class="no" id="instNo">Agora não</button>';document.body.appendChild(b);
 document.getElementById('instNo').onclick=function(){p('ms_inst_no',Date.now());hide()};
 document.getElementById('instOk').onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(c){dp=null;if(c&&c.outcome==='accepted')p('ms_inst','done');else p('ms_inst_no',Date.now());hide()})}else{p('ms_inst_no',Date.now());hide()}};}
@@ -273,6 +273,18 @@ html.cb canvas{filter:url(#cbf)}
 #fiEntry .fie-tx small{font-size:11.5px;line-height:1.3}
 #fiEntry .fie-go{font-size:12px;padding:7px 9px;border-radius:12px}
 @media(max-width:380px){#fiEntry .fie-tx b{font-size:17px}#fiEntry .fie-ic{width:40px;height:40px;font-size:26px}}
+#ag{position:fixed;inset:0;z-index:9000;display:none;background:Canvas;color-scheme:light dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#ag iframe{display:block;width:100%;height:100%;border:0}
+#agEntry{display:flex;align-items:center;gap:10px;width:100%;font-family:inherit;text-align:left;padding:9px 11px;margin:0 0 12px;border-radius:18px;border:3px solid #fff;background:linear-gradient(110deg,#14603a,#2f8a4e 60%,#7fae3f);color:#fff;cursor:pointer;box-shadow:0 4px 0 #0b3a22,0 6px 16px rgba(20,96,58,.35)}
+#agEntry:active{transform:translateY(3px);box-shadow:0 1px 0 #0b3a22}
+#agEntry .fie-ic{flex:none;width:46px;height:46px;font-size:28px;line-height:1;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#agEntry .fie-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#agEntry .fie-row{display:flex;align-items:center;gap:7px;max-width:100%}
+#agEntry b{font-size:19px;font-weight:900;line-height:1.15;white-space:nowrap}
+#agEntry .fie-bd{font-style:normal;font-size:10.5px;font-weight:900;line-height:1;background:#ffc928;color:#2a1a00;border-radius:99px;padding:3px 8px;white-space:nowrap}
+#agEntry small{font-size:11.5px;font-weight:700;line-height:1.3}
+#agEntry .fie-go{flex:none;background:#ffc928;color:#2a1a00;font-weight:900;font-size:12px;border-radius:12px;padding:7px 9px}
+@media(max-width:380px){#agEntry .fie-go{display:none}#agEntry .fie-ic{width:40px;height:40px;font-size:24px}}
 
 .rkseg{display:flex;gap:6px;margin:0 0 8px}
 .rkseg button{flex:1;font-family:inherit;font-weight:900;font-size:13px;padding:8px 6px;border-radius:12px;border:2px solid #2b2350;background:#fff;color:#2b2350;cursor:pointer}
@@ -285,7 +297,7 @@ html.cb canvas{filter:url(#cbf)}
 <div id="login"><div class="lg">🦉</div><h1>MathSoni</h1><p class="sub">Escolha seu personagem (deslize para ver mais) e digite seu nome.<br>Use um apelido ou só o primeiro nome. Não escreva o nome completo!</p><div id="avs"></div><input id="nm" maxlength="16" placeholder="Seu nome ou apelido" autocomplete="off"><input id="cl" type="hidden"><div id="lgc"></div><div id="gms"></div><button onclick="loginClick()" style="font-size:20px;padding:12px 40px">Entrar</button><p class="hint" id="lmsg"></p><p class="mut sm" style="margin-top:14px;opacity:.7;text-align:center">© 2026 S. R. Beltrame - MathSoni · Todos os direitos reservados.<br>Proibida a cópia, redistribuição ou uso comercial sem autorização.</p></div>
 <div id="menu" style="display:none">
   <div id="hdr"></div>
-  <div id="tab0"><div id="miss"></div><button id="fiEntry" onclick="FI.open()"><span class="fie-ic">🧒</span><span class="fie-tx"><span class="fie-row"><b>Fundamental I</b><i class="fie-bd">3º ao 5º ano</i></span><small>Um app dentro do app: jogos simples e ranking próprio.</small></span><span class="fie-go">JOGAR ▶</span></button><div id="board"></div><div id="task"></div><div id="home"></div><p class="hint" id="best"></p></div>
+  <div id="tab0"><div id="miss"></div><button id="agEntry" style="display:none" onclick="AGX.abre()"><span class="fie-ic">🚜</span><span class="fie-tx"><span class="fie-row"><b>Agro</b><i class="fie-bd">Ensino técnico</i></span><small>A matemática do campo, com ranking e medalhas próprios.</small></span><span class="fie-go">ABRIR ▶</span></button><button id="fiEntry" onclick="FI.open()"><span class="fie-ic">🧒</span><span class="fie-tx"><span class="fie-row"><b>Fundamental I</b><i class="fie-bd">3º ao 5º ano</i></span><small>Um app dentro do app: jogos simples e ranking próprio.</small></span><span class="fie-go">JOGAR ▶</span></button><div id="board"></div><div id="task"></div><div id="home"></div><p class="hint" id="best"></p></div>
   <div id="tab1" style="display:none"><div class="seg"><button id="sg0" class="on" onclick="rkSeg(0)">🏆 Ranking</button><button id="sg1" onclick="rkSeg(1)">📡 Ao vivo</button></div>
    <div id="rkV"><div id="cls"></div><div id="rkm"></div><div id="chips"></div><div id="rk"></div></div>
    <div id="lvV" style="display:none"><p class="mut sm">Resultados dos jogadores assim que concluem um módulo ou são eliminados.</p><div id="lvf"></div></div></div>
@@ -296,6 +308,7 @@ html.cb canvas{filter:url(#cbf)}
 <div id="mas"></div><div id="helpb" onclick="this.style.display='none'"></div>
 <div id="onb"><div class="card" id="onbc"></div></div>
 <div id="fi"><div id="fiBody"></div></div>
+<div id="ag"></div>
 <div id="toast"></div>
 <div id="game">
   <div class="hud"><button class="g" onclick="menu()">← Menu</button><span id="lv"></span><span id="sc"></span><span id="hp"></span></div>
@@ -2297,7 +2310,7 @@ lsSet('ms_name',name);if(cls)lsSet('ms_cls',cls);
  if(DB){try{const sn=await Promise.race([DB.doc('players/'+id).get(),new Promise(r=>setTimeout(r,3000))]);
   if(sn&&sn.exists&&ME&&ME.id==id){ME=unX(Object.assign({},DEF,sn.data(),{name,gm:ME.gm}));if(cls)ME.cls=cls;if(av)ME.av=av;clsSel=ME.cls||'';setBests();renderAll()}}catch(e){}}
  if(ME&&ME.id==id){if(!ME.av)ME.av=selAv;const z=expirePts(ME);if(z){setBests();renderAll()}if(cls||av||z)saveMe();if(!ME.ob)showOnb()}}
-function logout(){ME=null;setTimeout(renderLgCls,0);hideAll();$('login').style.display='block';$('nm').value='';$('cl').value='';$('lmsg').textContent=''}
+function logout(){ME=null;renderAg();setTimeout(renderLgCls,0);hideAll();$('login').style.display='block';$('nm').value='';$('cl').value='';$('lmsg').textContent=''}
 function tab(n){for(let i=0;i<5;i++){$('tab'+i).style.display=i==n?'block':'none';document.querySelectorAll('.tb')[i].classList.toggle('on',i==n)}if(ME)renderAll()}
 const list=()=>Object.entries(online?PLAYERS:localAll()).map(([id,d])=>Object.assign({id},d)).filter(p=>!(typeof BOARD!=='undefined'&&BOARD['blk_'+p.id])),listC=()=>list().filter(p=>!clsSel||p.cls===clsSel),clsList=()=>[...new Set(list().map(p=>p.cls).filter(Boolean))].sort(),nWins=p=>Object.values(p.mods||{}).filter(m=>m.wins>0).length;
 const lastTs=p=>(p.last&&p.last.ts)||((p.hist&&p.hist[0]&&p.hist[0].ts)||0),ativo=p=>true;
@@ -2385,7 +2398,7 @@ function renderOv(){if(!OV||!ME)return;const o=OV,a=arenaOf(ME.tr),rk=rankFor(o.
  if(o.ng&&o.ng.length)h+='<div style="margin-top:10px">'+o.ng.map(a=>'<div class="md on"><span class="ic">'+a.ic+'</span><span style="text-align:left"><b>Nova conquista!</b><br>'+esc(a.nm)+' · <span class="mut sm">'+esc(a.ds)+'</span></span></div>').join('')+'</div>';
  if(o.res=='win'&&!EZ())h+='<div style="margin-top:10px"><button style="background:#6b46c1" onclick="bossStart('+o.n+')">👹 Enfrentar o Chefão</button></div>';
  $('oext').innerHTML=h}
-function renderAll(){if(!ME)return;renderProf();renderRank();renderLive();renderHist();renderAch();showBest();renderOv()}
+function renderAll(){renderAg();if(!ME)return;renderProf();renderRank();renderLive();renderHist();renderAch();showBest();renderOv()}
 /* repetição: depois da 1ª conclusão (módulo+modo) no ciclo, ganho = 10% (arredondado p/ cima) */
 function RPF(d,n,g,v){const k=cycIdx();if(!d.rp||d.rp.k!==k)d.rp={k,m:{}};const c=d.rp.m[g+n]||0;RPF.red=c>=1&&v>0;return c>=1?Math.ceil(v/10):v}
 async function report(n,res){
@@ -2655,7 +2668,16 @@ function cycGm(){if(!ME)return;const o=['f','m','d'],g=o[(o.indexOf(ME.gm||GM)+1
 function setGM(g){GM=g;lsSet('ms_gm',g);renderGms()}
 function renderGms(){const e=$('gms');if(e)e.innerHTML='<div class="mut sm" style="margin:6px 0 2px">Escolha o modo de jogo:</div>'+['f','m','d'].map(g=>'<button class="chip'+(GM==g?' on':'')+'" onclick="setGM(\''+g+'\')">'+GMN[g]+'</button>').join('')+'<div class="mut sm" style="margin:2px 0 8px">'+GMD[GM]+'</div>'}
 function renderLgCls(){renderGms();const e=$('lgc');if(e)e.innerHTML=clsChips('cl')||'<div class="mut sm" style="margin:6px 0">Ainda não há turmas. O professor precisa criar as turmas primeiro.</div>'}
-function mkCls(){const v=normCls($('ncN').value);if(!isTch()||!v)return;CLASSES[v]={by:ME.name,ts:Date.now()};lsSet('ms_classes',JSON.stringify(CLASSES));if(DB)try{DB.doc('classes/'+v).set(CLASSES[v])}catch(e){}teacherSel=v;toast('👥 Turma '+v+' criada!');renderAll()}
+/* ===== SEÇÃO AGRO: só para turmas do Agro (nome com AGRO ou marcadas pelo professor) e professores ===== */
+const agCls=c=>{const d=CLASSES[c];return d&&typeof d.ag==='boolean'?d.ag:/AGRO/.test(normCls(c))},agOk=()=>!!ME&&(isTch()||(!!ME.cls&&agCls(ME.cls)));
+function setAg(v,on){if(!isTch()||!v)return;CLASSES[v]=Object.assign({by:ME.name,ts:Date.now()},CLASSES[v],{ag:!!on});lsSet('ms_classes',JSON.stringify(CLASSES));if(DB)try{DB.doc('classes/'+v).set(CLASSES[v]).catch(()=>toast('Não foi possível salvar. Tente de novo.'))}catch(e){}toast(on?'🚜 Agro liberado para a turma '+v:'Agro fechado para a turma '+v);renderAll()}
+function renderAg(){const e=$('agEntry');if(e)e.style.display=agOk()?'flex':'none';const g=$('ag');if(g&&g.firstChild&&(!ME||g.dataset.id!==ME.id))AGX.tira()}
+window.AGX={eu:()=>ME?{id:ME.id,nm:ME.name,cl:isTch()?'':(ME.cls||''),staff:isTch()}:null,db:()=>DB,blk:id=>isBlk(id),
+ rega:()=>{try{if(ME){const d0=ME.sd;touchStreak(ME);if(ME.sd!==d0)saveMe()}}catch(e){}},
+ abre(){if(!agOk())return;const g=$('ag');g.dataset.id=ME.id;g.innerHTML='<iframe src="agro.html?v=1" title="MathSoni Agro"></iframe>';g.style.display='block';document.body.style.overflow='hidden'},
+ tira(){const g=$('ag');g.innerHTML='';g.style.display='none';document.body.style.overflow=''},
+ fecha(){const g=$('ag'),f=g.firstChild;g.style.display='none';document.body.style.overflow='';let p=null;try{p=f.contentWindow.AGRO.sai()}catch(e){}const fim=()=>{if(g.firstChild===f&&g.style.display==='none')g.innerHTML=''};Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(r,9000))]).then(fim,fim);if(ME)renderAll()}};
+function mkCls(){const v=normCls($('ncN').value);if(!isTch()||!v)return;CLASSES[v]=Object.assign({},CLASSES[v],{by:ME.name,ts:Date.now()});lsSet('ms_classes',JSON.stringify(CLASSES));if(DB)try{DB.doc('classes/'+v).set(CLASSES[v])}catch(e){}teacherSel=v;toast('👥 Turma '+v+' criada!');renderAll()}
 let delAsk='';
 function askDel(v){delAsk=v;renderTeacher()}
 async function rmCls(v){if(!isTch()||!v)return;delAsk='';delete CLASSES[v];lsSet('ms_classes',JSON.stringify(CLASSES));delete TASKS[v];lsSet('ms_tasks',JSON.stringify(TASKS));
@@ -2778,12 +2800,12 @@ const TKI={feita:'✅',pendente:'⏳',atrasada:'❌','':'—'};
 function renderTeacher(){const e=$('tch');if(!e)return;if(!isTch()){e.innerHTML='';return}
  const cl=allCls(),dev=isDev(),ALL='__all';if(!teacherSel||(teacherSel!=ALL&&!cl.includes(teacherSel)))teacherSel=cl.includes(ME.cls)?ME.cls:(cl[0]||ALL);
  let h='<div class="card"><b>'+roleName()+'</b><div class="mut sm">'+(dev?'Acesso total: turmas, tarefas, professores e relatórios.':'Você pode jogar, criar turmas, atribuir tarefas e ver os relatórios de todas as turmas.')+'</div>';
- h+='<div style="margin:8px 0"><b>Criar turma</b><br><input id="ncN" maxlength="12" placeholder="Ex.: 7A" style="font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bd);width:160px;background:var(--card);color:var(--fg)"> <button onclick="mkCls()">➕ Criar turma</button><div class="mut sm">Os alunos verão a turma na tela de entrada e é só tocar nela.</div></div>';
+ h+='<div style="margin:8px 0"><b>Criar turma</b><br><input id="ncN" maxlength="12" placeholder="Ex.: 7A" style="font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bd);width:160px;background:var(--card);color:var(--fg)"> <button onclick="mkCls()">➕ Criar turma</button><div class="mut sm">Os alunos verão a turma na tela de entrada e é só tocar nela. Turma com AGRO no nome, como 1AGRO, já abre a seção Agro.</div></div>';
  if(dev){const sf=Object.entries(STAFF);h+='<div style="margin:10px 0"><b>Professores cadastrados</b><div class="mut sm">Digite o nome com que o(a) professor(a) vai entrar no app.</div><input id="stN" maxlength="16" placeholder="Nome do(a) professor(a)" style="font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bd);width:190px;background:var(--card);color:var(--fg)"> <button onclick="addStaff()">➕ Cadastrar</button>'+(sf.length?sf.map(([id,d])=>'<div class="rw"><span>👩‍🏫</span><span class="nm">'+esc(d.name||id)+'</span><button class="lk" onclick="rmStaff(\''+id+'\')">remover</button></div>').join(''):'<div class="mut sm">Nenhum professor cadastrado.</div>')+'</div>'}
  if(!cl.length){e.innerHTML=h+'<div class="mut sm">Nenhuma turma ainda.</div></div>';return}
  h+='<div style="margin:8px 0"><b>Relatórios</b><br><button class="chip'+(teacherSel==ALL?' on':'')+'" onclick="teacherSel=\''+ALL+'\';renderTeacher()">Todas</button>'+cl.map(t=>'<button class="chip'+(t==teacherSel?' on':'')+'" onclick="teacherSel=\''+t+'\';renderTeacher()">'+esc(t)+'</button>').join('')+(teacherSel!=ALL?(delAsk==teacherSel?'<div class="nbi" style="margin-top:6px"><b>Excluir a turma '+esc(teacherSel)+'?</b><br><small>Os alunos ficam sem turma, mas mantêm troféus e medalhas.</small><br><button style="background:#ff6b6b;margin:6px 6px 0 0" onclick="rmCls(\''+teacherSel+'\')">Sim, excluir</button><button style="background:var(--bd);color:var(--fg);box-shadow:none" onclick="askDel(\'\')">Cancelar</button></div>':' <button class="lk" onclick="askDel(\''+teacherSel+'\')">🗑️ excluir turma</button>'):'')+'</div>';
  const all=teacherSel==ALL,st=list().filter(p=>all?!!p.cls:p.cls===teacherSel).sort(tsCmp),tk=all?null:TASKS[teacherSel];
- if(!all){const bd=BOARD[teacherSel];h+='<div style="margin:6px 0"><b>📌 Mural da turma</b>'+(bd?'<div class="mut sm" style="white-space:pre-wrap">Atual: '+esc(bd.msg)+' <button class="lk" onclick="delBoard()">remover</button></div>':'<div class="mut sm">Nenhum recado.</div>')+'<textarea id="bdM" maxlength="200" rows="2" placeholder="Recado ou desafio da semana (até 200 letras)" style="font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bd);width:100%;box-sizing:border-box;background:var(--card);color:var(--fg)"></textarea><button onclick="setBoard()">Publicar no mural</button></div>';h+='<div style="margin:6px 0"><b>Tarefa de casa</b> '+(tk&&MN[tk.mod]?'<div class="mut sm">Atual: '+esc(tkGoal(tk))+(tk.due?' · até '+esc(tk.due.split('-').reverse().join('/')):'')+' <button class="lk" onclick="delTask()">remover</button>'+'</div>':'<div class="mut sm">Nenhuma tarefa.</div>');
+ if(!all){const on=agCls(teacherSel);h+='<div style="margin:6px 0 10px"><b>🚜 Seção Agro</b><div class="mut sm">'+(on?'Liberada: os alunos desta turma veem o cartão do Agro.':'Fechada: esta turma não vê o Agro.')+'</div><button onclick="setAg(\''+teacherSel+'\','+(on?0:1)+')">'+(on?'Fechar para a turma ':'Liberar para a turma ')+esc(teacherSel)+'</button></div>';const bd=BOARD[teacherSel];h+='<div style="margin:6px 0"><b>📌 Mural da turma</b>'+(bd?'<div class="mut sm" style="white-space:pre-wrap">Atual: '+esc(bd.msg)+' <button class="lk" onclick="delBoard()">remover</button></div>':'<div class="mut sm">Nenhum recado.</div>')+'<textarea id="bdM" maxlength="200" rows="2" placeholder="Recado ou desafio da semana (até 200 letras)" style="font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bd);width:100%;box-sizing:border-box;background:var(--card);color:var(--fg)"></textarea><button onclick="setBoard()">Publicar no mural</button></div>';h+='<div style="margin:6px 0"><b>Tarefa de casa</b> '+(tk&&MN[tk.mod]?'<div class="mut sm">Atual: '+esc(tkGoal(tk))+(tk.due?' · até '+esc(tk.due.split('-').reverse().join('/')):'')+' <button class="lk" onclick="delTask()">remover</button>'+'</div>':'<div class="mut sm">Nenhuma tarefa.</div>');
   h+='<select id="tkM" style="font:inherit;padding:8px;border-radius:10px;margin:4px 4px 4px 0">'+Object.keys(MN).sort((a,b)=>dn(a)-dn(b)).map(n=>'<option value="'+n+'">'+dn(n)+' · '+esc(MN[n])+'</option>').join('')+'</select><select id="tkL" style="font:inherit;padding:8px;border-radius:10px;margin:4px 4px 4px 0"><option value="0">Concluir o módulo</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'">Até o nível '+n+' ('+QPL*n+' acertos)</option>').join('')+'</select><input id="tkD" type="date" style="font:inherit;padding:8px;border-radius:10px;margin-right:4px"><button onclick="setTask()">Atribuir à turma '+esc(teacherSel)+'</button>';h+='</div>';
   {const C=TASKS['wk_'+teacherSel],dd=new Date(Date.now()+7*864e5),ds=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0'),sel='font:inherit;padding:8px;border-radius:10px;margin:4px 4px 4px 0';
   const fin=C&&MN[C.mod]?st.filter(p=>(p.wc||[]).includes(wkKey2(C,teacherSel))).length:0;
