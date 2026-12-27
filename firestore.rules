@@ -97,6 +97,45 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Ranking do Info (resumo público por aluno). Ninguém apaga.
+    match /info/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 26
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.cl is string
+        && request.resource.data.cl.size() <= 12
+        && request.resource.data.a is string
+        && request.resource.data.a.size() <= 20
+        && request.resource.data.p is number
+        && request.resource.data.p >= 0
+        && request.resource.data.p <= 1000000
+        && request.resource.data.t is number
+        && request.resource.data.t >= 0
+        && request.resource.data.t <= 1000000
+        && request.resource.data.yt is number
+        && request.resource.data.yt >= 0
+        && request.resource.data.ck is map
+        && request.resource.data.ck.size() <= 10;
+      allow delete: if false;
+    }
+
+    // Progresso do Info guardado por apelido (para continuar em outro aparelho). Ninguém apaga.
+    match /infop/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 3
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.d is string
+        && request.resource.data.d.size() <= 200000
+        && request.resource.data.u is number;
+      allow delete: if false;
+    }
+
     // Turmas, tarefas, mural/bloqueios/campeões, professores e medalhas de ajudante
     match /{col}/{id} {
       allow read: if col in ['classes','tasks','board','staff','kudos'];
