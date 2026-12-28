@@ -67,7 +67,7 @@ min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,
 #agro .scene svg{max-width:760px;margin:auto;touch-action:pan-y}
 #agro .scene.aim svg{touch-action:none;cursor:ns-resize}
 #agro .dots{display:flex;gap:6px}#agro .dots i{height:8px;flex:1;border-radius:4px;background:var(--line)}#agro .dots i.on{background:var(--green)}
-#agro .opts{display:grid;gap:10px}#agro .opts button{justify-content:flex-start;text-align:left;font-weight:700}
+#agro .opts{display:grid;gap:8px}#agro .opts button{justify-content:flex-start;text-align:left;font-weight:700;min-height:44px;padding:8px 14px}
 #agro .ne{border-radius:14px;padding:16px;border:2px solid var(--green);display:grid;gap:8px}#agro .ne h3:not(:first-child){margin-top:8px}#agro .ne ol{margin:0;padding-left:22px;display:grid;gap:6px}#agro .ne .row{margin-top:8px}
 #agro .cjn{display:grid;gap:14px}#agro .cjn>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}#agro .cjn i{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--green);display:grid;place-items:center;font:900 28px/1 "Cambria Math","STIX Two Math",Nunito,serif}#agro .cjn p{margin-top:2px}
 #agro .opd button{padding:10px 14px;justify-content:center}#agro .opd svg{width:180px;max-width:100%}#agro .opt3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#agro .opt3 button{justify-content:center;text-align:center;padding:12px 6px}
@@ -2946,7 +2946,7 @@ for(let i=0;i<80;i++){v=k==='D'?DZ[p].gen(ty):PR[p].gen(k);g=sig(p,v);const n=l.
 D.hist[id]=[...l.filter(x=>x!==best[1]),best[1]].slice(-12);
 return{p,v:best[0],i:0,x:[],w:0,hint:0,msg:'',ok:0,sc:[],g:0,ln:0,pw:0}}
 const mix9=k=>[0,1,2].sort((a,b)=>hs(k+a+'x')-hs(k+b+'x'));
-const opB=(s,r)=>`<div class="opts${s.draw?' opd':''}">${(r.pm&&r.pm.length===s.o.length?r.pm:(r.pm=mix(s.o.map((_,i)=>i)),save(),r.pm)).map(i=>`<button data-o="${i}" ${r.x.includes(i)?'disabled':''} ${s.oa?`aria-label="Bolinha ${s.oa[i]}"`:''}>${s.o[i]}</button>`).join('')}</div>`;
+const opB=(s,r)=>`<div class="opts${s.draw?' opd':s.o.every(o=>String(o).replace(/<[^>]*>/g,'').length<=22)?' opt3':''}">${(r.pm&&r.pm.length===s.o.length?r.pm:(r.pm=mix(s.o.map((_,i)=>i)),save(),r.pm)).map(i=>`<button data-o="${i}" ${r.x.includes(i)?'disabled':''} ${s.oa?`aria-label="Bolinha ${s.oa[i]}"`:''}>${s.o[i]}</button>`).join('')}</div>`;
 function run(){if(D.run.rv)return runRev();const r=D.run,v=r.v,S=steps(),s=S[r.i];let c='',bt='';
 if(s.t==='est')c=`<p class="big"><span id="ag-ev">${r.est||10}</span> m</p><input id="ag-est" type="range" min="5" max="45" value="${r.est||10}" aria-label="Seu palpite em metros"><button class="go" data-next>Esse é meu palpite</button>`;
 if(s.t==='walk')c=`<input id="ag-walk" type="range" min="5" max="40" value="${45-v.pos}" aria-label="Andar em direção à árvore"><p id="ag-w"></p><button class="go" id="ag-lock" data-next>Parar aqui</button>`;

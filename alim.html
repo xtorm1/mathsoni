@@ -29,10 +29,10 @@ min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,
 #app .deg{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;align-items:center;width:100%;text-align:left;justify-content:stretch;padding:14px;margin-bottom:10px}
 .deg i{grid-row:span 2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;background:var(--soft);color:var(--ac)}.deg.ok i{background:var(--ac);color:var(--on)}.deg small{font-weight:500;font-size:15px;color:var(--mut)}
 #app .dsf:not(.ok){border-color:var(--ac);border-width:3px}.dsf:not(.ok) i{background:var(--corn)!important;color:#16261c!important}
-.scene{position:relative;overflow:hidden;color:#fff}.scene svg{height:200px}
+.scene{position:relative;overflow:hidden;color:#fff}.scene svg{height:130px}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.top div{max-width:760px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px;font-weight:900}#app .top button{flex:none;padding:12px 13px}.top span:nth-child(2){flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top span:last-child{margin-left:auto;white-space:nowrap}
 .dots{display:flex;gap:6px}.dots i{height:8px;flex:1;border-radius:4px;background:var(--line)}.dots i.on{background:var(--ac)}
-.opts{display:grid;gap:10px}#app .opts button{justify-content:flex-start;text-align:left;font-weight:700}#app .opts button.ok{background:light-dark(#e6f5e4,#15301f);border-color:light-dark(#14603a,#7fd79a)}#app .opts button.no{opacity:.5;text-decoration:line-through}
+.opts{display:grid;gap:8px}#app .opts button{min-height:44px;padding:8px 14px;font-size:16px}.opts.sh{grid-template-columns:repeat(3,minmax(0,1fr))}#app .opts.sh button{justify-content:center;text-align:center;padding:8px 6px;font-size:15px;line-height:1.15}#app .opts button{justify-content:flex-start;text-align:left;font-weight:700}#app .opts button.ok{background:light-dark(#e6f5e4,#15301f);border-color:light-dark(#14603a,#7fd79a)}#app .opts button.no{opacity:.5;text-decoration:line-through}
 .msg{border-radius:14px;padding:14px 16px;background:var(--soft)}
 .fb{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border-radius:14px;padding:16px;border:2px solid var(--k);background:var(--kb);animation:fbin .25s ease-out}
 .fb>i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:18px;background:var(--k);color:var(--on)}.fb h3{color:var(--k);font-size:20px;line-height:34px}.fb p{margin-top:6px}
@@ -41,7 +41,7 @@ min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,
 .ne{border-radius:14px;padding:16px;border:2px solid var(--ac);display:grid;gap:8px}
 .idea{border-radius:14px;padding:14px 16px;background:var(--soft)}
 table{border-collapse:collapse;width:100%;font-weight:700;font-size:15px;text-align:center;margin:8px auto}td,th{border:1px solid var(--line);padding:8px 5px}th{background:var(--soft)}
-.fig{max-width:360px;margin:8px auto}
+.fig{max-width:300px;margin:4px auto}
 dialog{border:0;padding:0;width:min(640px,100vw - 20px);max-height:88dvh;border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#0a1626b0}
 .dh{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px}.db{padding:16px;display:grid;gap:12px}
 .fl{font-family:ui-monospace,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px}
@@ -1492,7 +1492,7 @@ ${(()=>{const b=bst(c,VW.e,'D');return`<button class="deg dsf ${b!==undefined?'o
 function startRun(c,e,k){const x=c.ctx[e];let qs;if(k==='D')qs=mix([...c.gen[1](x),...c.gen[2](x)]).slice(0,3).map(q=>({...q,t:x.in+' '+q.t,h:null,dz:1}));else qs=c.gen['ABC'.indexOf(k)](x);
  S={c,e,k,qs,i:0,tries:0,ans:false,fb:null,bad:new Set(),score:0,sel:{},ne:false,gain:0};go('run',{c:c.id,e})}
 function run(){const c=S.c,q=S.qs[S.i];if(!q.plot&&!q.opts)q.opts=mix([q.r,...q.w]);
- const body=q.plot?plotHTML(q):`<div class="opts">${q.opts.map((o,k)=>`<button data-o="${k}" class="${S.ans&&o===q.r?'ok':S.bad.has(o)?'no':''}" ${S.ans||S.bad.has(o)?'disabled':''}>${esc(fx(o))}</button>`).join('')}</div>`;
+ const body=q.plot?plotHTML(q):`<div class="opts${q.opts.every(o=>String(o).length<=22)?' sh':''}">${q.opts.map((o,k)=>`<button data-o="${k}" class="${S.ans&&o===q.r?'ok':S.bad.has(o)?'no':''}" ${S.ans||S.bad.has(o)?'disabled':''}>${esc(fx(o))}</button>`).join('')}</div>`;
  const t=NE[c.id][Math.min('ABC'.indexOf(S.k)<0?2:'ABC'.indexOf(S.k),2)].split('|');
  return`<div class="top"><div><button data-sair>✕ Sair</button><span>${S.k==='D'?'Desafio':'Atividade '+S.k}: ${esc(c.ctx[S.e].nm)}</span><span>${S.i+1}/3</span></div></div>
 <section class="w"><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.i||(i===S.i&&S.ans)?'on':''}"></i>`).join('')}</div>
