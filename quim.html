@@ -938,6 +938,159 @@ const graph=(x,y,s)=>G(x,y,s,R(-50,-70,100,70,'#fff',3)+[1,2,3,4].map(i=>L(`M${-
 const goggles=(x,y,s)=>G(x,y,s,R(-30,-22,26,18,'#bfe8ff',8)+R(4,-22,26,18,'#bfe8ff',8)+L('M-4 -14h8M-30 -14h-8M30 -14h8','#16261c',3));
 return{O,G,R,C,E,P,L,T,out,inn,lab,silo,sack,sackPile,barn,cow,tank,fence,tree,pivot,crate,stall,tractor,sprinkler,scale,bottle,shelf,field,patch,trough,mixer,stake,mapSheet,monitor,rack,router,keyboard,mouse,wifi,nodes,pix,pad,headset,trophy,chip,pend,phone,folder,shop,box,calc,bars,coins,desk,truck,pin,bag,clock,bill,board,flask,beaker,tubes,balance,burner,molec,gascyl,reactor,graph,goggles}})();
 
+/* ===== mais objetos para as cenas ===== */
+const SCN2=(()=>{const{O,G,R,C,E,P,L,T}=SCN;
+const person=(x,y,s,c)=>G(x,y,s,L('M-6 0V-16M6 0V-16','#16261c',5)+R(-11,-46,22,32,c||'#2d6bd9',6)+C(0,-56,10,'#f2c9a0')+L('M-11 -40l-6 18M11 -40l6 18','#16261c',4));
+const megaphone=(x,y,s)=>G(x,y,s,P('M-20 -30L22 -52V-8z','#f2b632')+R(-28,-34,12,20,'#d9433a',3)+L('M-20 -12l4 14','#16261c',4)+L('M30 -44q8 12 0 26M38 -50q14 18 0 38','#16261c',3));
+const tag=(x,y,s,c)=>G(x,y,s,P('M-24 -30h36l16 16-16 16h-36z',c||'#f2b632')+C(-16,-14,3,'#fff')+T(2,-8,'$',18));
+const percent=(x,y,s)=>G(x,y,s,C(0,-26,26,'#d9433a')+T(0,-17,'%',30,'#fff'));
+const calendar=(x,y,s)=>G(x,y,s,R(-26,-52,52,52,'#fff',4)+R(-26,-52,52,14,'#d9433a',4)+[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${-20+k*12}" y="${-32+r*10}" width="8" height="6" fill="#9aa7b3"/>`).join('')).join(''));
+const card=(x,y,s,c)=>G(x,y,s,R(-30,-38,60,38,c||'#2d6bd9',6)+R(-22,-28,14,10,'#ffd34d',2)+L('M-22 -10H10','#fff',3));
+const arrowUp=(x,y,s,c)=>G(x,y,s,P('M-14 0V-32H-26L0 -64L26 -32H14V0z',c||'#2fae6a'));
+const target=(x,y,s)=>G(x,y,s,C(0,-34,32,'#fff')+C(0,-34,22,'#d9433a')+C(0,-34,12,'#fff')+C(0,-34,5,'#d9433a')+L('M0 -34L34 -66','#16261c',4));
+const podium=(x,y,s)=>G(x,y,s,R(-48,-30,32,30,'#cdd5dc',2)+R(-16,-50,32,50,'#ffd34d',2)+R(16,-20,32,20,'#d99a5a',2)+T(-32,-9,'2',16)+T(0,-26,'1',20)+T(32,-4,'3',14));
+const tent=(x,y,s,c)=>G(x,y,s,R(-34,-34,68,34,'#f3e9d2',3)+[-34,-17,0,17].map((i,k)=>`<path d="M${i} -34L${i+8.5} -64L${i+17} -34z" fill="${k%2?'#fff':(c||'#d9433a')}" ${O}/>`).join(''));
+const warehouse=(x,y,s)=>G(x,y,s,R(-60,-56,120,56,'#cdd5dc',3)+P('M-66 -56L0 -80L66 -56z','#8a97a3')+R(-44,-36,28,36,'#6b7b88',2)+R(-8,-36,28,36,'#6b7b88',2)+R(32,-36,22,36,'#6b7b88',2)+L('M-44 -26H-16M-8 -26H20M32 -26H54','#fff',2));
+const forklift=(x,y,s)=>G(x,y,s,R(-20,-34,44,24,'#f2b632',4)+R(-20,-58,6,48,'#16261c',1)+L('M-24 -6h-18','#16261c',5)+C(-6,-6,9,'#333')+C(18,-6,9,'#333')+R(2,-52,16,18,'#cdd5dc',3));
+const printer=(x,y,s)=>G(x,y,s,R(-30,-26,60,26,'#cdd5dc',5)+R(-20,-48,40,24,'#fff',2)+R(-18,-14,36,10,'#fff',2)+C(22,-18,3,'#4ee06a'));
+const balloons=(x,y,s)=>G(x,y,s,[[-18,-62,'#d9433a'],[0,-74,'#2d6bd9'],[18,-60,'#f2b632']].map(([a,b,c])=>L(`M${a} ${b+14}L0 0`,'#16261c',2)+E(a,b,12,15,c)).join(''));
+const house=(x,y,s,c)=>G(x,y,s,R(-30,-36,60,36,c||'#f3e9d2',3)+P('M-36 -36L0 -66L36 -36z','#d9433a')+R(-8,-22,16,22,'#8a5a2b',2));
+const bulb=(x,y,s)=>G(x,y,s,C(0,-34,18,'#ffe680')+R(-8,-18,16,14,'#9aa7b3',3)+L('M-14 -54l-6 -8M14 -54l6 -8M0 -58V-68','#f2b632',3));
+const bubble=(x,y,s)=>G(x,y,s,P('M-34 -50H34q6 0 6 6V-18q0 6 -6 6H-8L-20 0V-12H-34q-6 0 -6 -6V-44q0 -6 6 -6z','#fff')+L('M-24 -38H24M-24 -26H8','#9aa7b3',3));
+const dice=(x,y,s)=>G(x,y,s,R(-22,-44,44,44,'#fff',8)+[[-10,-34],[10,-34],[0,-22],[-10,-10],[10,-10]].map(p=>C(p[0],p[1],3.5,'#16261c')).join(''));
+const gift=(x,y,s,c)=>G(x,y,s,R(-26,-36,52,36,c||'#d9433a',3)+R(-5,-36,10,36,'#ffd34d',0)+R(-26,-22,52,8,'#ffd34d',0)+P('M0 -36q-16 -18 -10 -22t10 22q16 -18 10 -22t-10 22','#ffd34d'));
+const ball=(x,y,s,c)=>G(x,y,s,C(0,-26,26,c||'#d9433a')+L('M-26 -26H26M0 -52q-18 26 0 52M0 -52q18 26 0 52','#fff',3));
+const globe=(x,y,s)=>G(x,y,s,C(0,-36,28,'#6fd3ff')+P('M-14 -48q10 -8 16 2t-6 14-12 -6z','#5aae5e')+L('M-28 -36H28M0 -64V-8','#16261c',2)+L('M-14 -6H14','#16261c',5));
+const lamp=(x,y,s,c)=>G(x,y,s,P('M-26 -30L-12 -64H12L26 -30z',c||'#ffd34d')+L('M0 -30V-4M-16 -4H16','#16261c',4));
+const can=(x,y,s,c)=>G(x,y,s,R(-18,-48,36,48,c||'#d9433a',6)+R(-18,-34,36,20,'#fff',0)+E(0,-48,18,5,'#cdd5dc'));
+const drum=(x,y,s,c)=>G(x,y,s,R(-24,-58,48,58,c||'#2d6bd9',8)+L('M-24 -40H24M-24 -20H24','#16261c',2)+E(0,-58,24,6,'#8ec5f0'));
+const roll=(x,y,s)=>G(x,y,s,R(-30,-46,60,46,'#fff',4)+E(-30,-23,8,23,'#e9eef3')+E(-30,-23,3,10,'#16261c'));
+const pipe=(x,y,s)=>G(x,y,s,R(-50,-22,100,22,'#cdd5dc',10)+E(50,-11,6,11,'#6b7b88')+L('M-30 -16V-6M10 -16V-6','#9aa7b3',3));
+const cup=(x,y,s,c)=>G(x,y,s,P('M-20 -48H20L14 0H-14z',c||'#fff')+R(-22,-54,44,8,'#d9433a',3)+L('M20 -36q14 4 0 18','#16261c',3));
+const conesign=(x,y,s)=>G(x,y,s,P('M-6 -62H6L22 -8H-22z','#f28c28')+R(-8,-40,16,8,'#fff',0)+R(-26,-10,52,10,'#16261c',2));
+const funnel=(x,y,s)=>G(x,y,s,P('M-30 -50H30L6 -18V0H-6V-18z','#cdd5dc'));
+const icecream=(x,y,s)=>G(x,y,s,P('M-14 -34H14L0 0z','#e0a85a')+C(0,-44,16,'#f4b6c8')+C(-8,-54,10,'#fff'));
+const hat=(x,y,s)=>G(x,y,s,P('M-24 0L0 -62L24 0z','#d9433a')+[-10,0,10].map(i=>C(i*.6,-i*1.2-20,3,'#ffd34d')).join('')+C(0,-64,6,'#ffd34d'));
+const bucket=(x,y,s,c)=>G(x,y,s,P('M-26 -40H26L20 0H-20z',c||'#2d6bd9')+L('M-24 -40q24 -34 48 0','#16261c',3)+L('M-22 -28H22','#fff',3));
+const speaker=(x,y,s)=>G(x,y,s,R(-24,-56,48,56,'#3a4654',6)+C(0,-38,10,'#9aa7b3')+C(0,-16,6,'#9aa7b3'));
+const pot=(x,y,s)=>G(x,y,s,P('M-20 -28H20L14 0H-14z','#c7924f')+L('M0 -28V-50','#16261c',3)+P('M0 -40q-22 -4 -20 -22q18 0 20 22','#4c9f50')+P('M0 -46q22 -4 20 -22q-18 0 -20 22','#5aae5e'));
+const mapPins=(x,y,s)=>G(x,y,s,R(-50,-60,100,60,'#f6ecd0',4)+L('M-40 -14q20 -40 40 -20t40 -20','#d9433a',3)+C(-40,-14,4,'#2d6bd9')+P('M40 -54C32 -44 32 -36 40 -30C48 -36 48 -44 40 -54z','#d9433a'));
+const hexTable=(x,y,s)=>G(x,y,s,P('M-34 -30L-17 -44H17L34 -30L17 -16H-17z','#a8743a')+L('M0 -16V0M-20 0H20','#16261c',5));
+const billboard=(x,y,s,c)=>G(x,y,s,L('M-30 0V-30M30 0V-30','#16261c',6)+R(-52,-80,104,52,c||'#fff',4)+R(-44,-72,88,36,'#2d6bd9',2)+T(0,-48,'OFERTA',16,'#fff'));
+const pizza=(x,y,s)=>G(x,y,s,C(0,-32,32,'#f2b632')+P('M0 -32L0 -64A32 32 0 0 1 28 -48z','#d9433a')+P('M0 -32L28 -16A32 32 0 0 1 -20 4z','#2d6bd9')+P('M0 -32L-20 4A32 32 0 0 1 -32 -32z','#2fae6a'));
+const logoc=(x,y,s,c)=>G(x,y,s,C(0,-32,30,c||'#2d6bd9')+C(0,-32,20,'#fff')+T(0,-24,'M',26,c||'#2d6bd9'));
+const signTri=(x,y,s)=>G(x,y,s,L('M0 0V-26','#16261c',5)+P('M0 -80L-32 -26H32z','#ffd34d')+T(0,-38,'!',28));
+const sandpile=(x,y,s)=>G(x,y,s,P('M-44 0Q-20 -10 0 -56Q20 -10 44 0z','#d9b46a'));
+const cube=(x,y,s,c)=>G(x,y,s,P('M-26 -30L0 -44L26 -30L0 -16z','#e9eef3')+P('M-26 -30V0L0 14V-16z',c||'#d9433a')+P('M26 -30V0L0 14V-16z','#a53027'));
+const pyramid=(x,y,s,c)=>G(x,y,s,P('M-34 0L0 -60L34 0z',c||'#f2b632')+L('M0 -60L8 0','#16261c',2));
+const guarita=(x,y,s)=>G(x,y,s,R(-26,-36,52,36,'#f3e9d2',3)+P('M-34 -36L0 -76L34 -36z','#d9433a')+R(-8,-26,16,26,'#8ec5f0',2));
+const dome=(x,y,s)=>G(x,y,s,P('M-40 0A40 40 0 0 1 40 0z','#cdd5dc')+L('M0 -40V0M-24 -32L-12 0M24 -32L12 0','#16261c',2));
+const tooth=(x,y,s)=>G(x,y,s,P('M-20 -50H20L28 0H-28z','#fff'));
+const sunflower=(x,y,s)=>G(x,y,s,L('M0 0V-40','#2fae6a',4)+C(0,-48,10,'#8a5a2b'));
+const hexLogo=(x,y,s,c)=>G(x,y,s,P('M-26 -16L-13 -38H13L26 -16L13 6H-13z',c||'#2d6bd9')+C(0,-16,8,'#fff'));
+const clip=(x,y,s)=>G(x,y,s,R(-24,-48,48,48,'#e9eef3',4)+R(-10,-54,20,10,'#8a97a3',3)+L('M-14 -30H14M-14 -18H14','#9aa7b3',3));
+const store2=(x,y,s,c)=>G(x,y,s,R(-40,-46,80,46,'#f3e9d2',3)+P('M-46 -46H46L40 -68H-40z',c||'#2d6bd9')+R(-28,-30,22,30,'#8ec5f0',2)+R(8,-30,20,18,'#fff',2));
+const shirt=(x,y,s,c)=>G(x,y,s,P('M-26 -34L-14 -44Q0 -34 14 -44L26 -34L18 -22L12 -26V0H-12V-26L-18 -22z',c||'#2d6bd9'));
+const key=(x,y,s)=>G(x,y,s,C(-16,-22,10,'#ffd34d')+R(-8,-26,36,8,'#ffd34d',2)+L('M18 -18v10M26 -18v8','#16261c',3));
+const plant=(x,y,s)=>pot(x,y,s);
+const flag=(x,y,s,c)=>G(x,y,s,L('M0 0V-60','#16261c',4)+P('M0 -60h30l-8 10 8 10h-30z',c||'#d9433a'));
+const tree2=(x,y,s)=>G(x,y,s,R(-4,-26,8,26,'#8a5a2b')+P('M-24 -22L0 -70L24 -22z','#3f8f4a'));
+const coffee=(x,y,s)=>cup(x,y,s,'#f3e9d2');
+const stack=(x,y,s,c)=>box2(x,y,s,c);
+const box2=(x,y,s,c)=>G(x,y,s,R(-22,-22,44,22,c||'#c7924f',3)+R(-22,-44,44,22,'#d9a96a',3)+R(-22,-66,44,22,c||'#c7924f',3));
+const pairs=(x,y,s)=>G(x,y,s,E(0,-12,30,12,'#8a5a2b')+L('M-18 -12L-4 -34M18 -12L4 -34','#16261c',3));
+const rocket=(x,y,s)=>G(x,y,s,P('M0 -70Q18 -44 14 0H-14Q-18 -44 0 -70z','#e9eef3')+C(0,-44,7,'#6fd3ff')+P('M-14 -10L-26 0H-14z','#d9433a')+P('M14 -10L26 0H14z','#d9433a'));
+const machine=(x,y,s)=>G(x,y,s,R(-34,-50,68,50,'#8a97a3',5)+R(-24,-40,30,22,'#6fd3ff',3)+C(18,-30,8,'#d9433a')+R(-20,-62,16,12,'#6b7b88',2)+L('M-34 -6H34','#16261c',3));
+const car=(x,y,s,c)=>G(x,y,s,R(-40,-24,80,22,c||'#2d6bd9',6)+P('M-24 -24L-14 -44H18L30 -24z',c||'#2d6bd9')+C(-22,-4,10,'#333')+C(22,-4,10,'#333'));
+return{machine,car,person,megaphone,tag,percent,calendar,card,arrowUp,target,podium,tent,warehouse,forklift,printer,balloons,house,bulb,bubble,dice,gift,ball,globe,lamp,can,drum,roll,pipe,cup,conesign,funnel,icecream,hat,bucket,speaker,pot,mapPins,hexTable,billboard,pizza,logoc,signTri,sandpile,cube,pyramid,guarita,dome,tooth,hexLogo,clip,store2,shirt,key,plant,flag,tree2,coffee,box2,stack,pairs,rocket,sunflower}})();
+
+const SCN3=(()=>{const{O,G,R,C,E,P,L,T}=SCN;
+const tower=(x,y,s)=>G(x,y,s,P('M-18 0L0 -90L18 0','none')+L('M-18 0L0 -90L18 0M-12 -20H12M-8 -44H8M-4 -66H4','#16261c',4)+C(0,-94,5,'#d9433a')+L('M-16 -100q16 -14 32 0M-26 -108q26 -24 52 0','#16261c',3));
+const drone=(x,y,s)=>G(x,y,s,R(-14,-34,28,12,'#3a4654',4)+L('M-14 -30L-34 -38M14 -30L34 -38','#16261c',4)+E(-34,-42,14,3,'#9aa7b3')+E(34,-42,14,3,'#9aa7b3')+C(0,-20,5,'#6fd3ff'));
+const cam=(x,y,s)=>G(x,y,s,L('M-26 -60V0','#16261c',5)+R(-26,-70,50,18,'#e9eef3',5)+C(28,-61,8,'#3a4654')+C(28,-61,3,'#6fd3ff'));
+const battery=(x,y,s,c)=>G(x,y,s,R(-30,-40,56,34,'#fff',6)+R(26,-30,8,14,'#16261c',2)+R(-24,-34,30,22,c||'#2fae6a',3));
+const cloud=(x,y,s)=>G(x,y,s,P('M-34 -20q-12 0 -12 -14t14 -14q4 -18 22 -16q16 -2 22 14q18 -2 18 16t-16 14z','#fff'));
+const hdd=(x,y,s)=>G(x,y,s,R(-30,-14,60,14,'#8a97a3',4)+R(-30,-14,60,4,'#16261c',1)+C(24,-6,2,'#4ee06a'));
+const hddD=(x,y,s)=>G(x,y,s,R(-30,-52,60,52,'#cdd5dc',5)+C(0,-26,20,'#16261c')+C(0,-26,16,'#9aa7b3')+C(0,-26,4,'#fff')+L('M14 -46L4 -28','#d9433a',3));
+const server=(x,y,s)=>G(x,y,s,R(-24,-90,48,90,'#3a4654',4)+[0,1,2,3].map(i=>R(-18,-82+i*20,36,14,'#6b7b88',2)+C(12,-75+i*20,2,'#4ee06a')).join(''));
+const proj=(x,y,s)=>G(x,y,s,R(-26,-24,52,24,'#e9eef3',5)+C(-8,-12,8,'#3a4654')+L('M16 -12L60 -34M16 -12L60 10','#ffe680',2));
+const bug=(x,y,s)=>G(x,y,s,E(0,-18,16,12,'#d9433a')+C(0,-34,8,'#16261c')+L('M-14 -26l-12 -6M-14 -18H-28M-14 -10l-12 6M14 -26l12 -6M14 -18H28M14 -10l12 6','#16261c',3));
+const lock=(x,y,s)=>G(x,y,s,R(-22,-34,44,34,'#f2b632',5)+L('M-12 -34V-46q0 -14 12 -14t12 14V-34','#16261c',5)+C(0,-18,4,'#16261c'));
+const crystal=(x,y,s,c)=>G(x,y,s,P('M0 -70L22 -40L12 0H-12L-22 -40z',c||'#9a5ad9')+L('M-22 -40H22M0 -70L-6 0M0 -70L6 0','#16261c',2));
+const radar=(x,y,s)=>G(x,y,s,C(0,-34,32,'#14341f')+C(0,-34,20,'none')+L('M0 -34L24 -52','#4ee06a',3)+C(14,-26,3,'#4ee06a')+C(-10,-44,3,'#4ee06a'));
+const fiber=(x,y,s)=>G(x,y,s,R(-50,-14,100,14,'#f2b632',7)+L('M-40 -7H40','#fff',2));
+const reel=(x,y,s)=>G(x,y,s,E(0,-24,30,24,'#6b7b88')+E(0,-24,12,10,'#16261c')+L('M-30 -24q0 -8 0 0','#000',1));
+const energy=(x,y,s)=>G(x,y,s,R(-14,-60,28,60,'#2d6bd9',6)+R(-14,-40,28,18,'#ffd34d',0)+E(0,-60,14,4,'#cdd5dc'));
+const wave=(x,y,s)=>G(x,y,s,R(-50,-60,100,60,'#14341f',5)+L('M-42 -30q10 -34 20 0t20 0t20 0t20 0','#4ee06a',3));
+const sprite=(x,y,s,c)=>G(x,y,s,R(-18,-48,36,36,c||'#2d6bd9',4)+R(-10,-38,6,6,'#fff',0)+R(4,-38,6,6,'#fff',0)+R(-10,-22,20,4,'#fff',0));
+const cursor=(x,y,s)=>G(x,y,s,P('M0 -50L0 -8L10 -18L18 0L26 -4L18 -22L32 -22z','#fff'));
+const bezier=(x,y,s)=>G(x,y,s,R(-50,-60,100,60,'#fff',5)+L('M-40 -10C-20 -80 20 40 40 -50','#2d6bd9',4)+C(-40,-10,4,'#d9433a')+C(40,-50,4,'#d9433a'));
+const code=(x,y,s)=>G(x,y,s,R(-40,-56,80,56,'#16261c',5)+L('M-30 -44H0M-24 -34H20M-30 -24H-6M-24 -14H10','#4ee06a',3));
+const tree3=(x,y,s)=>G(x,y,s,C(0,-60,8,'#2d6bd9')+L('M0 -52L-24 -26M0 -52L24 -26','#16261c',3)+C(-24,-22,7,'#f2b632')+C(24,-22,7,'#f2b632'));
+const gamepad=(x,y,s)=>G(x,y,s,R(-34,-34,68,30,'#3a4654',14)+L('M-20 -24H-8M-14 -30V-18','#fff',3)+C(14,-26,3,'#d9433a')+C(22,-20,3,'#4ee06a'));
+const printer3=(x,y,s)=>G(x,y,s,R(-30,-60,60,60,'#e9eef3',4)+L('M-20 -48H20','#16261c',3)+R(-8,-36,16,16,'#f28c28',2));
+return{tower,drone,cam,battery,cloud,hdd,hddD,server,proj,bug,lock,crystal,radar,fiber,reel,energy,wave,sprite,cursor,bezier,code,tree3,gamepad,printer3}})();
+
+const SCN4=(()=>{const{G,R,C,E,P,L,T}=SCN;
+const petri=(x,y,s)=>G(x,y,s,E(0,-12,34,12,'#dff3ff')+E(0,-14,28,9,'#8fd19e')+C(-8,-14,3,'#fff')+C(8,-12,2.5,'#fff')+C(0,-17,2,'#fff'));
+const thermo=(x,y,s)=>G(x,y,s,R(-5,-70,10,56,'#fff',5)+C(0,-10,12,'#d9433a')+R(-2,-50,4,40,'#d9433a',2));
+const centri=(x,y,s)=>G(x,y,s,R(-34,-30,68,30,'#cdd5dc',6)+E(0,-30,30,8,'#6b7b88')+C(0,-30,6,'#d9433a'));
+const pipette=(x,y,s)=>G(x,y,s,R(-5,-70,10,44,'#fff',4)+P('M-5 -26H5L0 0z','#cdd5dc')+R(-8,-80,16,12,'#d9433a',5));
+const stirrer=(x,y,s)=>G(x,y,s,R(-30,-14,60,14,'#3a4654',4)+P('M-18 -14L-22 -52H22L18 -14z','#bfe8ff')+C(0,-8,3,'#4ee06a'));
+const gauge=(x,y,s)=>G(x,y,s,C(0,-34,32,'#fff')+L('M0 -34L18 -50','#d9433a',4)+L('M-22 -20q22 -36 44 0','#16261c',2)+C(0,-34,3,'#16261c'));
+const sulfur=(x,y,s)=>G(x,y,s,P('M-44 0Q-20 -10 0 -50Q20 -10 44 0z','#f2d338'));
+const saltpile=(x,y,s)=>G(x,y,s,P('M-44 0Q-20 -10 0 -50Q20 -10 44 0z','#f5f5f5'));
+const cyl=(x,y,s,c)=>G(x,y,s,R(-14,-70,28,70,'#e9f6ff',3)+R(-12,-34,24,32,c||'#6fd3ff',2)+L('M-14 -56H-6M-14 -44H-6M-14 -32H-6','#16261c',2));
+const bact=(x,y,s)=>G(x,y,s,C(-14,-16,5,'#4c9f50')+C(0,-26,5,'#4c9f50')+C(14,-14,5,'#4c9f50')+C(2,-8,4,'#4c9f50'));
+const tankS=(x,y,s)=>G(x,y,s,C(0,-34,32,'#cdd5dc')+L('M-20 -8L-28 0M20 -8L28 0','#16261c',4)+L('M-28 -34H28','#9aa7b3',2));
+const stack=(x,y,s)=>G(x,y,s,R(-8,-90,16,90,'#8a97a3',2)+R(-12,-96,24,8,'#3a4654',2)+C(4,-108,8,'#cdd5dc')+C(-4,-120,6,'#e9eef3'));
+const furnace=(x,y,s)=>G(x,y,s,R(-34,-60,68,60,'#8a4a2b',4)+R(-20,-30,40,26,'#f28c28',4)+R(-24,-76,12,18,'#6b7b88',2));
+const hazard=(x,y,s)=>G(x,y,s,P('M0 -62L-30 -10H30z','#ffd34d')+T(0,-18,'☣',26));
+return{petri,thermo,centri,pipette,stirrer,gauge,sulfur,saltpile,cyl,bact,tankS,stack,furnace,hazard}})();
+
+/* ===== mini-linguagem de cenas: S('bg','nome,x,escala,cor,y | ...') ===== */
+const SDSL=(()=>{const LIB={...SCN,...SCN2,...(typeof SCN3!=="undefined"?SCN3:{}),...(typeof SCN4!=="undefined"?SCN4:{})};const{R,L,inn,out,lab}=SCN;
+const COL={r:'#d9433a',b:'#2d6bd9',g:'#2fae6a',y:'#f2b632',w:'#ffffff',k:'#3a4654',o:'#f28c28',p:'#9a5ad9',c:'#6fd3ff'};
+const table=y=>R(-10,y,420,16,'#a8743a',3)+L(`M30 ${y+16}V${y+52}M370 ${y+16}V${y+52}`,'#16261c',6);
+const bench=y=>R(-10,y,420,14,'#9aa7b3',3)+R(-10,y+14,420,40,'#6b7b88',0);
+const BG={o:()=>out(),od:()=>out('#ffe3c2','#b9cf7a'),i:()=>inn('#eef0f5','#d6d3c8'),iw:()=>inn('#e6eef5','#cfd0c4',false),ib:()=>inn('#f3e9d2','#d9c9a8'),iv:()=>inn('#f3ecff','#dcd2f0',false),il:()=>lab(),it:()=>inn('#e6e2f4','#cfc8e8',false),in:()=>inn('#dde6f2','#c4ccd8',false)};
+const draw=(bg,spec)=>{const out_=bg[0]==='o';let g=BG[bg]();for(const it of spec.split('|')){const[n,x,s,c,y]=it.trim().split(',');if(!n)continue;const yy=y?+y:(n==='table'||n==='bench'?236:out_?278:266);if(n==='table'){g+=table(yy);continue}if(n==='bench'){g+=bench(yy);continue}const f=LIB[n];if(!f)throw new Error('prop? '+n);g+=f(+x,yy,+(s||1),COL[c]||c)}return g};
+return{S:(bg,spec)=>m=>draw(bg,spec)+m,LIB}})();
+const SC=SDSL.S;
+
+const QUIMSC={
+cj:[SC('il','flask,70,1.3|tubes,200,1.2|clip,330,1.2'),SC('il','box2,70,1.2|bottle,200,1.3|box2,330,1.1'),SC('il','goggles,70,1.5|hazard,200,.9|flask,330,1.2'),SC('il','balance,70,1.2|clip,200,1.2|flask,330,1.2'),SC('il','molec,70,1.3|flask,200,1.3|beaker,330,1.2')],
+nu:[SC('il','flask,70,1.3|flask,130,1.1|calc,330,1.3'),SC('il','thermo,70,1.4|burner,200,1.2|clip,330,1.2'),SC('il','balance,70,1.2|beaker,200,1.2|calc,330,1.3'),SC('il','clip,70,1.3|molec,200,1.3|calc,330,1.3'),SC('il','monitor,70,1.2|clip,200,1.2|folder,330,1.3')],
+iv:[SC('il','thermo,70,1.5|flask,200,1.3|clock,330,1.3'),SC('il','beaker,70,1.4|pipette,200,1.2|cyl,330,1.1'),SC('il','clock,70,1.5|flask,200,1.3|burner,330,1.2'),SC('il','flask,70,1.5|cyl,200,1.1|beaker,330,1.2'),SC('il','reactor,70,1|gauge,200,1.2|clip,330,1.2')],
+ju:[SC('il','bottle,70,1.4|percent,200,1.3|coins,330,1.4'),SC('il','clip,70,1.3|bill,200,1.3|calendar,330,1.3'),SC('il','bottle,70,1.4,c|tag,200,1.4|percent,330,1.3'),SC('il','balance,70,1.3|bill,200,1.3|percent,330,1.3'),SC('il','centri,70,1.3|card,200,1.3|calendar,330,1.3')],
+fn:[SC('il','cyl,70,1.2|balance,200,1.2|clip,330,1.2'),SC('il','thermo,70,1.5|clock,200,1.4|burner,330,1.2'),SC('il','flask,70,1.5|balance,200,1.2|clip,330,1.2'),SC('il','burner,70,1.3|beaker,200,1.3|thermo,330,1.3'),SC('il','tubes,70,1.2|pipette,200,1.4|beaker,330,1.2')],
+af:[SC('il','pipette,70,1.4|bottle,200,1.3|coins,330,1.3'),SC('il','tubes,70,1.2|clip,200,1.2|coins,330,1.3'),SC('il','centri,70,1.4|bill,200,1.3|calendar,330,1.3'),SC('il','person,70,1.3,b|clip,200,1.3|coins,330,1.3'),SC('il','bottle,70,1.4,c|beaker,200,1.2|coins,330,1.3')],
+qd:[SC('il','thermo,70,1.5|bars,200,1.3|arrowUp,330,1.2'),SC('il','clock,70,1.5|bars,200,1.3|arrowUp,330,1.2'),SC('il','gauge,70,1.4|reactor,200,1|arrowUp,330,1.2'),SC('il','flask,70,1.3|pipette,200,1.3|arrowUp,330,1.2'),SC('il','beaker,70,1.4|bars,200,1.3|arrowUp,330,1.2')],
+ex:[SC('il','petri,70,1.6|bact,200,1.6|arrowUp,330,1.3,r'),SC('il','molec,70,1.4|arrowUp,200,1.2,b|clock,330,1.3'),SC('il','molec,70,1.3|molec,150,1.1|reactor,330,.9'),SC('il','tubes,70,1.2|pipette,200,1.4|beaker,330,1.2'),SC('il','beaker,70,1.4|burner,200,1.2|arrowUp,330,1.2')],
+lg:[SC('il','petri,70,1.6|bact,200,1.6|clock,330,1.3'),SC('il','molec,70,1.4|clock,200,1.4|clip,330,1.2'),SC('il','tubes,70,1.2|pipette,200,1.4|beaker,330,1.2'),SC('il','beaker,70,1.4|flask,200,1.3|graph,330,1.1'),SC('il','petri,70,1.6|clip,200,1.3|goggles,330,1.4')],
+pa:[SC('il','thermo,70,1.5|burner,200,1.2|clock,330,1.3'),SC('il','balance,70,1.2|flask,200,1.3|clip,330,1.2'),SC('il','tubes,70,1.2|clip,200,1.3|goggles,330,1.4'),SC('il','molec,70,1.3|molec,150,1.1|clip,330,1.2'),SC('il','cyl,70,1.2|beaker,200,1.3|arrowUp,330,1.2')],
+pg:[SC('il','petri,70,1.6|bact,200,1.6|arrowUp,330,1.3,r'),SC('il','molec,70,1.4|clock,200,1.4|clip,330,1.2'),SC('il','tubes,70,1.2|pipette,200,1.4|beaker,330,1.2'),SC('il','molec,70,1.3|molec,150,1.1|reactor,330,.9'),SC('il','crystal,70,1.3|crystal,130,1.1,c|beaker,330,1.2')],
+euc:[SC('o','tankS,70,1.3|person,200,1.2,b|stack,330,.7'),SC('o','silo,70,.9|person,200,1.2,b|sackPile,330,1'),SC('o','reactor,70,1.1|person,200,1.2,b|hazard,330,.9'),SC('o','stack,70,.9|person,200,1.2,b|sandpile,330,1'),SC('o','furnace,70,1.1|person,200,1.2,b|stack,330,.7')],
+lc:[SC('o','reactor,70,1|reactor,330,1|mapPins,200,1'),SC('o','pin,70,1.4|pin,200,1.4|pin,330,1.4|goggles,260,.9'),SC('o','tankS,70,1.2|pipe,200,1|tankS,330,1.2'),SC('o','tankS,70,1.2|reactor,200,.9|stack,330,.7'),SC('o','gauge,70,1.3|gauge,200,1.1|gauge,330,1.3')],
+ci:[SC('il','centri,70,1.5|clock,200,1.4|clip,330,1.2'),SC('il','stirrer,70,1.5|beaker,200,1.1|clock,330,1.4'),SC('il','gauge,70,1.6|reactor,200,.9|clip,330,1.2'),SC('il','bulb,70,1.6|wave,200,1|clip,330,1.2'),SC('il','thermo,70,1.5|clock,200,1.4|calendar,330,1.3')],
+ac:[SC('il','tubes,70,1.2|clip,200,1.3|lock,330,1.4'),SC('il','lock,70,1.5|centri,200,1.3|keyboard,330,1.2'),SC('il','flask,70,1.3|beaker,200,1.3|bottle,330,1.3'),SC('il','clock,70,1.5|clip,200,1.3|burner,330,1.2'),SC('il','beaker,70,1.3|flask,200,1.3|cyl,330,1.1')],
+bn:[SC('il','molec,70,1.4|flask,200,1.3|dice,330,1.3'),SC('il','beaker,70,1.4|clip,200,1.3|dice,330,1.3'),SC('il','clip,70,1.4|person,200,1.2,b|dice,330,1.3'),SC('il','box2,70,1.2|flask,200,1.3|dice,330,1.3'),SC('il','molec,70,1.4|chip,200,1.3|dice,330,1.3')],
+pb:[SC('il','bottle,70,1.4|bottle,130,1.2,c|dice,330,1.3'),SC('il','box2,70,1.2|flask,200,1.3|dice,330,1.3'),SC('il','box2,70,1.2|clip,200,1.3|dice,330,1.3'),SC('il','tubes,70,1.2|clip,200,1.3|dice,330,1.3'),SC('il','funnel,70,1.5|goggles,200,1.4|dice,330,1.3')],
+pv:[SC('il','flask,70,1.2|beaker,200,1.2|clip,330,1.2'),SC('il','petri,70,2|logoc,200,1.4,c|clip,330,1.2'),SC('il','balance,70,1.2|clip,200,1.3|goggles,330,1.4'),SC('il','pizza,70,1.6|clip,200,1.3|bars,330,1.2'),SC('il','box2,70,1.2|flask,200,1.2|goggles,330,1.4')],
+ic:[SC('il','tubes,70,1.3|tubes,200,1.1|clip,330,1.2'),SC('il','hexLogo,70,1.8|flask,200,1.2|clip,330,1.2'),SC('il','crystal,70,1.5,c|hexLogo,200,1.4|clip,330,1.2'),SC('il','hazard,70,1.2|clip,200,1.3|goggles,330,1.4'),SC('il','box,70,1.4|beaker,200,1.2|clip,330,1.2')],
+po:[SC('il','crystal,70,1.5,w|saltpile,200,1|molec,330,1.3'),SC('il','molec,70,1.6|molec,150,1.2|flask,330,1.2'),SC('il','crystal,70,1.6,c|molec,200,1.3|clip,330,1.2'),SC('il','box2,70,1.2|bottle,200,1.3|clip,330,1.2'),SC('il','molec,70,1.8|ball,200,1.2,y|clip,330,1.2')],
+pm:[SC('il','tankS,70,1.2|tubes,200,1.1|clip,330,1.2'),SC('il','box2,70,1.2|bottle,200,1.3|flask,330,1.2'),SC('o','warehouse,80,1.2|box2,200,1|hazard,330,.8'),SC('o','warehouse,80,1.1|truck,330,.8|box2,200,1'),SC('il','cube,70,1.5,c|thermo,200,1.4|beaker,330,1.2')],
+pi:[SC('il','crystal,70,1.5|pyramid,200,1.2|beaker,330,1.2'),SC('o','warehouse,70,1.1|pyramid,200,1.2|stack,330,.7'),SC('o','sulfur,70,1.4|truck,330,.8|sulfur,200,.8'),SC('il','pyramid,70,1.5,c|box,200,1.3|clip,330,1.2'),SC('il','funnel,70,1.5|pyramid,200,1.1|beaker,330,1.2')],
+es:[SC('il','flask,70,1.5|pipette,200,1.4|clip,330,1.2'),SC('il','bubble,70,1.4|ball,200,1.3,c|clip,330,1.2'),SC('il','molec,70,1.8|ball,200,1.2,y|clip,330,1.2'),SC('o','tankS,70,1.3|gascyl,200,1|hazard,330,.9'),SC('il','ball,70,1.5|molec,200,1.2|clip,330,1.2')],
+cl:[SC('il','cyl,70,1.3|beaker,200,1.2|clip,330,1.2'),SC('il','drum,70,1.5|box2,200,1.2|forklift,330,.8'),SC('il','tubes,70,1.4|burner,200,1.2|clip,330,1.2'),SC('il','gascyl,70,1.2|hazard,200,.9|gauge,330,1.2'),SC('il','beaker,70,1.5|pipette,200,1.3|clip,330,1.2')],
+cn:[SC('il','funnel,70,1.6|beaker,200,1.3|flask,330,1.2'),SC('il','funnel,70,1.5|cyl,200,1.2|beaker,330,1.2'),SC('o','saltpile,70,1.4|sandpile,200,.8|truck,330,.8'),SC('o','conesign,70,1.5|conesign,130,1.2|truck,330,.8'),SC('il','pipette,70,1.5|tubes,200,1.2|clip,330,1.2')],
+tc:[SC('il','cup,70,1.6|cup,130,1.4|beaker,330,1.2'),SC('il','bucket,70,1.5|bucket,130,1.2,r|clip,330,1.2'),SC('il','funnel,70,1.6|flask,200,1.3|clip,330,1.2'),SC('il','reactor,70,1|stirrer,200,1.2|clip,330,1.2'),SC('o','tankS,70,1.2|stack,200,.7|pipe,330,.9')],
+in:[SC('il','ball,70,1.3|cube,200,1.6|clip,330,1.2'),SC('il','can,70,1.3|cube,200,1.6|clip,330,1.2'),SC('il','flask,70,1.5|cube,200,1.6|clip,330,1.2'),SC('il','ball,70,1.3,b|cube,200,1.6,g|clip,330,1.2'),SC('il','box,70,1.8|bottle,200,1.3|cube,330,1.3')],
+ra:[SC('o','warehouse,70,1.1|mapPins,200,1.2|stack,330,.7'),SC('o','pipe,70,1.3|pin,200,1.4|tankS,330,1.1'),SC('o','pin,70,1.4|pin,200,1.4|tankS,330,1.1'),SC('o','person,70,1.2,b|mapPins,200,1.2|goggles,330,1.4'),SC('il','mapPins,70,1.4|gauge,200,1.2|clip,330,1.2')],
+cf:[SC('o','hazard,70,1.1|signTri,200,1|tankS,330,1.1'),SC('il','gauge,70,1.4|radar,200,1.3|clip,330,1.2'),SC('o','tankS,70,1.2|hazard,200,.9|wifi,330,1.3'),SC('o','hazard,70,1.1|conesign,200,1.2|goggles,330,1.4'),SC('il','petri,70,2|bact,200,1.6|clip,330,1.2')],
+cx:[SC('il','bulb,70,1.5|wave,200,1|monitor,330,1.2'),SC('il','gauge,70,1.4|wave,200,1|clip,330,1.2'),SC('il','petri,70,1.8|monitor,200,1.2|clip,330,1.2'),SC('il','wave,70,.9|arrowUp,200,1.2|clock,330,1.3'),SC('il','graph,70,1.2|nodes,200,1|clip,330,1.2')],
+pl:[SC('il','reactor,70,1|bars,200,1.3|arrowUp,330,1.2'),SC('il','coins,70,1.4|bars,200,1.3|beaker,330,1.2'),SC('il','graph,70,1.2|pipette,200,1.4|tubes,330,1.1'),SC('il','molec,70,1.4|balance,200,1.2|clip,330,1.2'),SC('il','clock,70,1.5|molec,200,1.3|arrowUp,330,1.2')]};
+
 /* ===== cenas por curso, conteúdo e exercício (0 a 4) ===== */
 const SCNS=(()=>{const{O,G,R,C,E,P,L,T,out,inn,lab,silo,sack,sackPile,barn,cow,tank,fence,tree,pivot,crate,stall,tractor,sprinkler,scale,bottle,shelf,field,patch,trough,mixer,stake,mapSheet,monitor,rack,router,keyboard,mouse,wifi,nodes,pix,pad,headset,trophy,chip,pend,phone,folder,shop,box,calc,bars,coins,desk,truck,pin,bag,clock,bill,board,flask,beaker,tubes,balance,burner,molec,gascyl,reactor,graph,goggles}=SCN;
 const table=(y)=>R(-10,y,420,16,'#a8743a',3)+L(`M30 ${y+16}V${y+50}M370 ${y+16}V${y+50}`,'#16261c',6);
@@ -1028,6 +1181,12 @@ const t=(x,y,s,fs)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${f
 if(k==='mt')return w+`<path d="M138 44h-12v80h12M262 44h12v80h-12" fill="none" stroke="#16261c" stroke-width="4"/>`+[['a₁₁',166,76],['a₁₂',234,76],['a₂₁',166,116],['a₂₂',234,116]].map(([a,x,y])=>t(x,y,a,26)).join('');
 if(k==='dt')return w+t(200,68,'|a b|',30)+t(200,102,'|c d|',30)+t(200,134,'ad − bc',22);
 return w+t(200,64,'x + y = S',26)+t(200,96,'2x + y = T',26)+t(200,128,'x = ?   y = ?',22)};
+
+const MOTC=(c,e)=>{const f=(c.f&&c.f[0])||'',cx=(c.ctx&&c.ctx[e]&&c.ctx[e].nm)||'',nm=c.nm.length>28?c.nm.slice(0,27)+'…':c.nm,fs0=f.length>30?13:f.length>22?16:f.length>16?19:23,w=f.length*fs0*.56,tl=w>180?' textLength="180" lengthAdjust="spacingAndGlyphs"':'',x=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+return `<rect x="96" y="14" width="208" height="140" rx="18" fill="#fff" fill-opacity=".9" stroke="#16261c" stroke-width="3"/><text x="200" y="56" text-anchor="middle" font-size="36">${c.ic||''}</text><text x="200" y="78" text-anchor="middle" font-size="${nm.length>20?13:15}" font-weight="900" fill="#16261c">${x(nm)}</text><rect x="112" y="88" width="176" height="22" rx="11" fill="#14603a"/><text x="200" y="104" text-anchor="middle" font-size="${cx.length>22?11:13}" font-weight="800" fill="#fff">${x(cx.length>30?cx.slice(0,29)+'…':cx)}</text><text x="200" y="138" text-anchor="middle" font-size="${fs0}" font-weight="800" fill="#14603a"${tl}>${x(f)}</text>`};
+
+const SCNA={...QUIMSC,...SCNS.quim};
+const MOTA=(c,e)=>['mt','dt','sl'].includes(c.id)?MOT(c.id):MOTC(c,e);
 /* ===== interface (layout igual ao do Agro) ===== */
 let MSP=null;try{MSP=parent!==window&&parent.AGX}catch(e){}
 const EMB=!!(MSP&&MSP.eu&&MSP.eu()),ME0=EMB?MSP.eu():null;
@@ -1047,7 +1206,7 @@ const TRN={mt:'Plano cartesiano e Funções',dt:'Plano cartesiano e Matrizes',sl
 const HERO={1:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#0e5a86"/><g font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#7fd9ff" opacity=".3">${['H₂O','pH','NaCl','CO₂','O₂','H⁺','mol','CH₄'].map((t,i)=>`<text x="${(i*61+10)%350}" y="${40+(i*43)%250}">${t}</text>`).join('')}</g><path d="M280 90h40v50l45 90a14 14 0 0 1-13 20H248a14 14 0 0 1-13-20l45-90z" fill="#0a2a44" stroke="#7fd9ff" stroke-width="5" stroke-linejoin="round"/><path d="M248 210h104l12 20a10 10 0 0 1-9 14H245a10 10 0 0 1-9-14z" fill="#3de0a0"/><circle cx="285" cy="190" r="7" fill="#fff" opacity=".7"/><circle cx="312" cy="170" r="5" fill="#fff" opacity=".7"/><circle cx="330" cy="195" r="6" fill="#fff" opacity=".7"/><rect x="272" y="80" width="56" height="12" rx="4" fill="#7fd9ff"/></svg>`,
 2:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#065f46"/><g font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#bdf5de" opacity=".3">${['H₂O','%','n!','π','sen','2ⁿ','pH','cos'].map((t,i)=>`<text x="${(i*67+12)%360}" y="${40+(i*53)%240}">${t}</text>`).join('')}</g><g fill="#7ff0c0" stroke="#0b3b2e" stroke-width="3">${[0,1,2,3,4].map(i=>`<rect x="${210+i*34}" y="${210-i*28}" width="30" height="${28+i*28}" rx="4"/>`).join('')}</g><path d="M205 150 C250 140 290 110 335 55 L365 40" stroke="#ffc928" stroke-width="5" fill="none"/><circle cx="365" cy="40" r="14" fill="#ffc928" stroke="#fff" stroke-width="3"/></svg>`,
 3:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#5b1d9a"/><g fill="none" stroke="#f5d0fe" stroke-width="4" stroke-linejoin="round"><path d="M250 110l60-30 60 30v70l-60 30-60-30z"/><path d="M250 110l60 30 60-30M310 140v70"/></g><circle cx="90" cy="220" r="40" fill="none" stroke="#ffc928" stroke-width="5"/><path d="M50 90l40-30 40 30-40 30z" fill="none" stroke="#f5d0fe" stroke-width="4"/></svg>`};
-const COVER=(c,e)=>{if(SCNS.quim[c.id])return`<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração" style="height:auto;width:min(100%,360px);display:block;margin:0 auto">${SCNS.quim[c.id][e](MOT(c.id))}</svg>`;const col={1:'#0e5a86',2:'#065f46',3:'#5b1d9a'}[c.ano];const pat=c.ano===1?['H₂O','pH','+','→','⇌','=','mol','NaCl','−','+'].map((t,i)=>`<text x="${(i*47+e*13)%380}" y="${28+(i*31)%170}" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff" opacity=".18">${t}</text>`).join(''):c.ano===2?`<g stroke="#fff" opacity=".15">${[...Array(9)].map((_,i)=>`<path d="M${i*50} 0V200M0 ${i*25}H400"/>`).join('')}</g>`:`<g fill="none" stroke="#fff" opacity=".2" stroke-width="3">${[...Array(4)].map((_,i)=>`<path d="M${40+i*100+e*7} 30l25-12 25 12v28l-25 12-25-12z"/>`).join('')}</g>`;
+const COVER=(c,e)=>{if(SCNA[c.id])return`<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração" style="height:auto;width:min(100%,360px);display:block;margin:0 auto">${SCNA[c.id][e](MOTA(c,e))}</svg>`;const col={1:'#0e5a86',2:'#065f46',3:'#5b1d9a'}[c.ano];const pat=c.ano===1?['H₂O','pH','+','→','⇌','=','mol','NaCl','−','+'].map((t,i)=>`<text x="${(i*47+e*13)%380}" y="${28+(i*31)%170}" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff" opacity=".18">${t}</text>`).join(''):c.ano===2?`<g stroke="#fff" opacity=".15">${[...Array(9)].map((_,i)=>`<path d="M${i*50} 0V200M0 ${i*25}H400"/>`).join('')}</g>`:`<g fill="none" stroke="#fff" opacity=".2" stroke-width="3">${[...Array(4)].map((_,i)=>`<path d="M${40+i*100+e*7} 30l25-12 25 12v28l-25 12-25-12z"/>`).join('')}</g>`;
  return`<svg viewBox="0 0 400 200" role="img" aria-label="Ilustração"><rect width="400" height="200" fill="${col}"/>${pat}<text x="200" y="125" font-size="86" text-anchor="middle">${c.ic}</text></svg>`};
 let VW={v:'home',ano:+(localStorage.getItem('quim_ano')||1),c:null,e:0},S=null;
 const KS=['A','B','C','D'],bst=(c,e,k)=>D.best[c.id+'-'+e+'-'+k];
@@ -1091,7 +1250,7 @@ function run(){const c=S.c,q=S.qs[S.i];if(!q.plot&&!q.opts)q.opts=mix([q.r,...q.
  const t=NE[c.id][Math.min('ABC'.indexOf(S.k)<0?2:'ABC'.indexOf(S.k),2)].split('|');
  return`<div class="top"><div><button data-sair>✕ Sair</button><span>${S.k==='D'?'Desafio':'Atividade '+S.k}: ${esc(c.ctx[S.e].nm)}</span><span>${S.i+1}/3</span></div></div>
 <section class="w"><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.i||(i===S.i&&S.ans)?'on':''}"></i>`).join('')}</div>
-${SCNS.quim[c.id]?`<div class="scene" style="background:none">${COVER(c,S.e)}</div>`:''}<div><h3 style="font-size:20px">${fx(q.t)}</h3></div>${q.html||''}${body}
+${SCNA[c.id]?`<div class="scene" style="background:none">${COVER(c,S.e)}</div>`:''}<div><h3 style="font-size:20px">${fx(q.t)}</h3></div>${q.html||''}${body}
 <div class="row"><button data-nei>🤔 Não entendi</button><button data-fml="${c.id}">📐 Fórmulas</button></div>
 ${S.ne?`<div class="ne"><h3>Em outras palavras</h3><p>${esc(t[0])}</p><h3>Com números pequenos</h3><p>${esc(t[1])}</p></div>`:''}
 ${S.fb?`<div class="fb ${S.ans?'ok':'no'}"><i>${S.ans?'✓':'!'}</i><div><h3>${S.ans?'Isso!':'Ainda não'}</h3><p>${esc(fx(S.fb))}</p></div></div>`:''}
