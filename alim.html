@@ -69,7 +69,8 @@ function V(t,r,c,why,u='',x={}){const s=[];for(const v of c)if(v!==r&&!s.include
  for(const d of[1,-1,2,-2,10,-10,3,-3,5]){if(s.length>=2)break;const v=r+d;if(v!==r&&!s.includes(v)&&(x.neg||v>=0))s.push(v)}
  return K(t,f(r)+u,s.slice(0,2).map(v=>f(v)+u),why,x)}
 /* diagrama de Venn */
-function venn(a,c,b,n,X,Y){return`<svg viewBox="0 0 320 170" class="fig"><rect x="2" y="2" width="316" height="166" rx="10" fill="#0f1b3a" stroke="#4b6bff"/><circle cx="125" cy="85" r="58" fill="#22d3ee" fill-opacity=".28" stroke="#22d3ee" stroke-width="3"/><circle cx="195" cy="85" r="58" fill="#facc15" fill-opacity=".25" stroke="#facc15" stroke-width="3"/><g font-size="20" font-weight="800" fill="#fff" text-anchor="middle"><text x="95" y="92">${a}</text><text x="160" y="92">${c}</text><text x="225" y="92">${b}</text><text x="296" y="30">${n}</text></g><g font-size="12" fill="#cfe0ff" text-anchor="middle"><text x="85" y="22">${X}</text><text x="235" y="22">${Y}</text><text x="285" y="48">fora</text></g></svg>`}
+function venn(a,c,b,n,X,Y,o){o=o||{};const sh=o.s==null?'aibn':o.s,q=o.q||'',v=(k,x)=>sh.includes(k)?x:'?',P={a:[95,107],i:[160,107],b:[225,107],n:[288,114]},ring=[...q].map(k=>`<circle cx="${P[k][0]}" cy="${P[k][1]-7}" r="${k==='n'?17:21}" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>`).join(''),cap=[o.T!=null?'Total: '+o.T:'',o.U!=null?'Dentro dos círculos: '+o.U:''].filter(Boolean).join('  ·  ');return`<svg viewBox="0 0 320 186" class="fig" role="img" aria-label="Diagrama de dois conjuntos"><rect x="2" y="2" width="316" height="182" rx="10" fill="#2a1c12" stroke="#f59e0b"/><circle cx="125" cy="100" r="55" fill="#fb7185" fill-opacity=".28" stroke="#fb7185" stroke-width="3"/><circle cx="195" cy="100" r="55" fill="#a3e635" fill-opacity=".25" stroke="#a3e635" stroke-width="3"/>${ring}<g font-size="20" font-weight="800" fill="#fff" text-anchor="middle"><text x="95" y="107">${v('a',a)}</text><text x="160" y="107">${v('i',c)}</text><text x="225" y="107">${v('b',b)}</text><text x="288" y="114">${v('n',n)}</text></g><g font-size="12" fill="#cfe0ff" text-anchor="middle"><text x="85" y="17">${X}</text><text x="235" y="17">${Y}</text><text x="288" y="142">fora</text></g><g font-size="12" font-weight="800" fill="#fff" text-anchor="middle">${o.nx!=null?`<text x="92" y="34">${o.nx} no total</text>`:''}${o.ny!=null?`<text x="228" y="34">${o.ny} no total</text>`:''}</g>${cap?`<text x="12" y="177" font-size="12" font-weight="700" fill="#cfe0ff">${cap}</text>`:''}</svg>`}
+const vh=(a,i,b,n,X,Y,s,q,e)=>({html:venn(a,i,b,n,X,Y,{s,q,...e}),html2:venn(a,i,b,n,X,Y,{s:'aibn',q,...e})});
 /* tabela HTML */
 const tab=(h,rows)=>`<table class="tb"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
 /* intervalos */
@@ -89,18 +90,18 @@ ctx:[{nm:'Restrições alimentares',X:'intolerância ao glúten',Y:'intolerânci
 {nm:'Rótulos nutricionais',X:'selo de baixo sódio',Y:'selo de sem açúcar',u:'produtos',in:'No mercado, alguns produtos têm selo de baixo sódio, outros de sem açúcar, outros os dois, e outros nenhum.'},
 {nm:'Controle de qualidade',X:'falha de cor',Y:'falha de sabor',u:'lotes',in:'O controle de qualidade reprovou lotes de alimentos por cor, por sabor, pelos dois, e outros passaram sem falha.'},
 {nm:'Cardápio da cantina',X:'fruta',Y:'suco',u:'pedidos',in:'Na cantina, alguns pedidos têm fruta, outros suco, outros os dois, e outros nenhum dos dois.'}],
-gen:[(c)=>{const{a,b,c:i,n}=cjP(),X=c.X,Y=c.Y,u=c.u,h=venn(a,i,b,n,X,Y);return[
-V(`Quantos ${u} têm ${X}?`,a+i,[a,a+i+b],`${X} inclui quem está só em ${X} e quem está nos dois: ${a} + ${i}.`,'',{html:h,h:'Quem está no meio também tem '+X+'.'}),
-V(`Quantos têm ${X} ou ${Y} (pelo menos um)?`,a+b+i,[a+b+2*i,a+b+i+n],`${a} + ${i} + ${b}. O meio entra só uma vez.`,'',{html:h,h:'Conte cada parte de dentro dos círculos uma única vez.'}),
-V(`Quantos têm só ${Y}?`,b,[b+i,i],`Só ${Y} é a parte do círculo que não encosta no outro: ${b}.`,'',{html:h})]},
+gen:[(c)=>{const{a,b,c:i,n}=cjP(),X=c.X,Y=c.Y,u=c.u;return[
+V(`Quantos ${u} têm ${X}?`,a+i,[a,a+i+b],`${X} inclui quem está só em ${X} e quem está nos dois: ${a} + ${i}.`,'',{...vh(a,i,b,n,X,Y,'aibn','ai'),h:'Quem está no meio também tem '+X+'.'}),
+V(`Quantos têm ${X} ou ${Y} (pelo menos um)?`,a+b+i,[a+b+2*i,a+b+i+n],`${a} + ${i} + ${b}. O meio entra só uma vez.`,'',{...vh(a,i,b,n,X,Y,'aibn','aib'),h:'Conte cada parte de dentro dos círculos uma única vez.'}),
+V(`Quantos têm só ${Y}?`,b,[b+i,i],`Só ${Y} é a parte do círculo que não encosta no outro: ${b}.`,'',{...vh(a,i,b,n,X,Y,'aibn','b')})]},
 (c)=>{const{a,b,c:i,n}=cjP(),T=a+b+i+n,nx=a+i,ny=b+i,u=c.u,X=c.X,Y=c.Y;const s=`Total: ${T}. Têm ${X}: ${nx}. Têm ${Y}: ${ny}. Não têm nenhum: ${n}.`;return[
-V(`${s} Quantos têm os dois?`,i,[nx+ny-T,nx+ny,T-n],`Quem tem algum: ${T} − ${n} = ${T-n}. Somando as listas passa ${nx+ny-(T-n)} do total: é o meio.`,'',{h:'Primeiro ache quantos têm pelo menos um.'}),
-V(`${s} Quantos têm só ${X}?`,a,[nx,nx+i,ny],`${nx} − ${i} = ${a}.`,'',{h:'Do círculo de '+X+' tire quem também está em '+Y+'.'}),
-V(`${s} Quantos têm exatamente um dos dois?`,a+b,[a+b+i,nx+ny,T-n+i],`${a} + ${b} = ${a+b}. É a união menos o meio.`,'',{h:'Exatamente um: não vale quem tem os dois.'})]},
+V(`${s} Quantos têm os dois?`,i,[nx+ny-T,nx+ny,T-n],`Quem tem algum: ${T} − ${n} = ${T-n}. Somando as listas passa ${nx+ny-(T-n)} do total: é o meio.`,'',{...vh(a,i,b,n,X,Y,'n','i',{nx,ny,T}),h:'Primeiro ache quantos têm pelo menos um.'}),
+V(`${s} Quantos têm só ${X}?`,a,[nx,nx+i,ny],`${nx} − ${i} = ${a}.`,'',{...vh(a,i,b,n,X,Y,'n','a',{nx,ny,T}),h:'Do círculo de '+X+' tire quem também está em '+Y+'.'}),
+V(`${s} Quantos têm exatamente um dos dois?`,a+b,[a+b+i,nx+ny,T-n+i],`${a} + ${b} = ${a+b}. É a união menos o meio.`,'',{...vh(a,i,b,n,X,Y,'n','ab',{nx,ny,T}),h:'Exatamente um: não vale quem tem os dois.'})]},
 (c)=>{const{a,b,c:i,n}=cjP(),nx=a+i,ny=b+i,U=a+b+i,T=U+n,X=c.X,Y=c.Y;return[
-V(`${nx} têm ${X}, ${ny} têm ${Y} e ${i} têm os dois. Quantos têm ${X} ou ${Y}?`,U,[nx+ny,nx+ny+i,nx],`n(A ∪ B) = ${nx} + ${ny} − ${i} = ${U}.`,'',{h:'Use n(A∪B) = n(A) + n(B) − n(A∩B).'}),
-V(`${nx} têm ${X}, ${ny} têm ${Y} e ${U} têm ${X} ou ${Y}. Quantos têm os dois?`,i,[nx+ny,U-nx,nx+ny+U],`${nx} + ${ny} − ${U} = ${i}.`,'',{h:'Isole n(A∩B) na fórmula da união.'}),
-V(`Total ${T}. ${U} têm ${X} ou ${Y}. Quantos não têm nenhum?`,n,[U,T+U,T-nx],`${T} − ${U} = ${n}.`,'',{h:'Total menos quem está nos círculos.'})]}]});
+V(`${nx} têm ${X}, ${ny} têm ${Y} e ${i} têm os dois. Quantos têm ${X} ou ${Y}?`,U,[nx+ny,nx+ny+i,nx],`n(A ∪ B) = ${nx} + ${ny} − ${i} = ${U}.`,'',{...vh(a,i,b,n,X,Y,'i','aib',{nx,ny}),h:'Use n(A∪B) = n(A) + n(B) − n(A∩B).'}),
+V(`${nx} têm ${X}, ${ny} têm ${Y} e ${U} têm ${X} ou ${Y}. Quantos têm os dois?`,i,[nx+ny,U-nx,nx+ny+U],`${nx} + ${ny} − ${U} = ${i}.`,'',{...vh(a,i,b,n,X,Y,'','i',{nx,ny,U}),h:'Isole n(A∩B) na fórmula da união.'}),
+V(`Total ${T}. ${U} têm ${X} ou ${Y}. Quantos não têm nenhum?`,n,[U,T+U,T-nx],`${T} − ${U} = ${n}.`,'',{...vh(a,i,b,n,X,Y,'','n',{T,U}),h:'Total menos quem está nos círculos.'})]}]});
 
 /* --- conjuntos numéricos --- */
 const NU=[['7','ℕ','7 é natural: vem da contagem.'],['−4','ℤ','Tem sinal negativo e não é fração: é inteiro.'],['0,25','ℚ','0,25 = 1/4: decimal exato é racional.'],['1/3','ℚ','Uma fração de inteiros é racional.'],['√2','𝕀','√2 não vira fração: é irracional.'],['π','𝕀','π tem infinitas casas sem repetir: é irracional.'],['√16','ℕ','√16 = 4: é natural.'],['−√9','ℤ','−√9 = −3: é inteiro.'],['0,333…','ℚ','Dízima periódica é racional (1/3).'],['√3','𝕀','√3 não é raiz exata: irracional.'],['0','ℕ','0 conta como natural.'],['−1,5','ℚ','−1,5 = −3/2: racional.']];
@@ -1495,7 +1496,7 @@ function run(){const c=S.c,q=S.qs[S.i];if(!q.plot&&!q.opts)q.opts=mix([q.r,...q.
  const t=NE[c.id][Math.min('ABC'.indexOf(S.k)<0?2:'ABC'.indexOf(S.k),2)].split('|');
  return`<div class="top"><div><button data-sair>✕ Sair</button><span>${S.k==='D'?'Desafio':'Atividade '+S.k}: ${esc(c.ctx[S.e].nm)}</span><span>${S.i+1}/3</span></div></div>
 <section class="w"><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.i||(i===S.i&&S.ans)?'on':''}"></i>`).join('')}</div>
-${SCNA[c.id]?`<div class="scene" style="background:none">${COVER(c,S.e)}</div>`:''}<div><h3 style="font-size:20px">${fx(q.t)}</h3></div>${q.html||''}${body}
+${SCNA[c.id]?`<div class="scene" style="background:none">${COVER(c,S.e)}</div>`:''}<div><h3 style="font-size:20px">${fx(q.t)}</h3></div>${(S.ans&&q.html2)||q.html||''}${body}
 <div class="row"><button data-nei>🤔 Não entendi</button><button data-fml="${c.id}">📐 Fórmulas</button></div>
 ${S.ne?`<div class="ne"><h3>Em outras palavras</h3><p>${esc(t[0])}</p><h3>Com números pequenos</h3><p>${esc(t[1])}</p></div>`:''}
 ${S.fb?`<div class="fb ${S.ans?'ok':'no'}"><i>${S.ans?'✓':'!'}</i><div><h3>${S.ans?'Isso!':'Ainda não'}</h3><p>${esc(fx(S.fb))}</p></div></div>`:''}
