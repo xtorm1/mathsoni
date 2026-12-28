@@ -810,7 +810,7 @@ function coneFig(r,h,gv,u){ const hh=h||Math.sqrt(Math.max(gv*gv-r*r,1)),s=Math.
  if(h)g+=FT(cx-6,cy-H/2,fU(h,u),14,DIM,'end');if(gv)g+=FT(cx+rx/2+22,cy-H/2-4,'g = '+fU(gv,u),14,DIM,'start');
  if(!h)g+=FT(cx-6,cy-H/2,'h = ?',14,'#b91c1c','end');if(!gv)g+=FT(cx+rx/2+22,cy-H/2-4,'g = ?',14,'#b91c1c','start');
  return FS(300,cy+30,g)}
-function frustFig(a,b,h0,u,round){ const h=h0||Math.max(a,b)*.9,A=Math.max(a,b),B=Math.min(a,b),s=Math.min(78/A,105/h),ra=A*s,rb=B*s,H=h*s,cx=150,cy=36+H,k=.34;
+function frustFig(a,b,h0,u,round){ const h=h0||Math.max(a,b)*.9,A=Math.max(a,b),B=Math.min(a,b),s=Math.min(78/A,105/h),ra=A*s,rb=B*s,H=h*s,cx=150,cy=(round?66:78)+H,k=.34;
  let g='';
  if(round){g=`<path d="M${cx-ra} ${cy}L${cx-rb} ${cy-H}A${rb} ${rb*k} 0 0 1 ${cx+rb} ${cy-H}L${cx+ra} ${cy}A${ra} ${ra*k} 0 0 1 ${cx-ra} ${cy}z" fill="${CON}" stroke="#16261c" stroke-width="2.8"/>`+FE(cx,cy-H,rb,rb*k,'#c7ccd2')+FL(`M${cx} ${cy}H${cx+ra}M${cx} ${cy-H}H${cx+rb}`,2,DIM,'none','stroke-dasharray="4 3"')+FT(cx+ra/2,cy+16,'R = '+fU(A,u),13)+FT(cx+rb/2,cy-H-rb*k-6,'r = '+fU(B,u),13)}
  else{const pb=polyPts(4,cx,cy,ra*1.3,ra*.45,90+45).map(p=>p),pt=polyPts(4,cx,cy-H,rb*1.3,rb*.45,135);
@@ -830,7 +830,7 @@ function cubeIn(a,u,mode){ const s=110/a,w=a*s,ox=w*.4,oy=-w*.32,x0=60,y0=60+(-o
  g+=FT(x0+w/2,y0+w+22,'aresta '+fU(a,u),14);
  return FS(300,y0+w+34,g)}
 function planeFig(pts,o){ o=o||{};if(o.ln)pts=pts.concat(o.ln);let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);if(o.c){xs.push(o.c[0]-o.r,o.c[0]+o.r);ys.push(o.c[1]-o.r,o.c[1]+o.r)}xs.push(0);ys.push(0);
- let x0=Math.floor(Math.min(...xs))-1,x1=Math.ceil(Math.max(...xs))+1,y0=Math.floor(Math.min(...ys))-1,y1=Math.ceil(Math.max(...ys))+1;const sp=Math.max(x1-x0,y1-y0,4),s=230/sp,W=340,H=250,ox=20+(0-x0)*s,oy=H-20-(0-y0)*s;
+ let x0=Math.floor(Math.min(...xs))-1,x1=Math.ceil(Math.max(...xs))+1,y0=Math.floor(Math.min(...ys))-1,y1=Math.ceil(Math.max(...ys))+1;const sp=Math.max(x1-x0,y1-y0,4),s=206/sp,W=340,H=250,ox=20+(0-x0)*s,oy=H-20-(0-y0)*s;
  const X=x=>20+(x-x0)*s,Y=y=>H-20-(y-y0)*s;let g='';
  for(let i=Math.ceil(x0);i<=x1;i++)g+=FL(`M${X(i)} ${Y(y0)}V${Y(y1)}`,i===0?2.2:.8,i===0?'#16261c':'#b8c4d0');
  for(let j=Math.ceil(y0);j<=y1;j++)g+=FL(`M${X(x0)} ${Y(j)}H${X(x1)}`,j===0?2.2:.8,j===0?'#16261c':'#b8c4d0');

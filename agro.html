@@ -2887,8 +2887,40 @@ ${cartaoRev()}${neCt()}
 ${soon.length?`<div><h3>Próximos conteúdos do ${s}º ano</h3><p class="mut">Em preparação.</p></div><ul class="list">${soon.map(p=>`<li><h3>${p[0]}</h3><span class="mut">${p[1]}</span></li>`).join('')}</ul>`:''}
 
 <div class="row">${!MSP.eu().staff?'':ask?`<span>Apagar troféus, medalhas e atividades de ${esc(D.nm)}?</span><button data-wipe="2">Apagar tudo</button><button data-wipe="0">Cancelar</button>`:'<button data-wipe="1">Recomeçar do zero</button>'}</div></section>${nav(0)}`}
+/* animações: Sarrus e sistemas como retas (Agro) */
+window.AGDEMO=(()=>{
+const FS=(w,h,i)=>`<div style="text-align:center;margin:8px 0"><svg viewBox="0 0 ${w} ${h}" style="width:min(100%,${Math.min(w,330)}px);height:auto;display:block;margin:0 auto" role="img" aria-label="Animação">${i}</svg></div>`;
+const FL=(d,w,c,f,x)=>`<path d="${d}" fill="${f||'none'}" stroke="${c||'#16261c'}" stroke-width="${w||2.5}" stroke-linejoin="round" stroke-linecap="round" ${x||''}/>`;
+const FT=(x,y,t,s,c,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-size="${s||14}" font-weight="800" fill="${c||'#7c2d12'}" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif">${t}</text>`;
+const FC=(x,y,r,f,c,w,x2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f||'none'}" stroke="${c||'#16261c'}" stroke-width="${w||2.5}" ${x2||''}/>`;
+const SLC=['#d9433a','#2d6bd9'];
+function demoSL(){const P=(k,d)=>{const ln=(x1,y1,x2,y2,c,da)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${da||300}" ><animate attributeName="stroke-dashoffset" from="300" to="0" dur="1.6s" fill="freeze"/></line>`;
+ const bx=`<rect x="${k*100+8}" y="8" width="84" height="84" rx="8" fill="#fff" stroke="#16261c" stroke-width="2"/>`,ox=k*100+8;
+ return bx+(d==0?ln(ox+8,ox*0+80,ox+78,ox*0+22,SLC[0])+ln(ox+10,ox*0+24,ox+76,ox*0+82,SLC[1])+FC(ox+43,52,5,'#fff','#16261c',2.5):d==1?ln(ox+8,40,ox+78,18,SLC[0])+ln(ox+8,78,ox+78,56,SLC[1]):ln(ox+8,76,ox+78,24,SLC[0])+`<line x1="${ox+8}" y1="76" x2="${ox+78}" y2="24" stroke="${SLC[1]}" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>`)};
+ const cap=(k,a,b)=>FT(k*100+50,112,a,12,'#16261c')+FT(k*100+50,128,b,12,'#7c2d12');
+ return FS(300,138,P(0,0)+P(1,1)+P(2,2)+cap(0,'D ≠ 0','concorrentes')+cap(1,'D = 0','paralelas')+cap(2,'D = 0','coincidentes'))}
+
+function sarrusSVG(){const M=[[2,1,3],[0,4,1],[1,2,5]],cx=c=>34+c*46,cy=r=>62+r*38;let g='';
+ const A=(b,d)=>`<animate attributeName="opacity" from="0" to="1" begin="${b}s" dur="${d||.4}s" fill="freeze"/>`;
+ g+=FT(160,24,'Regra de Sarrus (matriz 3×3)',15,'#16261c');
+ g+=FL(`M16 40h-7v108h7`,3)+FL(`M${cx(2)+24} 40h7v108h-7`,3);
+ for(let r=0;r<3;r++)for(let c=0;c<5;c++){const v=M[r][c%3];g+=`<text x="${cx(c)}" y="${cy(r)+8}" text-anchor="middle" font-size="22" font-weight="800" font-family="system-ui,sans-serif" fill="${c<3?'#16261c':'#8a94a0'}" ${c>=3?'opacity="0"':''}>${v}${c>=3?A(.3+(c-3)*.3):''}</text>`}
+ const dg=(c,up,col,b,lab)=>{const x1=cx(c),y1=up?cy(2):cy(0),x2=cx(c+2),y2=up?cy(0):cy(2);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="16" stroke-linecap="round" opacity="0">${A(b,.5).replace('to="1"','to=".38"')}</line>`};
+ const DN=[[2,0,5],[1,1,1],[3,4,2]].map((t,i)=>t),UP=[[3,0,1],[2,1,2],[1,4,5]];
+ const prod=a=>a[0]*a[1]*a[2];
+ // diagonais descendentes (verde)
+ [0,1,2].forEach(i=>{const b=1.4+i*1.2;g+=dg(i,false,'#2f9e44',b);const t=DN[i];g+=`<text x="85" y="${222+i*22}" text-anchor="middle" font-size="15" font-weight="800" font-family="system-ui,sans-serif" fill="#2f7d32" opacity="0">${t[0]}·${t[1]}·${t[2]} = ${prod(t)}${A(b+.2)}</text>`});
+ [0,1,2].forEach(i=>{const b=5.2+i*1.2;g+=dg(i,true,'#d9433a',b);const t=UP[i];g+=`<text x="245" y="${222+i*22}" text-anchor="middle" font-size="15" font-weight="800" font-family="system-ui,sans-serif" fill="#b91c1c" opacity="0">${t[0]}·${t[1]}·${t[2]} = ${prod(t)}${A(b+.2)}</text>`});
+ g+=FT(85,196,'↘ somar',14,'#2f7d32','middle').replace('<text','<text opacity="0"').replace('</text>',A(1.2)+'</text>')+FT(245,196,'↗ subtrair',14,'#b91c1c','middle').replace('<text','<text opacity="0"').replace('</text>',A(5)+'</text>');
+ g+=`<text x="165" y="306" text-anchor="middle" font-size="16" font-weight="800" font-family="system-ui,sans-serif" fill="#16261c" opacity="0">D = (0 + 1 + 24) − (0 + 4 + 20) = 1${A(9.4,.6)}</text>`;
+ return `<svg viewBox="0 0 330 322" style="width:min(100%,360px);height:auto;display:block;margin:0 auto" role="img" aria-label="Animação da regra de Sarrus">${g}</svg>`}
+function sarrusRe(){const e=document.getElementById('sarr');if(e)e.innerHTML=sarrusSVG()}
+function demoDT(){return `<div id="sarr" style="text-align:center">${sarrusSVG()}</div><p style="font-size:13px;margin:4px 0 8px">Copie as duas primeiras colunas à direita. Some os produtos das três diagonais que descem e subtraia os das três que sobem.</p><button type="button" onclick="AGDEMO.re()">▶ Repetir animação</button>`}
+
+return{sl:demoSL,dt:demoDT,re:sarrusRe}})();
 function cont(){const k=CO(D.cur),l=CT[k],d=dct(k);
 R.innerHTML=top('c')+`<section class="w"><div><h2>${CN(k)}</h2><p style="margin-top:6px">${pl(l.length,'exercício','exercícios')}, cada um com 3 atividades${DZ[k]?' e 1 desafio':''}. Você já concluiu ${d} de ${tot(k)}.</p></div>${k==='nu'||k==='iv'?`<details class="exd" ${d?'':'open'}><summary>${k==='nu'?'Conheça os conjuntos':'Bolinha aberta e bolinha fechada'}</summary><div style="display:grid;gap:14px">${k==='nu'?cartoesN():quadroI()}</div></details>`:''}
+${k==='dt'?`<details class="exd" open><summary>Veja a regra de Sarrus animada</summary>${AGDEMO.dt()}</details>`:''}${k==='sl'?`<details class="exd" open><summary>Veja os sistemas como retas</summary><p style="margin:0 0 6px">Cada equação do sistema é uma reta. A solução é o ponto onde as duas retas se cruzam.</p>${AGDEMO.sl()}<p style="font-size:14px;margin:4px 0 0"><b>Concorrentes</b> (D ≠ 0): uma só solução. <b>Paralelas</b> (D = 0): nenhuma solução. <b>Coincidentes</b> (D = 0): infinitas soluções.</p></details>`:''}
 ${l.map((p,i)=>`<button class="deg ${dcx(p)===ats(p).length?'ok':''}" data-p="${p}"><i>${i+1}</i><span>${PR[p].tt}</span><small>${PR[p].nm}. ${dcx(p)===ats(p).length?'Concluído':dcx(p)?dcx(p)+' de '+ats(p).length+' atividades':'Ainda não começou'}</small></button>`).join('')}
 <p class="mut">Pode escolher qualquer um. Os números mudam a cada tentativa.</p></section>`}
 function proj(){const r=D.run,p=PR[D.cur];
