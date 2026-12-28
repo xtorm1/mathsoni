@@ -796,12 +796,12 @@ function coneFig(r,h,gv,u){ const hh=h||Math.sqrt(Math.max(gv*gv-r*r,1)),s=Math.
  if(h)g+=FT(cx-6,cy-H/2,fU(h,u),14,DIM,'end');if(gv)g+=FT(cx+rx/2+22,cy-H/2-4,'g = '+fU(gv,u),14,DIM,'start');
  if(!h)g+=FT(cx-6,cy-H/2,'h = ?',14,'#b91c1c','end');if(!gv)g+=FT(cx+rx/2+22,cy-H/2-4,'g = ?',14,'#b91c1c','start');
  return FS(300,cy+30,g)}
-function frustFig(a,b,h,u,round){ const A=Math.max(a,b),B=Math.min(a,b),s=Math.min(78/A,105/h),ra=A*s,rb=B*s,H=h*s,cx=150,cy=36+H,k=.34;
+function frustFig(a,b,h0,u,round){ const h=h0||Math.max(a,b)*.9,A=Math.max(a,b),B=Math.min(a,b),s=Math.min(78/A,105/h),ra=A*s,rb=B*s,H=h*s,cx=150,cy=36+H,k=.34;
  let g='';
  if(round){g=`<path d="M${cx-ra} ${cy}L${cx-rb} ${cy-H}A${rb} ${rb*k} 0 0 1 ${cx+rb} ${cy-H}L${cx+ra} ${cy}A${ra} ${ra*k} 0 0 1 ${cx-ra} ${cy}z" fill="${CON}" stroke="#16261c" stroke-width="2.8"/>`+FE(cx,cy-H,rb,rb*k,'#c7ccd2')+FL(`M${cx} ${cy}H${cx+ra}M${cx} ${cy-H}H${cx+rb}`,2,DIM,'none','stroke-dasharray="4 3"')+FT(cx+ra/2,cy+16,'R = '+fU(A,u),13)+FT(cx+rb/2,cy-H-rb*k-6,'r = '+fU(B,u),13)}
  else{const pb=polyPts(4,cx,cy,ra*1.3,ra*.45,90+45).map(p=>p),pt=polyPts(4,cx,cy-H,rb*1.3,rb*.45,135);
   pb.forEach((p,i)=>g+=FL(`M${p[0]} ${p[1]}L${pt[i][0]} ${pt[i][1]}`,2.2));g=FL(pth(pb),2.6,'#16261c',CON)+g+FL(pth(pt),2.6,'#16261c','#c7ccd2')+FT(cx,cy+ra*.45+20,'base maior: lado '+fU(A,u),13)+FT(cx,cy-H-rb*.45-8,'base menor: lado '+fU(B,u),13)}
- g+=FDV(cx+ra*1.3+16,cy-H,cy,fU(h,u));
+ g+=FDV(cx+ra*1.3+16,cy-H,cy,h0?fU(h,u):'h = ?');
  return FS(320,cy+40+(round?0:ra*.45),g)}
 function sphFig(r,u,half,o){ const s=70/r,R=r*s,cx=150,cy=100;
  let g=half?`<path d="M${cx-R} ${cy+20}A${R} ${R} 0 0 1 ${cx+R} ${cy+20}z" fill="${CON}" stroke="#16261c" stroke-width="2.8"/>`+FE(cx,cy+20,R,R*.3,'#c7ccd2')+FL(`M${cx} ${cy+20}H${cx+R}`,2.2,DIM)+FT(cx+R/2,cy+38,(o&&o.d?'diâmetro ':'r = ')+fU(r,u),14):FC(cx,cy,R,'#e3e8ee','#16261c',2.8)+FE(cx,cy,R,R*.3,'none','#6b7b88',2,'stroke-dasharray="5 4"')+FL(`M${cx} ${cy}H${cx+R}`,2.4,DIM)+FC(cx,cy,3,'#16261c')+FT(cx+R/2,cy-8,(o&&o.d?'diâmetro ':'r = ')+fU(o&&o.d?2*r:r,u),14);
@@ -815,18 +815,18 @@ function cubeIn(a,u,mode){ const s=110/a,w=a*s,ox=w*.4,oy=-w*.32,x0=60,y0=60+(-o
  else g+=FC(x0+w/2,y0+w/2,Math.min(Rr,mode==='out'?w*.8:w/2),'rgba(154,216,255,.6)','#16261c',2.5)+FL(mode==='out'?`M${F[3][0]} ${F[3][1]}L${B[1][0]} ${B[1][1]}`:`M${x0+w/2} ${y0+w/2}H${x0+w}`,2.2,DIM,'none',mode==='out'?'stroke-dasharray="5 4"':'');
  g+=FT(x0+w/2,y0+w+22,'aresta '+fU(a,u),14);
  return FS(300,y0+w+34,g)}
-function planeFig(pts,o){ // plano cartesiano: pontos, segmento/reta, círculo
- o=o||{};let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);if(o.c){xs.push(o.c[0]-o.r,o.c[0]+o.r);ys.push(o.c[1]-o.r,o.c[1]+o.r)}xs.push(0);ys.push(0);
+function planeFig(pts,o){ o=o||{};if(o.ln)pts=pts.concat(o.ln);let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);if(o.c){xs.push(o.c[0]-o.r,o.c[0]+o.r);ys.push(o.c[1]-o.r,o.c[1]+o.r)}xs.push(0);ys.push(0);
  let x0=Math.floor(Math.min(...xs))-1,x1=Math.ceil(Math.max(...xs))+1,y0=Math.floor(Math.min(...ys))-1,y1=Math.ceil(Math.max(...ys))+1;const sp=Math.max(x1-x0,y1-y0,4),s=230/sp,W=340,H=250,ox=20+(0-x0)*s,oy=H-20-(0-y0)*s;
  const X=x=>20+(x-x0)*s,Y=y=>H-20-(y-y0)*s;let g='';
  for(let i=Math.ceil(x0);i<=x1;i++)g+=FL(`M${X(i)} ${Y(y0)}V${Y(y1)}`,i===0?2.2:.8,i===0?'#16261c':'#b8c4d0');
  for(let j=Math.ceil(y0);j<=y1;j++)g+=FL(`M${X(x0)} ${Y(j)}H${X(x1)}`,j===0?2.2:.8,j===0?'#16261c':'#b8c4d0');
  if(o.c)g+=FC(X(o.c[0]),Y(o.c[1]),o.r*s,'rgba(242,182,50,.25)',DIM,2.8);
+ if(o.ln){const[p,q]=o.ln;const m=(q[1]-p[1])/((q[0]-p[0])||1e-9);g+=FL(`M${X(x0)} ${Y(p[1]+m*(x0-p[0]))}L${X(x1)} ${Y(p[1]+m*(x1-p[0]))}`,2.8,DIM)}
  if(o.line&&pts.length>1){const[p,q]=pts;if(o.line==='inf'){const m=(q[1]-p[1])/((q[0]-p[0])||1e-9);const xa=x0,xb=x1;g+=FL(`M${X(xa)} ${Y(p[1]+m*(xa-p[0]))}L${X(xb)} ${Y(p[1]+m*(xb-p[0]))}`,2.8,DIM)}else g+=FL(`M${X(p[0])} ${Y(p[1])}L${X(q[0])} ${Y(q[1])}`,2.8,DIM)}
- pts.forEach((p,i)=>{g+=FC(X(p[0]),Y(p[1]),5.5,i===0?'#d9433a':'#2d6bd9','#16261c',2)+FT(X(p[0])+8,Y(p[1])-8,(o.names||['A','B'])[i]+'('+p[0]+', '+p[1]+')',12,'#16261c','start')});
+ pts.forEach((p,i)=>{if(o.ln&&i>=pts.length-2)return;g+=FC(X(p[0]),Y(p[1]),5.5,i===0?'#d9433a':'#2d6bd9','#16261c',2)+FT(X(p[0])+8,Y(p[1])-8,(o.names||['A','B'])[i]+'('+p[0]+', '+p[1]+')',12,'#16261c','start')});
  if(o.c)g+=FC(X(o.c[0]),Y(o.c[1]),5,'#16261c','#16261c',1)+FT(X(o.c[0])+8,Y(o.c[1])+16,o.ctr||'centro',12,'#16261c','start');
  return FS(W,H,g)}
-function FIG(t0){
+function FIG1(t0){
  const t=String(t0).replace(/<[^>]*>/g,'').replace(/−/g,'-').replace(/\s+/g,' '),n=s=>FN(s);let m;
  // trigonometria
  if(m=/cabo de aço mede (\d+(?:,\d+)?) m \(hipotenusa\) e faz (\d+)° com o chão/.exec(t))return rightTri({ang:m[2],hyp:'cabo '+m[1]+' m',hv:'altura = ?',tower:1});
@@ -882,6 +882,40 @@ function FIG(t0){
  if(m=/fica em \((-?\d+), (-?\d+)\) e (?:alcança um raio de|tem raio de) (\d+)/.exec(t))return planeFig([],{c:[+m[1],+m[2]],r:+m[3],ctr:/torre/.test(t)?'torre':'poço'});
  if(m=/na origem e alcança um raio de (\d+)/.exec(t))return planeFig([],{c:[0,0],r:+m[1],ctr:'torre'});
  return ''}
+
+function twoCirc(r1,r2,d,u){const s=Math.min(230/(r1+d+r2),90/Math.max(r1,r2)),y=105,x1=30+r1*s,x2=x1+d*s;let g=FC(x1,y,r1*s,'rgba(242,182,50,.3)',DIM,2.8)+FC(x2,y,r2*s,'rgba(45,107,217,.25)','#2d6bd9',2.8)+FL(`M${x1} ${y}H${x2}`,2,'#16261c')+FC(x1,y,4,'#16261c')+FC(x2,y,4,'#16261c')+FT((x1+x2)/2,y-8,'d = '+d+' '+u,13)+FT(x1,y+r1*s+18,'r = '+r1,13)+FT(x2,y+r2*s+18,'r = '+r2,13);return FS(300,230,g)}
+function FIG2(t){let m;const U='(m|cm|dm)';
+ if(m=new RegExp('(?:mede|de) (\\d+(?:,\\d+)?) '+U+' por (\\d+(?:,\\d+)?) '+U).exec(t)){const b=FN(m[1]),h=FN(m[3]),Hh=Math.max(50,Math.min(150,230*h/b)),Ww=h/b<.22?230:(Hh===150?150*b/h:230),x0=60,y0=30;let g=`<rect x="${x0}" y="${y0}" width="${Ww}" height="${Hh}" fill="${CON}" stroke="#16261c" stroke-width="3"/>`;const c=/(?:recorte circular|furo|pilar redondo) de raio (\d+(?:,\d+)?)/.exec(t);if(c)g+=FC(x0+Ww/2,y0+Hh/2,Math.min(Hh*.28,Math.max(10,FN(c[1])*(Ww/b))),'#fff','#16261c',2.5)+FT(x0+Ww/2,y0+Hh/2+4,'r='+c[1],11);g+=FDH(x0,x0+Ww,y0+Hh+22,m[1]+' '+m[2])+FDV(x0-14,y0,y0+Hh,m[3]+' '+m[4],1);return FS(330,y0+Hh+40,g)}
+ if(m=/base (?:de )?(\d+(?:,\d+)?) (m|cm|px) e altura (?:de )?(\d+(?:,\d+)?)/.exec(t)){const b=FN(m[1]),h=FN(m[3]),s=Math.min(240/b,140/h),w=b*s,H=h*s,x0=40,y0=24+H,ax=x0+w*.45;return FS(320,y0+46,FL(`M${x0} ${y0}L${x0+w} ${y0}L${ax} ${y0-H}z`,3,'#16261c','#d9774b')+FL(`M${ax} ${y0-H}V${y0}`,2,DIM,'none','stroke-dasharray="5 4"')+FDH(x0,x0+w,y0+22,m[1]+' '+m[2])+FT(ax+8,y0-H/2,m[3]+' '+m[2],14,DIM,'start'))}
+ if(m=/setor de (\d+)° num círculo de raio (\d+(?:,\d+)?) (m|cm|px)/.exec(t)){const th=+m[1],cx=140,cy=105,r=85,e=th*Math.PI/180;return FS(290,215,FC(cx,cy,r,'#f4e4c0','#16261c',2.5)+`<path d="M${cx} ${cy}L${cx+r} ${cy}A${r} ${r} 0 ${th>180?1:0} 0 ${cx+r*Math.cos(-e)} ${cy+r*Math.sin(-e)}z" fill="#e8a37a" stroke="#16261c" stroke-width="2.8"/>`+FT(cx+r*.5,cy+16,'r='+m[2]+' '+m[3],13)+FT(cx+30,cy-12,th+'°',13,DIM))}
+ if(m=/semicírculo de raio (\d+(?:,\d+)?) (m|cm|px)/.exec(t))return FS(300,180,`<path d="M60 140A90 90 0 0 1 240 140z" fill="${CON}" stroke="#16261c" stroke-width="3"/>`+FL('M60 140H240',5,'#8a5a2b')+FL('M150 140V50',2,DIM,'none','stroke-dasharray="4 3"')+FT(196,96,'r = '+m[1]+' '+m[2],14));
+ if(/círculo|circular|redonda|redondo/.test(t)&&!/inscrit|circunscrit|vai dentro|tubo redondo/.test(t)&&(m=/raio (?:de )?(\d+(?:,\d+)?) (m|cm|px)/.exec(t)))return FS(300,200,FC(150,100,78,'#bde8fb','#16261c',3.5)+FC(150,100,66,WAT,'#2d6bd9',2)+FL('M150 100H228',2.5,DIM)+FC(150,100,3,'#16261c')+FT(190,92,'r = '+m[1]+' '+m[2],14));
+ // inscritas / circunscritas genéricas
+ if(/lado/.test(t)&&/(inscrit|circunscrit|vai dentro|tem um furo|furo redondo|dentro de um tubo|tem uma circunferência)/.test(t)||/triangul\w* equilátero\w? está inscrit/.test(t)){
+  const kk=/triâng|triangul/.test(t)?3:/hexág|hexagonal/.test(t)?6:/quadr/.test(t)?4:0;
+  if(kk){const lm=/lado (?:de )?(\d+(?:,\d+)?) (m|cm|px)/.exec(t),rm=/raio de (\d+(?:,\d+)?) (m|cm|px)/.exec(t);const insc=/(furo|circunferência inscrita|círculo dentro|circular inscrit|tem uma circunferência)/.test(t)&&!/circunscrit/.test(t);
+   const R0=80,p=polyPts(kk,150,105,R0,R0,kk===4?45:90),ap=R0*Math.cos(Math.PI/kk);let g=insc?FC(150,105,ap,'rgba(143,211,244,.35)','#16261c',2.5):FC(150,105,R0,'rgba(143,211,244,.25)','#16261c',2.5);g+=FL(pth(p),3,'#16261c','rgba(255,201,40,.3)')+FL(insc?`M150 105L${(p[0][0]+p[1][0])/2} ${(p[0][1]+p[1][1])/2}`:`M150 105L${p[0][0]} ${p[0][1]}`,2.4,DIM)+FC(150,105,3,'#16261c');
+   const mid=[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2];if(lm)g+=FT(mid[0]+(mid[0]>150?30:-30),mid[1]-4,'lado '+lm[1]+' '+lm[2],13);else if(rm)g+=FT(190,98,'R = '+rm[1]+' '+rm[2],13);
+   g+=FT(150,209,lm?(insc?'r = ?':'R = ?'):'lado = ?',14,'#b91c1c');return FS(300,215,g)}}
+ if(m=/aresta (?:de )?(\d+) (dm|cm)/i.exec(t)&&/cubo|cúbic/i.test(t)?/aresta (?:de )?(\d+) (dm|cm)/i.exec(t):null)return cubeIn(+m[1],m[2],/inscrita/.test(t)&&/volume do cubo|esfera inscrita/.test(t)?'in':'plain');
+ if(m=/prisma de base (triângulo equilátero|hexágono regular) de lado (\d+) dm e altura (\d+) dm/i.exec(t)||/prisma (hexagonal) de lado (\d+) dm e altura (\d+) dm/i.exec(t))return prismFig(/triâng/.test(m[1])?3:6,+m[2],+m[3],'dm');
+ if(m=/(?:lado da base|base quadrada de lado|base quadrada tem lado de) (?:de )?(\d+) cm e altura (?:de )?(\d+) cm/i.exec(t))return prismFig(4,+m[1],+m[2],'cm',true);
+ if(m=/base quadrada de lado (\d+) cm e apótema lateral (?:de )?(\d+) cm/i.exec(t)){const l=+m[1],g=+m[2];return prismFig(4,l,Math.sqrt(Math.max(g*g-l*l/4,1)),'cm',true).replace(/<text[^>]*>\d+(?:[.,]\d+)? cm<\/text>/,FT(190,110,'apótema '+m[2]+' cm',13,DIM,'start'))}
+ if(m=/bases de lados (\d+) e (\d+) cm tem volume/.exec(t))return frustFig(+m[1],+m[2],0,'cm',false);
+ if(m=/hemisfério de raio (\d+) cm/i.exec(t))return sphFig(+m[1],'cm',true);
+ if(/\bcone\b|casquinha|chapéu|funil|brita|cônic/i.test(t)){const r=/raio (?:de )?(\d+) cm/.exec(t),h=/altura (?:de )?(\d+) cm/.exec(t),g=/geratriz (?:de )?(\d+) cm/.exec(t);if(r&&(h||g))return coneFig(+r[1],h&&+h[1],g&&+g[1],'cm')}
+ else if(m=/(raio|diâmetro) (?:de )?(\d+) cm e altura (?:de )?(\d+) cm/.exec(t))return cylFig(m[1]==='raio'?+m[2]:+m[2]/2,+m[3],'cm',{d:m[1]!=='raio'});
+ if(m=/passa por \((-?\d+), (-?\d+)\) e \((-?\d+), (-?\d+)\)/.exec(t))return planeFig([[+m[1],+m[2]],[+m[3],+m[4]]],{line:'inf',names:['P','Q']});
+ if(m=/[Rr]aios? (?:de )?(\d+) e (\d+) (km|m)?,? .*?(?:a|de) (\d+) (km|m)? ?de distância/.exec(t)||/raios (\d+) e (\d+).*?(?:a|de) (\d+)(?: (km|m))? de distância/.exec(t)){const nums=t.match(/\d+/g).map(Number);const un=/km/.test(t)?'km':/ m[ ,.]/.test(t)?'m':'';return twoCirc(nums[0],nums[1],nums[2],un)}
+ if(m=/y = (-?)(\d*)x(?: ([+-]) (\d+))?/.exec(t)){const a=(m[1]?-1:1)*(m[2]===''?1:+m[2]),n=m[3]?(m[3]==='-'?-1:1)*+m[4]:0,pt=/ponto \((-?\d+), (-?\d+)\)/.exec(t);const pts=[[0,n],[1,a+n]];if(pt)pts.unshift([+pt[1],+pt[2]]);return planeFig(pt?[[+pt[1],+pt[2]]]:[],{ln:[[0,n],[1,a+n]],names:['ponto']})}
+ if(m=/[Cc]entro \((-?\d+), (-?\d+)\) e (?:raio|alcance) (\d+)/.exec(t)||/centro \((-?\d+), (-?\d+)\) e (?:raio|alcance) (\d+)/.exec(t))return planeFig([],{c:[+m[1],+m[2]],r:+m[3]});
+ if(m=/[Cc]entro na origem e (?:raio|alcance) (\d+)/.exec(t))return planeFig([],{c:[0,0],r:+m[1]});
+ if(m=/fica em \((-?\d+), (-?\d+)\) e [a-zçéãá ]*? raio de (\d+)/.exec(t))return planeFig([],{c:[+m[1],+m[2]],r:+m[3]});
+ if(m=/fica na origem e [a-zçéãá ]*? raio de (\d+)/.exec(t))return planeFig([],{c:[0,0],r:+m[1]});
+ return ''}
+function FIG(t0){let t=String(t0).replace(/<[^>]*>/g,'').replace(/−/g,'-').replace(/\s+/g,' ');const px=/\d px/.test(t);
+ t=t.replace(/(\d) px/g,'$1 m').replace(/cabo de aço/g,'cabo').replace(/\b(?:fio|corda|cabo) mede/g,'cabo de aço mede').replace(/escada de apoio/g,'escada de manutenção');
+ let h=FIG1(t)||FIG2(t);if(h&&px)h=h.replace(/(\d) m</g,'$1 px<');return h}
 /* ===== "Não entendi" ===== */
 const NE={
 cj:['Cada círculo é um grupo. O meio é quem está nos dois grupos; fora dos círculos é quem não está em nenhum.|Exemplo: 3 só em A, 2 nos dois, 4 só em B. Quem está em A? 3 + 2 = 5 (o meio entra). Quem está em A ou B? 3 + 2 + 4 = 9.',
