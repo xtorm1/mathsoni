@@ -936,6 +936,142 @@ const graph=(x,y,s)=>G(x,y,s,R(-50,-70,100,70,'#fff',3)+[1,2,3,4].map(i=>L(`M${-
 const goggles=(x,y,s)=>G(x,y,s,R(-30,-22,26,18,'#bfe8ff',8)+R(4,-22,26,18,'#bfe8ff',8)+L('M-4 -14h8M-30 -14h-8M30 -14h8','#16261c',3));
 return{O,G,R,C,E,P,L,T,out,inn,lab,silo,sack,sackPile,barn,cow,tank,fence,tree,pivot,crate,stall,tractor,sprinkler,scale,bottle,shelf,field,patch,trough,mixer,stake,mapSheet,monitor,rack,router,keyboard,mouse,wifi,nodes,pix,pad,headset,trophy,chip,pend,phone,folder,shop,box,calc,bars,coins,desk,truck,pin,bag,clock,bill,board,flask,beaker,tubes,balance,burner,molec,gascyl,reactor,graph,goggles}})();
 
+/* ===== mais objetos para as cenas ===== */
+const SCN2=(()=>{const{O,G,R,C,E,P,L,T}=SCN;
+const person=(x,y,s,c)=>G(x,y,s,L('M-6 0V-16M6 0V-16','#16261c',5)+R(-11,-46,22,32,c||'#2d6bd9',6)+C(0,-56,10,'#f2c9a0')+L('M-11 -40l-6 18M11 -40l6 18','#16261c',4));
+const megaphone=(x,y,s)=>G(x,y,s,P('M-20 -30L22 -52V-8z','#f2b632')+R(-28,-34,12,20,'#d9433a',3)+L('M-20 -12l4 14','#16261c',4)+L('M30 -44q8 12 0 26M38 -50q14 18 0 38','#16261c',3));
+const tag=(x,y,s,c)=>G(x,y,s,P('M-24 -30h36l16 16-16 16h-36z',c||'#f2b632')+C(-16,-14,3,'#fff')+T(2,-8,'$',18));
+const percent=(x,y,s)=>G(x,y,s,C(0,-26,26,'#d9433a')+T(0,-17,'%',30,'#fff'));
+const calendar=(x,y,s)=>G(x,y,s,R(-26,-52,52,52,'#fff',4)+R(-26,-52,52,14,'#d9433a',4)+[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${-20+k*12}" y="${-32+r*10}" width="8" height="6" fill="#9aa7b3"/>`).join('')).join(''));
+const card=(x,y,s,c)=>G(x,y,s,R(-30,-38,60,38,c||'#2d6bd9',6)+R(-22,-28,14,10,'#ffd34d',2)+L('M-22 -10H10','#fff',3));
+const arrowUp=(x,y,s,c)=>G(x,y,s,P('M-14 0V-32H-26L0 -64L26 -32H14V0z',c||'#2fae6a'));
+const target=(x,y,s)=>G(x,y,s,C(0,-34,32,'#fff')+C(0,-34,22,'#d9433a')+C(0,-34,12,'#fff')+C(0,-34,5,'#d9433a')+L('M0 -34L34 -66','#16261c',4));
+const podium=(x,y,s)=>G(x,y,s,R(-48,-30,32,30,'#cdd5dc',2)+R(-16,-50,32,50,'#ffd34d',2)+R(16,-20,32,20,'#d99a5a',2)+T(-32,-9,'2',16)+T(0,-26,'1',20)+T(32,-4,'3',14));
+const tent=(x,y,s,c)=>G(x,y,s,R(-34,-34,68,34,'#f3e9d2',3)+[-34,-17,0,17].map((i,k)=>`<path d="M${i} -34L${i+8.5} -64L${i+17} -34z" fill="${k%2?'#fff':(c||'#d9433a')}" ${O}/>`).join(''));
+const warehouse=(x,y,s)=>G(x,y,s,R(-60,-56,120,56,'#cdd5dc',3)+P('M-66 -56L0 -80L66 -56z','#8a97a3')+R(-44,-36,28,36,'#6b7b88',2)+R(-8,-36,28,36,'#6b7b88',2)+R(32,-36,22,36,'#6b7b88',2)+L('M-44 -26H-16M-8 -26H20M32 -26H54','#fff',2));
+const forklift=(x,y,s)=>G(x,y,s,R(-20,-34,44,24,'#f2b632',4)+R(-20,-58,6,48,'#16261c',1)+L('M-24 -6h-18','#16261c',5)+C(-6,-6,9,'#333')+C(18,-6,9,'#333')+R(2,-52,16,18,'#cdd5dc',3));
+const printer=(x,y,s)=>G(x,y,s,R(-30,-26,60,26,'#cdd5dc',5)+R(-20,-48,40,24,'#fff',2)+R(-18,-14,36,10,'#fff',2)+C(22,-18,3,'#4ee06a'));
+const balloons=(x,y,s)=>G(x,y,s,[[-18,-62,'#d9433a'],[0,-74,'#2d6bd9'],[18,-60,'#f2b632']].map(([a,b,c])=>L(`M${a} ${b+14}L0 0`,'#16261c',2)+E(a,b,12,15,c)).join(''));
+const house=(x,y,s,c)=>G(x,y,s,R(-30,-36,60,36,c||'#f3e9d2',3)+P('M-36 -36L0 -66L36 -36z','#d9433a')+R(-8,-22,16,22,'#8a5a2b',2));
+const bulb=(x,y,s)=>G(x,y,s,C(0,-34,18,'#ffe680')+R(-8,-18,16,14,'#9aa7b3',3)+L('M-14 -54l-6 -8M14 -54l6 -8M0 -58V-68','#f2b632',3));
+const bubble=(x,y,s)=>G(x,y,s,P('M-34 -50H34q6 0 6 6V-18q0 6 -6 6H-8L-20 0V-12H-34q-6 0 -6 -6V-44q0 -6 6 -6z','#fff')+L('M-24 -38H24M-24 -26H8','#9aa7b3',3));
+const dice=(x,y,s)=>G(x,y,s,R(-22,-44,44,44,'#fff',8)+[[-10,-34],[10,-34],[0,-22],[-10,-10],[10,-10]].map(p=>C(p[0],p[1],3.5,'#16261c')).join(''));
+const gift=(x,y,s,c)=>G(x,y,s,R(-26,-36,52,36,c||'#d9433a',3)+R(-5,-36,10,36,'#ffd34d',0)+R(-26,-22,52,8,'#ffd34d',0)+P('M0 -36q-16 -18 -10 -22t10 22q16 -18 10 -22t-10 22','#ffd34d'));
+const ball=(x,y,s,c)=>G(x,y,s,C(0,-26,26,c||'#d9433a')+L('M-26 -26H26M0 -52q-18 26 0 52M0 -52q18 26 0 52','#fff',3));
+const globe=(x,y,s)=>G(x,y,s,C(0,-36,28,'#6fd3ff')+P('M-14 -48q10 -8 16 2t-6 14-12 -6z','#5aae5e')+L('M-28 -36H28M0 -64V-8','#16261c',2)+L('M-14 -6H14','#16261c',5));
+const lamp=(x,y,s,c)=>G(x,y,s,P('M-26 -30L-12 -64H12L26 -30z',c||'#ffd34d')+L('M0 -30V-4M-16 -4H16','#16261c',4));
+const can=(x,y,s,c)=>G(x,y,s,R(-18,-48,36,48,c||'#d9433a',6)+R(-18,-34,36,20,'#fff',0)+E(0,-48,18,5,'#cdd5dc'));
+const drum=(x,y,s,c)=>G(x,y,s,R(-24,-58,48,58,c||'#2d6bd9',8)+L('M-24 -40H24M-24 -20H24','#16261c',2)+E(0,-58,24,6,'#8ec5f0'));
+const roll=(x,y,s)=>G(x,y,s,R(-30,-46,60,46,'#fff',4)+E(-30,-23,8,23,'#e9eef3')+E(-30,-23,3,10,'#16261c'));
+const pipe=(x,y,s)=>G(x,y,s,R(-50,-22,100,22,'#cdd5dc',10)+E(50,-11,6,11,'#6b7b88')+L('M-30 -16V-6M10 -16V-6','#9aa7b3',3));
+const cup=(x,y,s,c)=>G(x,y,s,P('M-20 -48H20L14 0H-14z',c||'#fff')+R(-22,-54,44,8,'#d9433a',3)+L('M20 -36q14 4 0 18','#16261c',3));
+const conesign=(x,y,s)=>G(x,y,s,P('M-6 -62H6L22 -8H-22z','#f28c28')+R(-8,-40,16,8,'#fff',0)+R(-26,-10,52,10,'#16261c',2));
+const funnel=(x,y,s)=>G(x,y,s,P('M-30 -50H30L6 -18V0H-6V-18z','#cdd5dc'));
+const icecream=(x,y,s)=>G(x,y,s,P('M-14 -34H14L0 0z','#e0a85a')+C(0,-44,16,'#f4b6c8')+C(-8,-54,10,'#fff'));
+const hat=(x,y,s)=>G(x,y,s,P('M-24 0L0 -62L24 0z','#d9433a')+[-10,0,10].map(i=>C(i*.6,-i*1.2-20,3,'#ffd34d')).join('')+C(0,-64,6,'#ffd34d'));
+const bucket=(x,y,s,c)=>G(x,y,s,P('M-26 -40H26L20 0H-20z',c||'#2d6bd9')+L('M-24 -40q24 -34 48 0','#16261c',3)+L('M-22 -28H22','#fff',3));
+const speaker=(x,y,s)=>G(x,y,s,R(-24,-56,48,56,'#3a4654',6)+C(0,-38,10,'#9aa7b3')+C(0,-16,6,'#9aa7b3'));
+const pot=(x,y,s)=>G(x,y,s,P('M-20 -28H20L14 0H-14z','#c7924f')+L('M0 -28V-50','#16261c',3)+P('M0 -40q-22 -4 -20 -22q18 0 20 22','#4c9f50')+P('M0 -46q22 -4 20 -22q-18 0 -20 22','#5aae5e'));
+const mapPins=(x,y,s)=>G(x,y,s,R(-50,-60,100,60,'#f6ecd0',4)+L('M-40 -14q20 -40 40 -20t40 -20','#d9433a',3)+C(-40,-14,4,'#2d6bd9')+P('M40 -54C32 -44 32 -36 40 -30C48 -36 48 -44 40 -54z','#d9433a'));
+const hexTable=(x,y,s)=>G(x,y,s,P('M-34 -30L-17 -44H17L34 -30L17 -16H-17z','#a8743a')+L('M0 -16V0M-20 0H20','#16261c',5));
+const billboard=(x,y,s,c)=>G(x,y,s,L('M-30 0V-30M30 0V-30','#16261c',6)+R(-52,-80,104,52,c||'#fff',4)+R(-44,-72,88,36,'#2d6bd9',2)+T(0,-48,'OFERTA',16,'#fff'));
+const pizza=(x,y,s)=>G(x,y,s,C(0,-32,32,'#f2b632')+P('M0 -32L0 -64A32 32 0 0 1 28 -48z','#d9433a')+P('M0 -32L28 -16A32 32 0 0 1 -20 4z','#2d6bd9')+P('M0 -32L-20 4A32 32 0 0 1 -32 -32z','#2fae6a'));
+const logoc=(x,y,s,c)=>G(x,y,s,C(0,-32,30,c||'#2d6bd9')+C(0,-32,20,'#fff')+T(0,-24,'M',26,c||'#2d6bd9'));
+const signTri=(x,y,s)=>G(x,y,s,L('M0 0V-26','#16261c',5)+P('M0 -80L-32 -26H32z','#ffd34d')+T(0,-38,'!',28));
+const sandpile=(x,y,s)=>G(x,y,s,P('M-44 0Q-20 -10 0 -56Q20 -10 44 0z','#d9b46a'));
+const cube=(x,y,s,c)=>G(x,y,s,P('M-26 -30L0 -44L26 -30L0 -16z','#e9eef3')+P('M-26 -30V0L0 14V-16z',c||'#d9433a')+P('M26 -30V0L0 14V-16z','#a53027'));
+const pyramid=(x,y,s,c)=>G(x,y,s,P('M-34 0L0 -60L34 0z',c||'#f2b632')+L('M0 -60L8 0','#16261c',2));
+const guarita=(x,y,s)=>G(x,y,s,R(-26,-36,52,36,'#f3e9d2',3)+P('M-34 -36L0 -76L34 -36z','#d9433a')+R(-8,-26,16,26,'#8ec5f0',2));
+const dome=(x,y,s)=>G(x,y,s,P('M-40 0A40 40 0 0 1 40 0z','#cdd5dc')+L('M0 -40V0M-24 -32L-12 0M24 -32L12 0','#16261c',2));
+const tooth=(x,y,s)=>G(x,y,s,P('M-20 -50H20L28 0H-28z','#fff'));
+const sunflower=(x,y,s)=>G(x,y,s,L('M0 0V-40','#2fae6a',4)+C(0,-48,10,'#8a5a2b'));
+const hexLogo=(x,y,s,c)=>G(x,y,s,P('M-26 -16L-13 -38H13L26 -16L13 6H-13z',c||'#2d6bd9')+C(0,-16,8,'#fff'));
+const clip=(x,y,s)=>G(x,y,s,R(-24,-48,48,48,'#e9eef3',4)+R(-10,-54,20,10,'#8a97a3',3)+L('M-14 -30H14M-14 -18H14','#9aa7b3',3));
+const store2=(x,y,s,c)=>G(x,y,s,R(-40,-46,80,46,'#f3e9d2',3)+P('M-46 -46H46L40 -68H-40z',c||'#2d6bd9')+R(-28,-30,22,30,'#8ec5f0',2)+R(8,-30,20,18,'#fff',2));
+const shirt=(x,y,s,c)=>G(x,y,s,P('M-26 -34L-14 -44Q0 -34 14 -44L26 -34L18 -22L12 -26V0H-12V-26L-18 -22z',c||'#2d6bd9'));
+const key=(x,y,s)=>G(x,y,s,C(-16,-22,10,'#ffd34d')+R(-8,-26,36,8,'#ffd34d',2)+L('M18 -18v10M26 -18v8','#16261c',3));
+const plant=(x,y,s)=>pot(x,y,s);
+const flag=(x,y,s,c)=>G(x,y,s,L('M0 0V-60','#16261c',4)+P('M0 -60h30l-8 10 8 10h-30z',c||'#d9433a'));
+const tree2=(x,y,s)=>G(x,y,s,R(-4,-26,8,26,'#8a5a2b')+P('M-24 -22L0 -70L24 -22z','#3f8f4a'));
+const coffee=(x,y,s)=>cup(x,y,s,'#f3e9d2');
+const stack=(x,y,s,c)=>box2(x,y,s,c);
+const box2=(x,y,s,c)=>G(x,y,s,R(-22,-22,44,22,c||'#c7924f',3)+R(-22,-44,44,22,'#d9a96a',3)+R(-22,-66,44,22,c||'#c7924f',3));
+const pairs=(x,y,s)=>G(x,y,s,E(0,-12,30,12,'#8a5a2b')+L('M-18 -12L-4 -34M18 -12L4 -34','#16261c',3));
+const rocket=(x,y,s)=>G(x,y,s,P('M0 -70Q18 -44 14 0H-14Q-18 -44 0 -70z','#e9eef3')+C(0,-44,7,'#6fd3ff')+P('M-14 -10L-26 0H-14z','#d9433a')+P('M14 -10L26 0H14z','#d9433a'));
+const machine=(x,y,s)=>G(x,y,s,R(-34,-50,68,50,'#8a97a3',5)+R(-24,-40,30,22,'#6fd3ff',3)+C(18,-30,8,'#d9433a')+R(-20,-62,16,12,'#6b7b88',2)+L('M-34 -6H34','#16261c',3));
+const car=(x,y,s,c)=>G(x,y,s,R(-40,-24,80,22,c||'#2d6bd9',6)+P('M-24 -24L-14 -44H18L30 -24z',c||'#2d6bd9')+C(-22,-4,10,'#333')+C(22,-4,10,'#333'));
+return{machine,car,person,megaphone,tag,percent,calendar,card,arrowUp,target,podium,tent,warehouse,forklift,printer,balloons,house,bulb,bubble,dice,gift,ball,globe,lamp,can,drum,roll,pipe,cup,conesign,funnel,icecream,hat,bucket,speaker,pot,mapPins,hexTable,billboard,pizza,logoc,signTri,sandpile,cube,pyramid,guarita,dome,tooth,hexLogo,clip,store2,shirt,key,plant,flag,tree2,coffee,box2,stack,pairs,rocket,sunflower}})();
+
+const SCN3=(()=>{const{O,G,R,C,E,P,L,T}=SCN;
+const tower=(x,y,s)=>G(x,y,s,P('M-18 0L0 -90L18 0','none')+L('M-18 0L0 -90L18 0M-12 -20H12M-8 -44H8M-4 -66H4','#16261c',4)+C(0,-94,5,'#d9433a')+L('M-16 -100q16 -14 32 0M-26 -108q26 -24 52 0','#16261c',3));
+const drone=(x,y,s)=>G(x,y,s,R(-14,-34,28,12,'#3a4654',4)+L('M-14 -30L-34 -38M14 -30L34 -38','#16261c',4)+E(-34,-42,14,3,'#9aa7b3')+E(34,-42,14,3,'#9aa7b3')+C(0,-20,5,'#6fd3ff'));
+const cam=(x,y,s)=>G(x,y,s,L('M-26 -60V0','#16261c',5)+R(-26,-70,50,18,'#e9eef3',5)+C(28,-61,8,'#3a4654')+C(28,-61,3,'#6fd3ff'));
+const battery=(x,y,s,c)=>G(x,y,s,R(-30,-40,56,34,'#fff',6)+R(26,-30,8,14,'#16261c',2)+R(-24,-34,30,22,c||'#2fae6a',3));
+const cloud=(x,y,s)=>G(x,y,s,P('M-34 -20q-12 0 -12 -14t14 -14q4 -18 22 -16q16 -2 22 14q18 -2 18 16t-16 14z','#fff'));
+const hdd=(x,y,s)=>G(x,y,s,R(-30,-14,60,14,'#8a97a3',4)+R(-30,-14,60,4,'#16261c',1)+C(24,-6,2,'#4ee06a'));
+const hddD=(x,y,s)=>G(x,y,s,R(-30,-52,60,52,'#cdd5dc',5)+C(0,-26,20,'#16261c')+C(0,-26,16,'#9aa7b3')+C(0,-26,4,'#fff')+L('M14 -46L4 -28','#d9433a',3));
+const server=(x,y,s)=>G(x,y,s,R(-24,-90,48,90,'#3a4654',4)+[0,1,2,3].map(i=>R(-18,-82+i*20,36,14,'#6b7b88',2)+C(12,-75+i*20,2,'#4ee06a')).join(''));
+const proj=(x,y,s)=>G(x,y,s,R(-26,-24,52,24,'#e9eef3',5)+C(-8,-12,8,'#3a4654')+L('M16 -12L60 -34M16 -12L60 10','#ffe680',2));
+const bug=(x,y,s)=>G(x,y,s,E(0,-18,16,12,'#d9433a')+C(0,-34,8,'#16261c')+L('M-14 -26l-12 -6M-14 -18H-28M-14 -10l-12 6M14 -26l12 -6M14 -18H28M14 -10l12 6','#16261c',3));
+const lock=(x,y,s)=>G(x,y,s,R(-22,-34,44,34,'#f2b632',5)+L('M-12 -34V-46q0 -14 12 -14t12 14V-34','#16261c',5)+C(0,-18,4,'#16261c'));
+const crystal=(x,y,s,c)=>G(x,y,s,P('M0 -70L22 -40L12 0H-12L-22 -40z',c||'#9a5ad9')+L('M-22 -40H22M0 -70L-6 0M0 -70L6 0','#16261c',2));
+const radar=(x,y,s)=>G(x,y,s,C(0,-34,32,'#14341f')+C(0,-34,20,'none')+L('M0 -34L24 -52','#4ee06a',3)+C(14,-26,3,'#4ee06a')+C(-10,-44,3,'#4ee06a'));
+const fiber=(x,y,s)=>G(x,y,s,R(-50,-14,100,14,'#f2b632',7)+L('M-40 -7H40','#fff',2));
+const reel=(x,y,s)=>G(x,y,s,E(0,-24,30,24,'#6b7b88')+E(0,-24,12,10,'#16261c')+L('M-30 -24q0 -8 0 0','#000',1));
+const energy=(x,y,s)=>G(x,y,s,R(-14,-60,28,60,'#2d6bd9',6)+R(-14,-40,28,18,'#ffd34d',0)+E(0,-60,14,4,'#cdd5dc'));
+const wave=(x,y,s)=>G(x,y,s,R(-50,-60,100,60,'#14341f',5)+L('M-42 -30q10 -34 20 0t20 0t20 0t20 0','#4ee06a',3));
+const sprite=(x,y,s,c)=>G(x,y,s,R(-18,-48,36,36,c||'#2d6bd9',4)+R(-10,-38,6,6,'#fff',0)+R(4,-38,6,6,'#fff',0)+R(-10,-22,20,4,'#fff',0));
+const cursor=(x,y,s)=>G(x,y,s,P('M0 -50L0 -8L10 -18L18 0L26 -4L18 -22L32 -22z','#fff'));
+const bezier=(x,y,s)=>G(x,y,s,R(-50,-60,100,60,'#fff',5)+L('M-40 -10C-20 -80 20 40 40 -50','#2d6bd9',4)+C(-40,-10,4,'#d9433a')+C(40,-50,4,'#d9433a'));
+const code=(x,y,s)=>G(x,y,s,R(-40,-56,80,56,'#16261c',5)+L('M-30 -44H0M-24 -34H20M-30 -24H-6M-24 -14H10','#4ee06a',3));
+const tree3=(x,y,s)=>G(x,y,s,C(0,-60,8,'#2d6bd9')+L('M0 -52L-24 -26M0 -52L24 -26','#16261c',3)+C(-24,-22,7,'#f2b632')+C(24,-22,7,'#f2b632'));
+const gamepad=(x,y,s)=>G(x,y,s,R(-34,-34,68,30,'#3a4654',14)+L('M-20 -24H-8M-14 -30V-18','#fff',3)+C(14,-26,3,'#d9433a')+C(22,-20,3,'#4ee06a'));
+const printer3=(x,y,s)=>G(x,y,s,R(-30,-60,60,60,'#e9eef3',4)+L('M-20 -48H20','#16261c',3)+R(-8,-36,16,16,'#f28c28',2));
+return{tower,drone,cam,battery,cloud,hdd,hddD,server,proj,bug,lock,crystal,radar,fiber,reel,energy,wave,sprite,cursor,bezier,code,tree3,gamepad,printer3}})();
+
+/* ===== mini-linguagem de cenas: S('bg','nome,x,escala,cor,y | ...') ===== */
+const SDSL=(()=>{const LIB={...SCN,...SCN2,...(typeof SCN3!=="undefined"?SCN3:{})};const{R,L,inn,out,lab}=SCN;
+const COL={r:'#d9433a',b:'#2d6bd9',g:'#2fae6a',y:'#f2b632',w:'#ffffff',k:'#3a4654',o:'#f28c28',p:'#9a5ad9',c:'#6fd3ff'};
+const table=y=>R(-10,y,420,16,'#a8743a',3)+L(`M30 ${y+16}V${y+52}M370 ${y+16}V${y+52}`,'#16261c',6);
+const bench=y=>R(-10,y,420,14,'#9aa7b3',3)+R(-10,y+14,420,40,'#6b7b88',0);
+const BG={o:()=>out(),od:()=>out('#ffe3c2','#b9cf7a'),i:()=>inn('#eef0f5','#d6d3c8'),iw:()=>inn('#e6eef5','#cfd0c4',false),ib:()=>inn('#f3e9d2','#d9c9a8'),iv:()=>inn('#f3ecff','#dcd2f0',false),il:()=>lab(),it:()=>inn('#e6e2f4','#cfc8e8',false),in:()=>inn('#dde6f2','#c4ccd8',false)};
+const draw=(bg,spec)=>{const out_=bg[0]==='o';let g=BG[bg]();for(const it of spec.split('|')){const[n,x,s,c,y]=it.trim().split(',');if(!n)continue;const yy=y?+y:(n==='table'||n==='bench'?236:out_?278:266);if(n==='table'){g+=table(yy);continue}if(n==='bench'){g+=bench(yy);continue}const f=LIB[n];if(!f)throw new Error('prop? '+n);g+=f(+x,yy,+(s||1),COL[c]||c)}return g};
+return{S:(bg,spec)=>m=>draw(bg,spec)+m,LIB}})();
+const SC=SDSL.S;
+
+const INFOSC={
+cj:[SC('i','code,70,1.3|person,200,1.2,b|keyboard,330,1.1'),SC('i','monitor,70,1.2|monitor,200,1|monitor,330,1.2'),SC('i','cloud,70,1.5|wifi,200,1.3|monitor,330,1.2'),SC('i','server,70,.9|folder,200,1.3|code,330,1.1'),SC('i','bug,70,1.8|bug,130,1.3|monitor,330,1.2')],
+nu:[SC('i','wifi,70,1.4|monitor,200,1.2|bars,330,1.3'),SC('i','battery,70,1.5|person,200,1.2|bars,330,1.3'),SC('i','keyboard,70,1.2|mouse,200,1.4|tag,330,1.4'),SC('i','bars,70,1.4|monitor,200,1.2|pix,330,1.3'),SC('i','code,70,1.3|chip,200,1.5|folder,330,1.3')],
+iv:[SC('i','person,70,1.3,b|phone,200,1.3|monitor,330,1.2'),SC('i','battery,70,1.6|phone,200,1.3|clock,330,1.3'),SC('i','router,70,1.3|nodes,200,1|server,330,.9'),SC('i','clock,70,1.6|wifi,200,1.3|monitor,330,1.2'),SC('i','monitor,70,1.3|bulb,200,1.5|phone,330,1.3')],
+ju:[SC('i','keyboard,70,1.2|mouse,200,1.4|percent,330,1.3|shop,260,.5'),SC('i','server,70,.9|cloud,200,1.4|coins,330,1.4'),SC('i','phone,70,1.4|calendar,200,1.3|card,330,1.4'),SC('i','monitor,70,1.3|percent,200,1.3|bill,330,1.3'),SC('i','monitor,70,1.2|tag,200,1.4|wifi,330,1.3')],
+fn:[SC('i','cloud,70,1.5|clock,200,1.4|monitor,330,1.2'),SC('i','monitor,70,1.2|wifi,200,1.3|server,330,.9'),SC('i','cloud,70,1.4|tag,200,1.4|bars,330,1.3'),SC('i','pix,70,1.5|monitor,200,1.2|sprite,330,1.5'),SC('i','battery,70,1.5|phone,200,1.3|clock,330,1.3')],
+af:[SC('i','server,70,.9|hdd,200,1.6|coins,330,1.4'),SC('i','router,70,1.3|wifi,200,1.4|bars,330,1.3'),SC('i','person,70,1.3,b|monitor,200,1.3|clip,330,1.3'),SC('i','cloud,70,1.5|bars,200,1.3|coins,330,1.3'),SC('i','printer3,70,1.4|coins,200,1.3|crystal,330,.9,y')],
+qd:[SC('i','bars,70,1.4|coins,200,1.3|arrowUp,330,1.2'),SC('i','sprite,70,1.6|arrowUp,200,1.3|monitor,330,1.2'),SC('i','monitor,70,1.3|billboard,200,.7|bars,330,1.2'),SC('i','megaphone,70,1.4|monitor,200,1.2|coins,330,1.3'),SC('i','server,70,.9|bars,200,1.4|arrowUp,330,1.2,r')],
+ex:[SC('i','phone,70,1.4|person,160,1.1,b|person,210,1.1,r|arrowUp,330,1.3'),SC('i','bug,70,1.6|nodes,200,1|monitor,330,1.2'),SC('i','hddD,70,1.2|bars,200,1.3|arrowUp,330,1.2,r'),SC('i','bubble,70,1.4|person,200,1.2,b|arrowUp,330,1.3'),SC('i','cup,70,1.4|clock,200,1.4|bars,330,1.3')],
+lg:[SC('i','code,70,1.3|target,200,1.3|monitor,330,1.2'),SC('i','chip,70,1.6|code,200,1.1|bars,330,1.3'),SC('i','pix,70,1.5|monitor,200,1.2|clip,330,1.2'),SC('i','speaker,70,1.4|wave,200,1|bars,330,1.3'),SC('i','folder,70,1.4|tree3,200,1.3|folder,330,1.4')],
+pa:[SC('i','router,70,1.3|nodes,200,1|monitor,330,1.2'),SC('i','code,70,1.4|keyboard,200,1.2|monitor,330,1.2'),SC('i','router,70,1.3|lock,200,1.5|wifi,330,1.3'),SC('i','cloud,70,1.5|folder,200,1.3|box2,330,1.2'),SC('i','pix,70,1.5|monitor,200,1.2|bars,330,1.3')],
+pg:[SC('i','folder,70,1.4|tree3,200,1.4|folder,330,1.4'),SC('i','router,70,1.3|nodes,200,1.1|router,330,1.2'),SC('i','hdd,70,1.6|hdd,150,1.4|cloud,330,1.5'),SC('i','tree3,70,1.5|nodes,200,1.1|code,330,1.2'),SC('i','bug,70,1.6|bug,130,1.2|arrowUp,200,1.2,r|monitor,330,1.2')],
+euc:[SC('o','tower,70,.8|wifi,200,1.3|person,330,1.2,b'),SC('o','cam,70,1.4|person,200,1.2,r|house,330,.9'),SC('o','drone,70,1.8|mapPins,200,1.2|tree,340,1.1'),SC('o','tower,200,1|person,70,1.2,b|house,340,.9'),SC('i','proj,70,1.4|board,330,1.1|person,200,1.2,b')],
+lc:[SC('o','tower,70,.8|tower,330,.8|wifi,200,1.3'),SC('i','router,70,1.3|router,200,1.1|router,330,1.3'),SC('i','server,70,.9|fiber,200,1.2|server,330,.9'),SC('o','drone,70,1.8|mapPins,200,1.2|tree,340,1.1'),SC('o','cam,70,1.4|cam,330,1.4|house,200,.9')],
+ci:[SC('i','monitor,70,1.2|code,200,1.2|clock,330,1.3'),SC('i','monitor,70,1.2|clock,200,1.4|chip,330,1.4'),SC('i','clock,70,1.7|monitor,200,1.2|clip,330,1.2'),SC('i','speaker,70,1.4|wave,200,1.1|headset,330,1.3'),SC('i','gamepad,70,1.5|monitor,200,1.2|target,330,1.2')],
+ac:[SC('i','router,70,1.3|lock,200,1.5|keyboard,330,1.2'),SC('i','monitor,70,1.2|pix,200,1.5|bars,330,1.3'),SC('i','chip,70,1.6|router,200,1.3|wifi,330,1.3'),SC('i','trophy,70,1.4|gamepad,200,1.4|person,330,1.2,b'),SC('i','printer,70,1.4|clip,200,1.3|clip,330,1.3')],
+bn:[SC('i','chip,70,1.6|code,200,1.1|dice,330,1.3'),SC('i','pix,70,1.6|monitor,200,1.2|dice,330,1.3'),SC('i','clip,70,1.4|person,200,1.2,b|dice,330,1.3'),SC('i','router,70,1.3|box,200,1.3|dice,330,1.3'),SC('i','bulb,70,1.6|bulb,130,1.3|dice,330,1.3')],
+pb:[SC('i','hdd,70,1.6|hdd,150,1.4|dice,330,1.3'),SC('i','chip,70,1.6|chip,140,1.3|dice,330,1.3'),SC('i','lock,70,1.5|keyboard,200,1.2|dice,330,1.3'),SC('i','bug,70,1.8|monitor,200,1.2|dice,330,1.3'),SC('i','fiber,70,1|server,200,.8|dice,330,1.3')],
+pv:[SC('i','monitor,70,1.3|billboard,200,.7|clip,330,1.2'),SC('i','logoc,70,1.8|person,200,1.2|monitor,330,1.2'),SC('i','phone,70,1.4|mouse,200,1.4|logoc,330,1.2'),SC('i','pizza,70,1.6|monitor,200,1.2|bars,330,1.2'),SC('i','phone,70,1.5|hexLogo,200,1.5|clip,330,1.2')],
+ic:[SC('i','logoc,70,1.8|monitor,200,1.2|clip,330,1.2'),SC('i','hexLogo,70,1.8|monitor,200,1.2|clip,330,1.2'),SC('i','hexLogo,70,1.5,y|hexLogo,150,1.3,o|hexLogo,330,1.3,g'),SC('i','signTri,70,1.4|phone,200,1.4|cursor,330,1.2'),SC('i','phone,70,1.5|cursor,200,1.4|target,330,1.2')],
+po:[SC('i','monitor,70,1.2|pyramid,200,1.3|cube,330,1.3'),SC('i','printer3,70,1.4|cube,200,1.4|coins,330,1.3'),SC('i','dice,70,1.7|trophy,200,1.2|gamepad,330,1.3'),SC('i','cube,70,1.5,b|cube,150,1.2,g|monitor,330,1.2'),SC('i','crystal,70,1.5|crystal,150,1.1,c|gamepad,330,1.3')],
+pm:[SC('i','server,70,.9|server,150,.9|cloud,330,1.4'),SC('i','hdd,70,1.8|box,330,1.3'),SC('i','server,70,.8|router,200,1.2|desk,330,.8'),SC('o','warehouse,80,1.2|cloud,330,1.3|server,200,.7'),SC('i','cube,70,1.5|bulb,200,1.5|chip,330,1.5')],
+pi:[SC('o','pyramid,70,1.8|tree,200,1.1|person,330,1.2,b'),SC('i','pyramid,70,1.6|monitor,200,1.2|cube,330,1.2'),SC('o','tower,70,.8|pyramid,200,1.2|wifi,330,1.3'),SC('i','pyramid,70,1.6,r|pad,200,1.2|dice,330,1.3'),SC('i','pyramid,70,1.6,c|bulb,200,1.5|clip,330,1.2')],
+es:[SC('i','ball,70,1.6|monitor,200,1.2|target,330,1.2'),SC('i','globe,70,1.6|monitor,200,1.2|code,330,1.1'),SC('i','ball,70,1.6,b|ball,140,1.1,g|arrowUp,330,1.2'),SC('i','bulb,70,1.8|chip,200,1.4|lamp,330,1.2'),SC('i','dome,70,1.4|radar,200,1.3|chip,330,1.4')],
+cl:[SC('i','hddD,70,1.3|chip,200,1.3|monitor,330,1.2'),SC('i','server,70,.9|server,150,.9|rack,330,.8'),SC('i','reel,70,1.5|fiber,200,1.1|router,330,1.2'),SC('i','fiber,70,1.2|server,200,.8|cloud,330,1.3'),SC('i','energy,70,1.6|energy,130,1.3,r|desk,330,.8')],
+cn:[SC('i','pyramid,70,1.4|gamepad,200,1.3|monitor,330,1.2'),SC('i','funnel,70,1.6|beaker,200,1.1|flask,330,1.2'),SC('i','lamp,70,1.4|desk,330,.9|bulb,200,1.4'),SC('i','speaker,70,1.6|wave,200,1|headset,330,1.3'),SC('i','hat,70,1.6|balloons,200,1.3|gift,330,1.3')],
+tc:[SC('i','monitor,70,1.3|cube,200,1.3|clip,330,1.2'),SC('i','cup,70,1.6|cup,130,1.4|monitor,330,1.3'),SC('i','speaker,70,1.6|speaker,330,1.3|wave,200,.8'),SC('i','lamp,70,1.4,r|desk,330,.9|bulb,200,1.4'),SC('i','funnel,70,1.6|beaker,200,1.1|clip,330,1.2')],
+in:[SC('i','person,70,1.3,r|sprite,200,1.5|target,330,1.2'),SC('i','ball,70,1.3|cube,200,1.6|monitor,330,1.2'),SC('i','can,70,1.3|cube,200,1.6|clip,330,1.2'),SC('i','chip,70,1.6|cube,200,1.6|wifi,330,1.3'),SC('i','ball,70,1.3,b|cube,200,1.6,g|monitor,330,1.2')],
+ra:[SC('i','sprite,70,1.6|monitor,200,1.2|pin,330,1.4'),SC('i','mouse,70,1.6|cursor,200,1.4|monitor,330,1.2'),SC('o','drone,70,1.8|mapPins,200,1.2|pin,330,1.4'),SC('i','cursor,70,1.6|monitor,200,1.2|pin,330,1.4'),SC('i','mapPins,70,1.4|gamepad,200,1.3|sprite,330,1.4')],
+cf:[SC('i','logoc,70,1.8|cursor,200,1.4|phone,330,1.3'),SC('i','target,70,1.5|sprite,200,1.5|monitor,330,1.2'),SC('o','tower,70,.8|wifi,200,1.4|house,330,.9'),SC('i','radar,70,1.5|gamepad,200,1.3|monitor,330,1.2'),SC('i','gamepad,70,1.6|phone,200,1.4|logoc,330,1.2')],
+cx:[SC('i','monitor,70,1.3|nodes,200,1|code,330,1.1'),SC('i','speaker,70,1.5|wave,200,1|headset,330,1.3'),SC('i','pix,70,1.6|monitor,200,1.2|wave,330,.7'),SC('i','router,70,1.3|wifi,200,1.4|wave,330,.7'),SC('i','sprite,70,1.6|arrowUp,200,1.2|monitor,330,1.2')],
+pl:[SC('i','bezier,70,1|monitor,200,1.2|cursor,330,1.2'),SC('i','code,70,1.2|lock,200,1.5|chip,330,1.5'),SC('i','folder,70,1.4|chip,200,1.4'),SC('i','bezier,70,1|clock,200,1.4|sprite,330,1.4'),SC('i','pix,70,1.6|bezier,200,.8|monitor,330,1.2')]};
+
 /* ===== cenas por curso, conteúdo e exercício (0 a 4) ===== */
 const SCNS=(()=>{const{O,G,R,C,E,P,L,T,out,inn,lab,silo,sack,sackPile,barn,cow,tank,fence,tree,pivot,crate,stall,tractor,sprinkler,scale,bottle,shelf,field,patch,trough,mixer,stake,mapSheet,monitor,rack,router,keyboard,mouse,wifi,nodes,pix,pad,headset,trophy,chip,pend,phone,folder,shop,box,calc,bars,coins,desk,truck,pin,bag,clock,bill,board,flask,beaker,tubes,balance,burner,molec,gascyl,reactor,graph,goggles}=SCN;
 const table=(y)=>R(-10,y,420,16,'#a8743a',3)+L(`M30 ${y+16}V${y+50}M370 ${y+16}V${y+50}`,'#16261c',6);
@@ -1026,6 +1162,12 @@ const t=(x,y,s,fs)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${f
 if(k==='mt')return w+`<path d="M138 44h-12v80h12M262 44h12v80h-12" fill="none" stroke="#16261c" stroke-width="4"/>`+[['a₁₁',166,76],['a₁₂',234,76],['a₂₁',166,116],['a₂₂',234,116]].map(([a,x,y])=>t(x,y,a,26)).join('');
 if(k==='dt')return w+t(200,68,'|a b|',30)+t(200,102,'|c d|',30)+t(200,134,'ad − bc',22);
 return w+t(200,64,'x + y = S',26)+t(200,96,'2x + y = T',26)+t(200,128,'x = ?   y = ?',22)};
+
+const MOTC=(c,e)=>{const f=(c.f&&c.f[0])||'',cx=(c.ctx&&c.ctx[e]&&c.ctx[e].nm)||'',nm=c.nm.length>28?c.nm.slice(0,27)+'…':c.nm,fs0=f.length>30?13:f.length>22?16:f.length>16?19:23,w=f.length*fs0*.56,tl=w>180?' textLength="180" lengthAdjust="spacingAndGlyphs"':'',x=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+return `<rect x="96" y="14" width="208" height="140" rx="18" fill="#fff" fill-opacity=".9" stroke="#16261c" stroke-width="3"/><text x="200" y="56" text-anchor="middle" font-size="36">${c.ic||''}</text><text x="200" y="78" text-anchor="middle" font-size="${nm.length>20?13:15}" font-weight="900" fill="#16261c">${x(nm)}</text><rect x="112" y="88" width="176" height="22" rx="11" fill="#14603a"/><text x="200" y="104" text-anchor="middle" font-size="${cx.length>22?11:13}" font-weight="800" fill="#fff">${x(cx.length>30?cx.slice(0,29)+'…':cx)}</text><text x="200" y="138" text-anchor="middle" font-size="${fs0}" font-weight="800" fill="#14603a"${tl}>${x(f)}</text>`};
+
+const SCNA={...INFOSC,...SCNS.info};
+const MOTA=(c,e)=>['mt','dt','sl'].includes(c.id)?MOT(c.id):MOTC(c,e);
 /* ===== interface (layout igual ao do Agro) ===== */
 let MSP=null;try{MSP=parent!==window&&parent.AGX}catch(e){}
 const EMB=!!(MSP&&MSP.eu&&MSP.eu()),ME0=EMB?MSP.eu():null;
@@ -1045,7 +1187,7 @@ const TRN={mt:'Plano cartesiano e Funções',dt:'Plano cartesiano e Matrizes',sl
 const HERO={1:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#0e5a86"/><g font-family="ui-monospace,monospace" font-size="20" fill="#7fd9ff" opacity=".35">${[...Array(14)].map((_,i)=>`<text x="${(i*53)%380}" y="${30+(i*37)%260}">${(i*7)%2}${(i*5)%2}${(i*3)%2}${i%2}</text>`).join('')}</g><rect x="210" y="130" width="170" height="120" rx="12" fill="#0a2a44" stroke="#7fd9ff" stroke-width="4"/><path d="M225 230 C255 220 265 170 295 165 S345 150 365 142" stroke="#ffc928" stroke-width="5" fill="none"/><rect x="270" y="252" width="50" height="10" fill="#7fd9ff"/></svg>`,
 2:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#065f46"/><g stroke="#7ff0c0" stroke-width="3" opacity=".7"><path d="M230 120L300 80M300 80L370 130M230 120L260 210M260 210L340 220M340 220L370 130M300 80L340 220M230 120L340 220"/></g>${[[230,120],[300,80],[370,130],[260,210],[340,220]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#0b3b2e" stroke="#ffc928" stroke-width="4"/>`).join('')}<g font-family="ui-monospace,monospace" font-size="16" fill="#bdf5de" opacity=".5"><text x="20" y="260">192.168.0.1</text><text x="30" y="200">10.0.0.254</text></g></svg>`,
 3:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#5b1d9a"/><g fill="none" stroke="#f5d0fe" stroke-width="4" stroke-linejoin="round"><path d="M250 110l60-30 60 30v70l-60 30-60-30z"/><path d="M250 110l60 30 60-30M310 140v70"/></g><circle cx="90" cy="220" r="40" fill="none" stroke="#ffc928" stroke-width="5"/><path d="M50 90l40-30 40 30-40 30z" fill="none" stroke="#f5d0fe" stroke-width="4"/></svg>`};
-const COVER=(c,e)=>{if(SCNS.info[c.id])return`<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração" style="height:auto;width:min(100%,360px);display:block;margin:0 auto">${SCNS.info[c.id][e](MOT(c.id))}</svg>`;const col={1:'#0e5a86',2:'#065f46',3:'#5b1d9a'}[c.ano];const pat=c.ano===1?[...Array(10)].map((_,i)=>`<text x="${(i*47+e*13)%380}" y="${25+(i*31)%170}" font-family="ui-monospace,monospace" font-size="18" fill="#fff" opacity=".18">${(i+e)%2}${i%2}${(i*e)%2}</text>`).join(''):c.ano===2?`<g stroke="#fff" opacity=".15">${[...Array(9)].map((_,i)=>`<path d="M${i*50} 0V200M0 ${i*25}H400"/>`).join('')}</g>`:`<g fill="none" stroke="#fff" opacity=".2" stroke-width="3">${[...Array(4)].map((_,i)=>`<path d="M${40+i*100+e*7} 30l25-12 25 12v28l-25 12-25-12z"/>`).join('')}</g>`;
+const COVER=(c,e)=>{if(SCNA[c.id])return`<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração" style="height:auto;width:min(100%,360px);display:block;margin:0 auto">${SCNA[c.id][e](MOTA(c,e))}</svg>`;const col={1:'#0e5a86',2:'#065f46',3:'#5b1d9a'}[c.ano];const pat=c.ano===1?[...Array(10)].map((_,i)=>`<text x="${(i*47+e*13)%380}" y="${25+(i*31)%170}" font-family="ui-monospace,monospace" font-size="18" fill="#fff" opacity=".18">${(i+e)%2}${i%2}${(i*e)%2}</text>`).join(''):c.ano===2?`<g stroke="#fff" opacity=".15">${[...Array(9)].map((_,i)=>`<path d="M${i*50} 0V200M0 ${i*25}H400"/>`).join('')}</g>`:`<g fill="none" stroke="#fff" opacity=".2" stroke-width="3">${[...Array(4)].map((_,i)=>`<path d="M${40+i*100+e*7} 30l25-12 25 12v28l-25 12-25-12z"/>`).join('')}</g>`;
  return`<svg viewBox="0 0 400 200" role="img" aria-label="Ilustração"><rect width="400" height="200" fill="${col}"/>${pat}<text x="200" y="125" font-size="86" text-anchor="middle">${c.ic}</text></svg>`};
 let VW={v:'home',ano:+(localStorage.getItem('info_ano')||1),c:null,e:0},S=null;
 const KS=['A','B','C','D'],bst=(c,e,k)=>D.best[c.id+'-'+e+'-'+k];
@@ -1089,7 +1231,7 @@ function run(){const c=S.c,q=S.qs[S.i];if(!q.plot&&!q.opts)q.opts=mix([q.r,...q.
  const t=NE[c.id][Math.min('ABC'.indexOf(S.k)<0?2:'ABC'.indexOf(S.k),2)].split('|');
  return`<div class="top"><div><button data-sair>✕ Sair</button><span>${S.k==='D'?'Desafio':'Atividade '+S.k}: ${esc(c.ctx[S.e].nm)}</span><span>${S.i+1}/3</span></div></div>
 <section class="w"><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.i||(i===S.i&&S.ans)?'on':''}"></i>`).join('')}</div>
-${SCNS.info[c.id]?`<div class="scene" style="background:none">${COVER(c,S.e)}</div>`:''}<div><h3 style="font-size:20px">${fx(q.t)}</h3></div>${q.html||''}${body}
+${SCNA[c.id]?`<div class="scene" style="background:none">${COVER(c,S.e)}</div>`:''}<div><h3 style="font-size:20px">${fx(q.t)}</h3></div>${q.html||''}${body}
 <div class="row"><button data-nei>🤔 Não entendi</button><button data-fml="${c.id}">📐 Fórmulas</button></div>
 ${S.ne?`<div class="ne"><h3>Em outras palavras</h3><p>${esc(t[0])}</p><h3>Com números pequenos</h3><p>${esc(t[1])}</p></div>`:''}
 ${S.fb?`<div class="fb ${S.ans?'ok':'no'}"><i>${S.ans?'✓':'!'}</i><div><h3>${S.ans?'Isso!':'Ainda não'}</h3><p>${esc(fx(S.fb))}</p></div></div>`:''}
