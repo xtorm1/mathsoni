@@ -105,7 +105,8 @@ V(`Total ${T}. ${U} têm ${X} ou ${Y}. Quantos não têm nenhum?`,n,[U,T+U,T-nx]
 /* --- conjuntos numéricos --- */
 const NU=[['7','ℕ','7 é natural: vem da contagem.'],['−4','ℤ','Tem sinal negativo e não é fração: é inteiro.'],['0,25','ℚ','0,25 = 1/4: decimal exato é racional.'],['1/3','ℚ','Uma fração de inteiros é racional.'],['√2','𝕀','√2 não vira fração: é irracional.'],['π','𝕀','π tem infinitas casas sem repetir: é irracional.'],['√16','ℕ','√16 = 4: é natural.'],['−√9','ℤ','−√9 = −3: é inteiro.'],['0,333…','ℚ','Dízima periódica é racional (1/3).'],['√3','𝕀','√3 não é raiz exata: irracional.'],['0','ℕ','0 conta como natural.'],['−1,5','ℚ','−1,5 = −3/2: racional.']];
 const NUS=['ℕ','ℤ','ℚ','𝕀'];
-const nuQ=(it,u)=>K(`Qual é o menor conjunto numérico que contém ${it[0]}?`,it[1],NUS.filter(x=>x!==it[1]).sort(()=>Math.random()-.5),it[2],{h:'Do menor para o maior: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Os irracionais ficam fora dos racionais.'});
+const NUC={'7':'Contagem: 7 frascos na prateleira.','−4':'Temperatura: −4 °C no freezer.','0,25':'Concentração: 0,25 mol/L.','1/3':'Volume: 1/3 de litro de solvente.','√2':'Diagonal de um azulejo quadrado de lado 1 dm: √2 dm.','π':'Perímetro de uma placa de Petri de diâmetro 1 dm: π dm.','√16':'Lado de um tanque quadrado de área 16 m²: √16 m.','−√9':'Variação de temperatura: −√9 °C.','0,333…':'Fração de uma solução: 0,333… do volume.','√3':'Altura de um triângulo de lado 2 dm: √3 dm.','0':'Frascos vazios na prateleira: 0.','−1,5':'Saldo de energia da reação: −1,5 kJ.'};
+const nuQ=(it,u)=>K(`${NUC[it[0]]||''} Qual é o menor conjunto numérico que contém ${it[0]}?`,it[1],NUS.filter(x=>x!==it[1]).sort(()=>Math.random()-.5),it[2],{h:'Do menor para o maior: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Os irracionais ficam fora dos racionais.'});
 CT.push({id:'nu',ano:1,ic:'🔢',nm:'Conjuntos numéricos',tt:'Que tipo de número aparece em cada medida do laboratório?',
 idea:'ℕ (contar), ℤ (com sinal), ℚ (frações e decimais que acabam ou repetem), 𝕀 (infinitas casas sem repetir). Juntos formam os reais ℝ. No laboratório: contagem de frascos é ℕ; temperatura (pode ficar negativa) é ℤ; concentração e massa são ℚ; frações e dízimas escrevem o mesmo número de formas diferentes.',
 f:['ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ','𝕀 = ℝ − ℚ','Fração → decimal: divida o numerador pelo denominador','Decimal exato: denominador só com fatores 2 e 5','Dízima periódica: 1/3 = 0,333…'],
@@ -116,8 +117,8 @@ gen:[()=>mix(NU).slice(0,3).map(it=>nuQ(it)),
 return mix(A).slice(0,3).map(([t,r,w,why])=>K(`Afirmação: “${t}”`,r,[r==='Verdadeira'?'Falsa':'Verdadeira','Falta informação para decidir'],why,{h:'Lembre da cadeia ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ.'}))},
 ()=>{const d=pick([2,4,5,8,10,20,25]),n=R(1,d-1),dp=pick([3,6,7,9,11]),np=pick([1,2,4,5].filter(x=>x<dp)),dec=x=>f(x).replace('.','');
 const exato=n/d,fq=fr(n,d),w1=(n+1)/d;
-return[K(`Qual é a forma decimal de ${n}/${d}?`,f(exato),[f(d/n),f(exato*10),f(w1)],`${n} ÷ ${d} = ${f(exato)}.`,{h:'Divida o numerador pelo denominador.'}),
-K(`A fração ${np}/${dp} vira um decimal que…`,'repete sem parar (dízima periódica)',['termina logo (decimal exato)','nunca se repete (irracional)'],`O denominador ${dp} tem fatores além de 2 e 5: a divisão nunca termina, mas se repete.`,{h:'Denominador só com 2 e 5 dá decimal exato; senão, dízima.'}),
+return[K(`Um técnico usou ${n}/${d} de litro de solvente. Qual é a forma decimal?`,f(exato),[f(d/n),f(exato*10),f(w1)],`${n} ÷ ${d} = ${f(exato)}.`,{h:'Divida o numerador pelo denominador.'}),
+K(`Uma solução tem ${np}/${dp} do volume de soluto. Essa fração vira um decimal que…`,'repete sem parar (dízima periódica)',['termina logo (decimal exato)','nunca se repete (irracional)'],`O denominador ${dp} tem fatores além de 2 e 5: a divisão nunca termina, mas se repete.`,{h:'Denominador só com 2 e 5 dá decimal exato; senão, dízima.'}),
 K(`${f(exato)} escrito como fração irredutível é…`,fq.includes('/')?fq:fq+'/1',[`${n+1}/${d}`,`${d}/${n}`].map(x=>x),`${f(exato)} = ${n}/${d}${gcd(n,d)>1?', que simplifica para '+fq:''}.`,{h:'Escreva o decimal como fração de 10, 100… e simplifique.'})]}]});
 
 /* --- intervalos --- */
@@ -134,13 +135,13 @@ gen:[(c)=>{const lo=R(c.lo,c.lo+20),hi=lo+R(10,40),k=R(0,3),lc=k%2===0,hc=k<2;co
  K(`O valor ${lo}${c.u} pertence a ${ivs(lo,hi,lc,hc)}?`,lc?'Sim, pertence':'Não, não pertence',[lc?'Não, não pertence':'Sim, pertence','Só se for arredondado'],lc?'A ponta inferior é incluída.':'A ponta inferior não é incluída.',{h:'Veja o colchete do lado de '+lo+'.'}),
  K(`O valor ${hi}${c.u} pertence a ${ivs(lo,hi,lc,hc)}?`,hc?'Sim, pertence':'Não, não pertence',[hc?'Não, não pertence':'Sim, pertence','Só se for arredondado'],hc?'A ponta superior é incluída.':'A ponta superior não é incluída.',{h:'Veja o colchete do lado de '+hi+'.'})]},
 (c)=>{const a=R(c.lo,c.lo+30),d=R(8,30),b=a+d;const qs=[[1,1,d+1],[1,0,d],[0,1,d],[0,0,d-1]];
- return mix(qs).slice(0,3).map(([lc,hc,n])=>V(`Quantos números inteiros há em ${ivs(a,b,lc,hc)}?`,n,[b-a+1,b-a,b-a-1,b-a+2],`${lc&&hc?'Os dois extremos entram: '+b+' − '+a+' + 1':lc||hc?'Entra só uma ponta: '+b+' − '+a:'Nenhuma ponta entra: '+b+' − '+a+' − 1'} = ${n}.`,'',{h:'Conte as pontas que entram.'}))},
+ return mix(qs).slice(0,3).map(([lc,hc,n])=>V(`Na faixa de ${c.nm.toLowerCase()}, quantos valores inteiros há em ${ivs(a,b,lc,hc)}?`,n,[b-a+1,b-a,b-a-1,b-a+2],`${lc&&hc?'Os dois extremos entram: '+b+' − '+a+' + 1':lc||hc?'Entra só uma ponta: '+b+' − '+a:'Nenhuma ponta entra: '+b+' − '+a+' − 1'} = ${n}.`,'',{h:'Conte as pontas que entram.'}))},
 (c)=>{const a=R(c.lo,c.lo+10),b=a+R(10,20),cc=a+R(4,b-a-3),dd=b+R(5,15),l1=R(0,1),h1=R(0,1),l2=R(0,1),h2=R(0,1);
  const I1=ivs(a,b,l1,h1),I2=ivs(cc,dd,l2,h2);
  const inter=ivs(cc,b,l2,h1),uni=ivs(a,dd,l1,h2);
- return[K(`Qual é ${I1} ∩ ${I2}?`,inter,[ivs(cc,b,!l2,!h1),ivs(a,dd,l1,h2),ivs(cc,b,l2,!h1)],`A interseção começa onde o segundo começa (${cc}) e termina onde o primeiro termina (${b}); as pontas vêm de quem as define.`,{h:'A interseção é a parte comum.'}),
- K(`Qual é ${I1} ∪ ${I2}?`,uni,[ivs(cc,b,l2,h1),ivs(a,dd,!l1,!h2),ivs(a,dd,l1,!h2)],`A união vai do começo do primeiro (${a}) ao fim do segundo (${dd}), pois eles se sobrepõem.`,{h:'Junte tudo, do começo ao fim.'}),
- V(`Quantos inteiros há na interseção ${I1} ∩ ${I2}?`,(h1?b:b-1)-(l2?cc:cc+1)+1,[b-cc,b-cc+1,b-cc-1,b-cc+2],`Conte só os inteiros de ${l2?cc:cc+1} até ${h1?b:b-1}.`,'',{h:'Ache a interseção e depois conte os inteiros.'})]}]});
+ return[K(`Duas faixas de ${c.nm.toLowerCase()} se cruzam. Qual é ${I1} ∩ ${I2}?`,inter,[ivs(cc,b,!l2,!h1),ivs(a,dd,l1,h2),ivs(cc,b,l2,!h1)],`A interseção começa onde o segundo começa (${cc}) e termina onde o primeiro termina (${b}); as pontas vêm de quem as define.`,{h:'A interseção é a parte comum.'}),
+ K(`Duas faixas de ${c.nm.toLowerCase()} se juntam. Qual é ${I1} ∪ ${I2}?`,uni,[ivs(cc,b,l2,h1),ivs(a,dd,!l1,!h2),ivs(a,dd,l1,!h2)],`A união vai do começo do primeiro (${a}) ao fim do segundo (${dd}), pois eles se sobrepõem.`,{h:'Junte tudo, do começo ao fim.'}),
+ V(`Na faixa comum de ${c.nm.toLowerCase()}, quantos inteiros há na interseção ${I1} ∩ ${I2}?`,(h1?b:b-1)-(l2?cc:cc+1)+1,[b-cc,b-cc+1,b-cc-1,b-cc+2],`Conte só os inteiros de ${l2?cc:cc+1} até ${h1?b:b-1}.`,'',{h:'Ache a interseção e depois conte os inteiros.'})]}]});
 
 /* --- porcentagem e juros --- */
 CT.push({id:'ju',ano:1,ic:'💸',nm:'Porcentagem e juros',tt:'Desconto, aumento e juros nas compras do laboratório',
@@ -149,16 +150,16 @@ f:['p% de V = V · p/100','Aumento de p%: V · (1 + p/100)','Desconto de p%: V �
 an:['Porcentagem de um valor','Aumento e desconto','Juros simples e compostos'],
 ctx:[{nm:'O frasco de reagente',what:'o frasco de reagente',in:'O fornecedor anuncia descontos e aumentos nos reagentes. Quem entende de porcentagem não cai em pegadinha.'},{nm:'O contrato de análises',what:'o contrato de análises',in:'O contrato do laboratório terceirizado é reajustado todo ano. Quantos por cento é isso?'},{nm:'A água destilada',what:'o galão de água destilada',in:'O fornecedor reajustou o preço da água destilada usada nas soluções.'},{nm:'A balança de precisão',what:'a balança de precisão',in:'O laboratório vai comprar uma balança e o fornecedor oferece desconto à vista.'},{nm:'O equipamento financiado',what:'a parcela do equipamento',in:'A parcela do equipamento venceu e passou a render juros por atraso.'}],
 gen:[(c)=>{const p=pick([10,20,25,30,40,50]),v=R(2,20)*40;const val=v*p/100;return[
-V(`${f(p)}% de R$ ${f(v)} é quanto?`,val,[v-val,v/p,val*2],`${p}/100 · ${v} = ${f(val)}.`,'',{h:'1% é o valor dividido por 100.'}),
+V(`Uma solução de ${f(v)} mL contém ${f(p)}% de etanol. Quantos mL de etanol?`,val,[v-val,v/p,val*2],`${p}/100 · ${v} = ${f(val)} mL.`,' mL',{h:'1% é o valor dividido por 100.'}),
 V(`${c.what[0].toUpperCase()+c.what.slice(1)} custava R$ ${f(v)} e ficou R$ ${f(v+val)}. Qual foi o aumento em %?`,p,[p*2,p/2,100-p],`Aumento = ${f(val)}; ${f(val)}/${v} = ${p}%.`,'%',{h:'Aumento ÷ valor antigo.'}),
-V(`Um desconto de ${p}% sobre R$ ${f(v)} tira quantos reais?`,val,[v-val,val+v,p],`${p}% de ${v} = ${f(val)} reais de desconto.`,'',{h:'Calcule a porcentagem do preço.'})]},
+V(`O fornecedor dá ${p}% de desconto num reagente de R$ ${f(v)}. Quantos reais isso tira?`,val,[v-val,val+v,p],`${p}% de ${v} = ${f(val)} reais de desconto.`,'',{h:'Calcule a porcentagem do preço.'})]},
 (c)=>{const v=R(2,15)*100,p=pick([10,20,25,50]);const up=v*(100+p)/100,dn=v*(100-p)/100;return[
-V(`Preço R$ ${f(v)} com aumento de ${p}%. Qual o novo preço?`,up,[v-v*p/100,v+p,v*p/100],`${v} · ${1+p/100} = ${f(up)}.`,'',{h:'Multiplique por 1 + p/100.'}),
-V(`Preço R$ ${f(v)} com desconto de ${p}%. Qual o novo preço?`,dn,[v+v*p/100,v-p,v*p/100],`${v} · ${1-p/100} = ${f(dn)}.`,'',{h:'Multiplique por 1 − p/100.'}),
-V(`O preço sobe ${p}% e depois cai ${p}%. Partindo de R$ ${f(v)}, qual o preço final?`,v*(100+p)*(100-p)/10000,[v,v*(100+p)/100,v*(100-2*p)/100],`Os ${p}% do segundo passo são sobre um valor maior. ${v}·${1+p/100}·${1-p/100} = ${f(v*(100+p)*(100-p)/10000)}.`,'',{h:'Os dois percentuais são sobre valores diferentes.'})]},
+V(`Uma solução de ${f(v)} mL recebe mais ${p}% de solvente. Qual é o novo volume em mL?`,up,[v-v*p/100,v+p,v*p/100],`${v} · ${1+p/100} = ${f(up)}.`,'',{h:'Multiplique por 1 + p/100.'}),
+V(`Uma solução de ${f(v)} mL perde ${p}% do volume por evaporação. Quantos mL restam?`,dn,[v+v*p/100,v-p,v*p/100],`${v} · ${1-p/100} = ${f(dn)}.`,'',{h:'Multiplique por 1 − p/100.'}),
+V(`O preço do reagente sobe ${p}% e depois cai ${p}%. Partindo de R$ ${f(v)}, qual o preço final?`,v*(100+p)*(100-p)/10000,[v,v*(100+p)/100,v*(100-2*p)/100],`Os ${p}% do segundo passo são sobre um valor maior. ${v}·${1+p/100}·${1-p/100} = ${f(v*(100+p)*(100-p)/10000)}.`,'',{h:'Os dois percentuais são sobre valores diferentes.'})]},
 (c)=>{const C=R(1,6)*1000,i=pick([10,20]),t=2;const s=C*(1+i*t/100),cm=C*Math.pow(1+i/100,t);return[
-V(`R$ ${f(C)} a juros simples de ${i}% ao mês por ${t} meses. Qual o montante?`,s,[cm,C+i,C*i/100*t],`M = C(1 + i·t) = ${C}·${1+i*t/100} = ${f(s)}.`,'',{h:'Juros simples: o mesmo juro todo mês.'}),
-V(`R$ ${f(C)} a juros compostos de ${i}% ao mês por ${t} meses. Qual o montante?`,cm,[s,C*(1+i/100)+i,C*(1+i/100)*2],`M = C(1+i)ᵗ = ${C}·${f(Math.pow(1+i/100,t))} = ${f(cm)}.`,'',{h:'No segundo mês o juro é sobre o valor do primeiro.'}),
+V(`Um equipamento de R$ ${f(C)} é parcelado a juros simples de ${i}% ao mês por ${t} meses. Qual o montante pago?`,s,[cm,C+i,C*i/100*t],`M = C(1 + i·t) = ${C}·${1+i*t/100} = ${f(s)}.`,'',{h:'Juros simples: o mesmo juro todo mês.'}),
+V(`Um equipamento de R$ ${f(C)} é parcelado a juros compostos de ${i}% ao mês por ${t} meses. Qual o montante pago?`,cm,[s,C*(1+i/100)+i,C*(1+i/100)*2],`M = C(1+i)ᵗ = ${C}·${f(Math.pow(1+i/100,t))} = ${f(cm)}.`,'',{h:'No segundo mês o juro é sobre o valor do primeiro.'}),
 V(`Com os mesmos ${t} meses, quanto o composto rende a mais que o simples (R$ ${f(C)}, ${i}%)?`,cm-s,[s-C,cm-C,C*i/100],`${f(cm)} − ${f(s)} = ${f(cm-s)}. É juro sobre juro.`,'',{h:'Calcule os dois montantes e subtraia.'})]}]});
 
 /* --- noção de função --- */
@@ -167,24 +168,24 @@ CT.push({id:'fn',ano:1,ic:'🔁',nm:'Noção de função',tt:'Para cada volume, 
 idea:'Função é uma regra que dá a cada entrada x uma única saída f(x). No laboratório: para cada volume de líquido, uma massa. Duas saídas diferentes para a mesma entrada não é função.',
 f:['f(x) = regra que liga x a y','Domínio: valores de x permitidos','Imagem: valores de y obtidos','Para cada x, só um y'],
 an:['Calcule f(x)','Domínio e imagem','Isto é função?'],
-ctx:[{nm:'Massa pelo volume',in:'A massa de um líquido depende do volume: para cada volume, uma massa.'},{nm:'Produto pela matéria-prima',in:'A quantidade de produto obtida depende da quantidade de reagente usada.'},{nm:'Temperatura pelo tempo',in:'A temperatura da água na chapa depende do tempo de aquecimento.'},{nm:'Custo pelo litro',in:'O custo do solvente depende do número de litros comprados.'},{nm:'Energia da estufa',in:'A conta de energia da estufa depende das horas ligada.'}],
-gen:[()=>{const a=R(2,6),b=R(1,9),x=R(2,8),y=R(2,8);return[V(`f(x) = ${a}x + ${b}. Quanto vale f(${x})?`,a*x+b,[a+x+b,a*(x+b),a*x],`${a}·${x} + ${b} = ${a*x+b}.`,'',{h:'Troque x pelo número.'}),
-V(`f(x) = ${a}x + ${b}. Para qual x, f(x) = ${a*y+b}?`,y,[a*y+b,y+1,y-1],`${a*y+b} − ${b} = ${a*y}; ${a*y} ÷ ${a} = ${y}.`,'',{h:'Desfaça as contas, de trás para frente.'}),
-V(`${tab(['x','f(x)'],[[1,a+b],[2,2*a+b],[3,3*a+b]])}Qual é f(5)?`,5*a+b,[5*a,a+b+5,6*a+b],`A cada passo aumenta ${a}: f(x) = ${a}x + ${b}. f(5) = ${5*a+b}.`,'',{html:'',h:'Veja quanto muda de uma linha para outra.'})]},
-()=>{const a=R(2,5),b=R(0,5),xs=[1,2,3,4];const Img=xs.map(x=>a*x+b);const dom=`{${xs.join(', ')}}`;return[
-K(`f(x) = ${a}x + ${b}, com domínio ${dom}. Qual é a imagem?`,`{${Img.join(', ')}}`,[`{${Img.map(v=>v+1).join(', ')}}`,`{${Img.map(v=>v-a).join(', ')}}`],`Troque cada x do domínio na regra.`,{h:'Calcule f para cada valor do domínio.'}),
-V(`f(x) = ${a}x + ${b}, domínio {1, 2, 3, 4}. Qual o maior valor da imagem?`,a*4+b,[a*3+b,a*4,a+b],`O maior x dá o maior y: f(4) = ${a*4+b}.`,'',{h:'Quanto maior x, maior f(x).'}),
-K(`Quantos elementos tem a imagem de f(x) = ${a}x + ${b} no domínio {1, 2, 3, 4}?`,'4',['3','5'],`Cada x dá um y diferente: 4 valores.`,{h:'A regra nunca repete o valor de y.'})]},
+ctx:[{nm:'Massa pelo volume',in:'A massa de um líquido depende do volume: para cada volume, uma massa.'},{nm:'Temperatura pelo tempo',in:'A temperatura da água na chapa depende do tempo de aquecimento.'},{nm:'Massa do frasco cheio',in:'A massa do frasco com líquido depende de quantos mL foram colocados.'},{nm:'Aquecimento na chapa',in:'A temperatura sobe a cada minuto na chapa de aquecimento.'},{nm:'Leitura da bureta',in:'O volume liberado pela bureta depende do tempo com a torneira aberta.'}],
+gen:[()=>{const a=R(2,6),b=R(1,9),x=R(2,8),y=R(2,8);return[V(`A massa (em g) de um frasco com x mL de líquido é m(x) = ${a}x + ${b}. Quanto pesa com ${x} mL?`,a*x+b,[a+x+b,a*(x+b),a*x],`${a}·${x} + ${b} = ${a*x+b}.`,'',{h:'Troque x pelo número.'}),
+V(`A massa do frasco é m(x) = ${a}x + ${b}, com x em mL. Com quantos mL a massa é ${a*y+b} g?`,y,[a*y+b,y+1,y-1],`${a*y+b} − ${b} = ${a*y}; ${a*y} ÷ ${a} = ${y}.`,'',{h:'Desfaça as contas, de trás para frente.'}),
+V(`${tab(['mL','g'],[[1,a+b],[2,2*a+b],[3,3*a+b]])}Qual será a massa com 5 mL?`,5*a+b,[5*a,a+b+5,6*a+b],`A cada passo aumenta ${a}: f(x) = ${a}x + ${b}. f(5) = ${5*a+b}.`,'',{html:'',h:'Veja quanto muda de uma linha para outra.'})]},
+()=>{const a=R(2,5),b=R(1,5),xs=[1,2,3,4];const Img=xs.map(x=>a*x+b);const dom=`{${xs.join(', ')}}`;return[
+K(`A temperatura da água (°C) após x minutos é f(x) = ${a}x + ${b}, com x em ${dom}. Quais temperaturas ela atinge (a imagem)?`,`{${Img.join(', ')}}`,[`{${Img.map(v=>v+1).join(', ')}}`,`{${Img.map(v=>v-a).join(', ')}}`],`Troque cada x do domínio na regra.`,{h:'Calcule f para cada valor do domínio.'}),
+V(`A temperatura da água (°C) é f(x) = ${a}x + ${b}, com x em {1, 2, 3, 4} minutos. Qual é a maior temperatura?`,a*4+b,[a*3+b,a*4,a+b],`O maior x dá o maior y: f(4) = ${a*4+b}.`,'',{h:'Quanto maior x, maior f(x).'}),
+K(`A temperatura da água é f(x) = ${a}x + ${b} nos minutos {1, 2, 3, 4}. Quantas temperaturas diferentes ela atinge?`,'4',['3','5'],`Cada x dá um y diferente: 4 valores.`,{h:'A regra nunca repete o valor de y.'})]},
 ()=>{const x=R(1,5),y1=R(2,9),y2=y1+R(1,4);const Fn=(t)=>K(t[0],'Sim, é função',['Não, é função só se tiver três colunas','Não, é função só se x aumentar'],t[1]);
- return[K(`${tab(['Entrada x','Saída y'],[[1,y1],[2,y2],[3,y1]])}Isto é uma função?`,'Sim, é função',['Não, o y se repete','Não, o x se repete'],'Cada x tem uma única saída. Dois x diferentes podem ter o mesmo y.',{h:'O que não pode é o mesmo x com dois y.'}),
- K(`${tab(['Entrada x','Saída y'],[[x,y1],[x+1,y2],[x,y2]])}Isto é uma função?`,'Não, o mesmo x tem dois y',['Sim, é função','Sim, porque os y são diferentes'],`O x = ${x} aparece com ${y1} e ${y2}.`,{h:'Procure x repetido.'}),
+ return[K(`${tab(['Volume (mL)','Massa (g)'],[[1,y1],[2,y2],[3,y1]])}A massa é função do volume?`,'Sim, é função',['Não, o y se repete','Não, o x se repete'],'Cada x tem uma única saída. Dois x diferentes podem ter o mesmo y.',{h:'O que não pode é o mesmo x com dois y.'}),
+ K(`${tab(['Volume (mL)','Massa (g)'],[[x,y1],[x+1,y2],[x,y2]])}A massa é função do volume?`,'Não, o mesmo x tem dois y',['Sim, é função','Sim, porque os y são diferentes'],`O x = ${x} aparece com ${y1} e ${y2}.`,{h:'Procure x repetido.'}),
  K(`Um termômetro marca duas temperaturas diferentes, ao mesmo tempo, na mesma amostra. A temperatura é função da amostra?`,'Não, a mesma entrada dá duas saídas',['Sim, porque sempre há preço','Sim, desde que seja barato'],'Função exige uma única saída para cada entrada.',{h:'Mesma entrada, saídas diferentes.'})]}]});
 
 /* --- função afim --- */
 CT.push({id:'af',ano:1,ic:'📈',nm:'Função afim',tt:'Qual fornecedor sai mais barato?',
 idea:'f(x) = a·x + b. O b é o valor fixo (taxa inicial) e o a é quanto cresce a cada passo. O gráfico é uma reta. Duas retas se encontram onde as duas funções valem o mesmo. No laboratório, também descreve a temperatura subindo a ritmo constante.',
-f:['f(x) = a·x + b','b: onde corta o eixo y (valor para x = 0)','Raiz: x = −b/a','Igualar planos: a₁x + b₁ = a₂x + b₂'],
-an:['Marque os pontos do gráfico','Leia a regra','Qual plano compensa'],
+f:['f(x) = a·x + b','b: onde corta o eixo y (valor para x = 0)','Raiz: x = −b/a','Igualar fornecedors: a₁x + b₁ = a₂x + b₂'],
+an:['Marque os pontos do gráfico','Leia a regra','Qual fornecedor compensa'],
 ctx:[{nm:'Reagente por mililitro',u:'mL',m:'R$',in:'O fornecedor cobra uma taxa de entrega e um valor por mL de reagente.'},{nm:'Análise por amostra',u:'amostras',m:'R$',in:'O laboratório cobra uma taxa de cadastro e um valor por amostra analisada.'},{nm:'Aluguel de centrífuga',u:'dias',m:'R$',in:'A locadora cobra uma taxa de entrega e um valor por dia de aluguel.'},{nm:'Consultoria técnica',u:'horas',m:'R$',in:'O consultor cobra uma taxa inicial e um valor por hora.'},{nm:'Água destilada',u:'litros',m:'R$',in:'O fornecedor cobra o frete e um valor por litro.'}],
 gen:[(c)=>{const a=R(2,5),b=R(2,8),xs=[0,1,2,3,4],T={};xs.forEach(x=>T[x]=a*x+b);const ys=[];for(let y=0;y<=a*4+b+2;y++)ys.push(y);
  return[PLOT(xs,ys,T,c.u,'custo ('+c.m+')',`f(x) = ${a}x + ${b}: a reta sobe ${a} a cada passo, partindo de ${b}.`,`Marque no gráfico o custo de cada valor de ${c.u}: custo = ${a}·${c.u} + ${b}.`),
@@ -195,16 +196,16 @@ V(`${tab([c.u,'custo'],[[x1,a*x1+b],[x2,a*x2+b]])}Qual é o valor cobrado a cada
 V(`${tab([c.u,'custo'],[[x1,a*x1+b],[x2,a*x2+b]])}Qual é a taxa fixa (b)?`,b,[a*x1,a,b+a],`${a*x1+b} − ${a}·${x1} = ${b}.`,'',{h:'Tire do custo a parte que depende de x.'}),
 V(`Custo = ${a}x + ${b}. Para qual x o custo é ${a*x2+b}?`,x2,[x1,x2+1,a*x2],`(${a*x2+b} − ${b}) ÷ ${a} = ${x2}.`,'',{h:'Desfaça a soma e depois a multiplicação.'})]},
 (c)=>{const x0=R(3,10),a1=R(2,4),a2=a1+R(1,3),b2=R(2,6),b1=b2+(a2-a1)*x0;return[
-V(`Plano A: ${a1}x + ${b1}. Plano B: ${a2}x + ${b2}. Em qual x os dois custam o mesmo?`,x0,[x0+1,x0-1,b1-b2],`${a1}x + ${b1} = ${a2}x + ${b2} → ${b1-b2} = ${a2-a1}x → x = ${x0}.`,'',{h:'Iguale as duas regras e junte os x de um lado.'}),
-K(`Plano A: ${a1}x + ${b1}. Plano B: ${a2}x + ${b2}. Para x = ${x0+3}, qual plano é mais barato?`,'Plano A',['Plano B','Os dois custam igual'],`A = ${a1*(x0+3)+b1} e B = ${a2*(x0+3)+b2}. Depois do encontro, o plano que cresce mais depressa (B) fica mais caro.`,{h:'Calcule os dois custos.'}),
-V(`Plano A: ${a1}x + ${b1}. Plano B: ${a2}x + ${b2}. Quanto custa o ponto de encontro?`,a1*x0+b1,[a2*x0+b2+1,a1*x0,b1],`No encontro, A e B valem o mesmo: ${a1}·${x0} + ${b1} = ${a1*x0+b1}.`,'',{h:'Troque x pelo valor do encontro.'})]}]});
+V(`Fornecedor A: ${a1}x + ${b1}. Fornecedor B: ${a2}x + ${b2}. Em qual x os dois custam o mesmo?`,x0,[x0+1,x0-1,b1-b2],`${a1}x + ${b1} = ${a2}x + ${b2} → ${b1-b2} = ${a2-a1}x → x = ${x0}.`,'',{h:'Iguale as duas regras e junte os x de um lado.'}),
+K(`Fornecedor A: ${a1}x + ${b1}. Fornecedor B: ${a2}x + ${b2}. Para x = ${x0+3}, qual fornecedor é mais barato?`,'Fornecedor A',['Fornecedor B','Os dois custam igual'],`A = ${a1*(x0+3)+b1} e B = ${a2*(x0+3)+b2}. Depois do encontro, o fornecedor que cresce mais depressa (B) fica mais caro.`,{h:'Calcule os dois custos.'}),
+V(`Fornecedor A: ${a1}x + ${b1}. Fornecedor B: ${a2}x + ${b2}. Quanto custa o ponto de encontro?`,a1*x0+b1,[a2*x0+b2+1,a1*x0,b1],`No encontro, A e B valem o mesmo: ${a1}·${x0} + ${b1} = ${a1*x0+b1}.`,'',{h:'Troque x pelo valor do encontro.'})]}]});
 /* --- função quadrática --- */
 const sameP=()=>{for(;;){const r1=R(1,9),r2=R(1,9);if(r1<r2&&(r1+r2)%2===0)return[r1,r2]}};
 CT.push({id:'qd',ano:1,ic:'🎯',nm:'Função quadrática',tt:'Que temperatura dá o maior rendimento?',
 idea:'f(x) = ax² + bx + c desenha uma parábola. Com a > 0 ela abre para cima e tem um ponto mínimo; com a < 0, para baixo e tem um ponto máximo. O vértice fica no meio das raízes.',
 f:['f(x) = ax² + bx + c','Soma das raízes = −b/a; produto = c/a','Vértice: xᵥ = −b/(2a)','Valor no vértice: yᵥ = f(xᵥ)'],
 an:['Raízes e gráfico','Vértice','Máximo ou mínimo'],
-ctx:[{nm:'Rendimento pela temperatura',u:'temperatura',in:'Em temperatura baixa a reação é lenta; em temperatura alta o produto se decompõe. O rendimento tem um topo.'},{nm:'Lucro por lote',u:'preço',in:'Cobrar caro demais afasta os clientes; cobrar barato demais não paga os reagentes. O lucro tem um topo.'},{nm:'Área do tanque',u:'largura',in:'Com uma quantidade fixa de chapa, a área do tanque muda conforme a largura escolhida.'},{nm:'Dose de catalisador',u:'dose',in:'Pouco catalisador rende pouco; demais não compensa o custo. Há uma dose ideal.'},{nm:'Custo do processo',u:'lotes',in:'O custo médio cai com lotes maiores, até um ponto; depois, o armazenamento custa mais.'}],
+ctx:[{nm:'Rendimento pela temperatura',u:'a temperatura (em dezenas de °C)',in:'Em temperatura baixa a reação é lenta; em temperatura alta o produto se decompõe. O rendimento tem um topo.'},{nm:'Rendimento pelo tempo',u:'o tempo (em dezenas de minutos)',in:'Reagir pouco tempo rende pouco; tempo demais decompõe o produto. Há um tempo ideal.'},{nm:'Rendimento pela pressão',u:'a pressão (em atm)',in:'A pressão do reator ajuda até certo ponto; depois o rendimento cai. Há uma pressão ideal.'},{nm:'Rendimento pela dose de catalisador',u:'a dose de catalisador (em g)',in:'Pouco catalisador rende pouco; demais atrapalha. Há uma dose ideal.'},{nm:'Rendimento pela concentração',u:'a concentração (em mol/L, vezes 10)',in:'Concentração baixa rende pouco; alta demais faz o produto precipitar. Há uma concentração ideal.'}],
 gen:[(c)=>{const k=R(1,4),xs=[-2,-1,0,1,2],T={};xs.forEach(x=>T[x]=x*x+k);const ys=[];for(let y=0;y<=4+k+1;y++)ys.push(y);const[r1,r2]=sameP(),S=r1+r2,P=r1*r2;
  return[PLOT(xs,ys,T,'x','f(x)',`f(x) = x² + ${k}: f(0)=${k}, f(±1)=${1+k}, f(±2)=${4+k}. É simétrica em torno de x = 0.`,`Marque os pontos de f(x) = x² + ${k}.`),
  K(`Quais são as raízes de f(x) = x² − ${S}x + ${P}?`,`${r1} e ${r2}`,[`−${r1} e −${r2}`,`${S} e ${P}`],`Dois números que somam ${S} e multiplicam ${P}: ${r1} e ${r2}.`,{h:'Soma das raízes = S, produto = P.'}),
@@ -214,9 +215,9 @@ V(`Qual é o x do vértice de f(x) = x² − ${S}x + ${P}?`,xv,[S,P,xv+1],`xᵥ 
 V(`Qual é o y do vértice de f(x) = x² − ${S}x + ${P}?`,yv,[-yv,P-xv,xv*xv],`f(${xv}) = ${xv*xv} − ${S*xv} + ${P} = ${yv}.`,'',{neg:1,h:'Troque x por xᵥ na função.'}),
 V(`O vértice de f(x) = x² − ${S}x + ${P} fica no meio de quais números?`,xv,[r1,r2,xv+2],`O vértice está no meio das duas raízes: (${r1} + ${r2})/2 = ${xv}.`,'',{h:'Use a média das raízes.'})]},
 (c)=>{const[r1,r2]=sameP(),m=(r1+r2)/2,mx=((r2-r1)/2)**2;return[
-V(`Lucro L(x) = −x² + ${r1+r2}x − ${r1*r2}. Que valor de x dá o maior lucro?`,m,[r1+r2,r1*r2,m+1],`O máximo está no vértice: x = ${r1+r2}/2 = ${m}.`,'',{h:'Vértice: −b/(2a).'}),
-V(`Lucro L(x) = −x² + ${r1+r2}x − ${r1*r2}. Qual é o lucro máximo?`,mx,[m,r1*r2-m,mx+m],`L(${m}) = −${m*m} + ${(r1+r2)*m} − ${r1*r2} = ${mx}.`,'',{h:'Calcule L no vértice.'}),
-V(`Lucro L(x) = −x² + ${r1+r2}x − ${r1*r2}. Para qual valor de x o lucro vale zero pela primeira vez?`,r1,[r2,m,r1+r2],`As raízes são ${r1} e ${r2}; a primeira vez é em x = ${r1}.`,'',{h:'Lucro zero = raízes da função.'})]}]});
+V(`O rendimento da reação (em %) é R(x) = −x² + ${r1+r2}x − ${r1*r2}, com x sendo ${c.u}. Que x dá o maior rendimento?`,m,[r1+r2,r1*r2,m+1],`O máximo está no vértice: x = ${r1+r2}/2 = ${m}.`,'',{h:'Vértice: −b/(2a).'}),
+V(`O rendimento da reação (em %) é R(x) = −x² + ${r1+r2}x − ${r1*r2}, com x sendo ${c.u}. Qual é o rendimento máximo?`,mx,[m,r1*r2-m,mx+m],`R(${m}) = −${m*m} + ${(r1+r2)*m} − ${r1*r2} = ${mx}.`,'',{h:'Calcule L no vértice.'}),
+V(`O rendimento da reação é R(x) = −x² + ${r1+r2}x − ${r1*r2}, com x sendo ${c.u}. Para qual x o rendimento vale zero pela primeira vez?`,r1,[r2,m,r1+r2],`As raízes são ${r1} e ${r2}; a primeira vez é em x = ${r1}.`,'',{h:'Lucro zero = raízes da função.'})]}]});
 
 /* --- função exponencial --- */
 CT.push({id:'ex',ano:1,ic:'🚀',nm:'Função exponencial',tt:'Por que uma cultura ou uma reação crescem tão rápido?',
@@ -242,7 +243,7 @@ CT.push({id:'lg',ano:1,ic:'🔍',nm:'Função logarítmica',tt:'Quantas dobras l
 idea:'O logaritmo é a operação que desfaz a potência: log₂ 8 = 3 porque 2³ = 8. Aparece em contas de tempo (quantas dobras ou meias-vidas até chegar lá) e em escalas como o pH e os decibéis.',
 f:['log_b x = y ⇔ bʸ = x','log(a·b) = log a + log b','log(a/b) = log a − log b','log_b 1 = 0; log_b b = 1'],
 an:['Marque os pontos do gráfico','O que é o logaritmo','Dobras, meias-vidas e pH'],
-ctx:[{nm:'Cultura que dobra',in:'Uma cultura de bactérias dobra a cada período. Quantas dobras até chegar a certo valor?'},{nm:'Meia-vida',in:'Uma amostra perde metade da massa a cada meia-vida. Quantas meias-vidas até sobrar quase nada?'},{nm:'Diluição seriada',in:'A cada tubo, a solução é diluída à metade. Quantos tubos até a concentração desejada?'},{nm:'Escala de pH',in:'O pH é uma escala logarítmica: cada unidade muda a acidez 10 vezes.'},{nm:'Escala de decibéis',in:'O ruído do laboratório é medido em escala logarítmica: poucos números para uma grande faixa de energia.'}],
+ctx:[{nm:'Cultura que dobra',in:'Uma cultura de bactérias dobra a cada período. Quantas dobras até chegar a certo valor?'},{nm:'Meia-vida',in:'Uma amostra perde metade da massa a cada meia-vida. Quantas meias-vidas até sobrar quase nada?'},{nm:'Diluição seriada',in:'A cada tubo, a solução é diluída à metade. Quantos tubos até a concentração desejada?'},{nm:'Escala de pH',in:'O pH é uma escala logarítmica: cada unidade muda a acidez 10 vezes.'},{nm:'Colônias na placa',in:'As colônias de bactérias na placa de Petri dobram a cada período. Quantas dobras até certo número?'}],
 gen:[(c)=>{const xs=[1,2,4,8,16],T={1:0,2:1,4:2,8:3,16:4},ys=[0,1,2,3,4];const k=R(2,7),b=pick([2,3,5,10]);return[
  PLOT(xs,ys,T,'x','log₂ x',`log₂ 1 = 0, log₂ 2 = 1, log₂ 4 = 2, log₂ 8 = 3, log₂ 16 = 4. O gráfico sobe cada vez mais devagar.`,'Marque os pontos de y = log₂ x.'),
  V(`Quanto vale log₂ ${2**k}?`,k,[2**k/2,k+1,2*k],`2^${k} = ${2**k}, então log₂ ${2**k} = ${k}.`,'',{h:'2 elevado a quanto dá '+2**k+'?'}),
@@ -254,7 +255,7 @@ V(`Quanto vale log₁₀ ${10**R(2,5)}?`,0,[],'',{})].slice(0,2).concat([(()=>{c
 (c)=>{const k=R(3,8),e=R(2,9);return[
 V(`Uma cultura dobra a cada hora. Quantas dobras até ficar ${2**k} vezes maior?`,k,[2**k/2,k+1,k*2],`log₂ ${2**k} = ${k}. Cada dobra multiplica por 2.`,'',{h:'2 elevado a quantas dobras dá '+2**k+'?'}),
 V(`Uma amostra de ${2**k} g perde metade da massa a cada meia-vida. Quantas meias-vidas até sobrar 1 g?`,k,[2**k,2**k/2,k+1],`${2**k} → … → 1 em ${k} divisões por 2: log₂ ${2**k} = ${k}.`,'',{h:'Cada meia-vida corta a massa pela metade.'}),
-V(`Uma solução tem concentração de H⁺ igual a 10⁻${e} mol/L. O pH vale −log₁₀ da concentração. Qual é o pH?`,e,[10**e,e+1,e-1],`pH = −log₁₀ 10⁻${e} = ${e}.`,'',{h:'O expoente de 10, sem o sinal de menos.'})]}]});
+V(`Uma solução tem concentração de H⁺ igual a 10⁻${sup(e)} mol/L. O pH vale −log₁₀ da concentração. Qual é o pH?`,e,[10**e,e+1,e-1],`pH = −log₁₀ 10⁻${sup(e)} = ${e}.`,'',{h:'O expoente de 10, sem o sinal de menos.'})]}]});
 /* ===== 2º ANO ===== */
 /* --- PA --- */
 CT.push({id:'pa',ano:2,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quanto sobe a temperatura minuto a minuto?',
@@ -263,17 +264,17 @@ f:['aₙ = a₁ + (n − 1)·r','r = a₂ − a₁','Sₙ = (a₁ + aₙ)·n / 2
 an:['Ache o termo','Some os termos','Descubra o que falta'],
 ctx:[{nm:'Temperatura que sobe',u:'a temperatura', in:'A temperatura da água sobe o mesmo tanto a cada minuto na chapa.'},{nm:'Massas na balança',u:'a massa', in:'Cada tubo tem sempre a mesma massa a mais que o anterior na bancada.'},{nm:'Tubos numerados',u:'o tubo', in:'Os tubos da bancada são numerados de 5 em 5, a partir do primeiro número.'},{nm:'Cadeia de carbonos',u:'o hidrogênio', in:'Em uma série de hidrocarbonetos, cada um tem 2 hidrogênios a mais que o anterior.'},{nm:'Volume acumulado',u:'o volume', in:'A cada minuto a bureta libera o mesmo volume a mais que no minuto anterior.'}],
 gen:[(c)=>{const a=R(3,20),r=R(2,7),n=R(8,20),n2=R(5,12);return[
-V(`PA com a₁ = ${a} e razão ${r}. Qual é o termo a${sup(n)}?`.replace('a'+sup(n),'a_'+n),a+(n-1)*r,[a+n*r,a*n,a+(n-1)+r],`aₙ = ${a} + (${n} − 1)·${r} = ${a+(n-1)*r}.`,'',{h:'aₙ = a₁ + (n − 1)·r.'}),
-V(`PA: ${a}, ${a+r}, ${a+2*r}, … Qual é o próximo termo depois de ${a+4*r}?`,a+5*r,[a+4*r+1,a+6*r,a+5*r-1],`Some a razão ${r}: ${a+4*r} + ${r} = ${a+5*r}.`,'',{h:'A razão é a diferença entre termos vizinhos.'}),
-V(`Na PA ${a}, ${a+r}, ${a+2*r}, …, qual é o termo de posição ${n2}?`,a+(n2-1)*r,[a+n2*r,a*n2,a+(n2-2)*r],`${a} + ${n2-1}·${r} = ${a+(n2-1)*r}.`,'',{h:'Do primeiro ao n-ésimo há n − 1 saltos.'})]},
+V(`A 1ª leitura de temperatura é ${a} °C e a água sobe ${r} °C a cada leitura. Qual é a temperatura na leitura ${n}?`,a+(n-1)*r,[a+n*r,a*n,a+(n-1)+r],`aₙ = ${a} + (${n} − 1)·${r} = ${a+(n-1)*r}.`,'',{h:'aₙ = a₁ + (n − 1)·r.'}),
+V(`Leituras de temperatura (°C): ${a}, ${a+r}, ${a+2*r}, … Qual é a próxima leitura depois de ${a+4*r}?`,a+5*r,[a+4*r+1,a+6*r,a+5*r-1],`Some a razão ${r}: ${a+4*r} + ${r} = ${a+5*r}.`,'',{h:'A razão é a diferença entre termos vizinhos.'}),
+V(`Nas leituras ${a}, ${a+r}, ${a+2*r}, … °C, qual é a leitura de posição ${n2}?`,a+(n2-1)*r,[a+n2*r,a*n2,a+(n2-2)*r],`${a} + ${n2-1}·${r} = ${a+(n2-1)*r}.`,'',{h:'Do primeiro ao n-ésimo há n − 1 saltos.'})]},
 (c)=>{const a=R(2,12),r=R(2,6),n=R(6,14),an=a+(n-1)*r,m=R(8,30);return[
-V(`PA com a₁ = ${a}, a_${n} = ${an} e ${n} termos. Qual é a soma de todos?`,(a+an)*n/2,[(a+an)*n,a*n+an,(a+an)*(n-1)/2],`S = (${a} + ${an})·${n}/2 = ${(a+an)*n/2}.`,'',{h:'Sₙ = (a₁ + aₙ)·n/2.'}),
-V(`Qual é a soma 1 + 2 + 3 + … + ${m}?`,m*(m+1)/2,[m*m,m*(m+1),m*(m-1)/2],`${m}·${m+1}/2 = ${m*(m+1)/2}. (Truque de Gauss.)`,'',{h:'Junte o primeiro com o último: 1 + '+m+'.'}),
-V(`Uma pessoa lê ${a} páginas no 1º dia e ${r} a mais a cada dia. Quantas páginas lê em ${n} dias?`,(2*a+(n-1)*r)*n/2,[a*n+r*n,(a+an)*n,a+(n-1)*r],`a_${n} = ${an}; S = (${a} + ${an})·${n}/2 = ${(2*a+(n-1)*r)*n/2}.`,'',{h:'Ache o último dia e depois some.'})]},
+V(`Numa balança, ${n} tubos têm massas em PA: o 1º tem ${a} g e o último tem ${an} g. Qual é a massa total dos tubos?`,(a+an)*n/2,[(a+an)*n,a*n+an,(a+an)*(n-1)/2],`S = (${a} + ${an})·${n}/2 = ${(a+an)*n/2}.`,'',{h:'Sₙ = (a₁ + aₙ)·n/2.'}),
+V(`Um técnico numera os tubos de 1 a ${m}. Qual é a soma dos números 1 + 2 + 3 + … + ${m}?`,m*(m+1)/2,[m*m,m*(m+1),m*(m-1)/2],`${m}·${m+1}/2 = ${m*(m+1)/2}. (Truque de Gauss.)`,'',{h:'Junte o primeiro com o último: 1 + '+m+'.'}),
+V(`Um analista faz ${a} análises no 1º dia e ${r} a mais a cada dia. Quantas análises faz em ${n} dias?`,(2*a+(n-1)*r)*n/2,[a*n+r*n,(a+an)*n,a+(n-1)*r],`a_${n} = ${an}; S = (${a} + ${an})·${n}/2 = ${(2*a+(n-1)*r)*n/2}.`,'',{h:'Ache o último dia e depois some.'})]},
 (c)=>{const a=R(3,15),r=R(2,8),n=R(6,15),an=a+(n-1)*r,k=R(3,5);return[
-V(`Numa PA, a₁ = ${a} e a_${n} = ${an}. Qual é a razão?`,r,[(an-a)/n,an-a,r+1],`(${an} − ${a})/(${n} − 1) = ${r}.`,'',{h:'(aₙ − a₁) ÷ (n − 1).'}),
-V(`Numa PA, a₁ = ${a} e razão ${r}. Qual é o número n para o termo valer ${an}?`,n,[n-1,n+1,an/r],`${an} = ${a} + (n − 1)·${r} → n − 1 = ${(an-a)/r} → n = ${n}.`,'',{h:'Isole (n − 1) na fórmula.'}),
-V(`Numa PA de razão ${r}, o termo a_${n} vale ${an}. Qual é o primeiro termo?`,a,[an-n*r,an-r,an+(n-1)*r],`${an} − ${n-1}·${r} = ${a}.`,'',{h:'Desfaça os saltos.'})]}]});
+V(`A água esquenta de ${a} °C (leitura 1) até ${an} °C (leitura ${n}), subindo sempre o mesmo tanto. Quanto sobe por leitura?`,r,[(an-a)/n,an-a,r+1],`(${an} − ${a})/(${n} − 1) = ${r}.`,'',{h:'(aₙ − a₁) ÷ (n − 1).'}),
+V(`A água parte de ${a} °C e sobe ${r} °C por leitura. Em qual leitura ela chega a ${an} °C?`,n,[n-1,n+1,an/r],`${an} = ${a} + (n − 1)·${r} → n − 1 = ${(an-a)/r} → n = ${n}.`,'',{h:'Isole (n − 1) na fórmula.'}),
+V(`A água sobe ${r} °C por leitura e na leitura ${n} está a ${an} °C. Qual era a temperatura na 1ª leitura?`,a,[an-n*r,an-r,an+(n-1)*r],`${an} − ${n-1}·${r} = ${a}.`,'',{h:'Desfaça os saltos.'})]}]});
 
 /* --- PG --- */
 CT.push({id:'pg',ano:2,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantas bactérias depois de cada hora?',
@@ -282,15 +283,15 @@ f:['aₙ = a₁ · qⁿ⁻¹','q = a₂ / a₁','Sₙ = a₁(qⁿ − 1)/(q − 
 an:['Ache o termo','A razão','Soma e horas'],
 ctx:[{nm:'Cultura de bactérias', in:'Cada bactéria se divide em duas a cada hora: o número dobra.'},{nm:'Decaimento radioativo', in:'A cada meia-vida a massa vira metade: cada valor é o anterior vezes ½.'},{nm:'Diluição seriada', in:'A cada tubo, a solução é diluída dez vezes: cada concentração é a anterior vezes 1/10.'},{nm:'Reação em cadeia', in:'Cada molécula ativa forma outras três a cada etapa.'},{nm:'Cristais crescendo', in:'O número de cristais dobra a cada etapa de resfriamento.'}],
 gen:[(c)=>{const a=R(1,5),q=pick([2,3]),n=R(4,7);return[
-V(`PG com a₁ = ${a} e razão ${q}. Qual é o termo a_${n}?`,a*q**(n-1),[a*q*n,a*q**n,(a*q)**(n-1)],`aₙ = ${a}·${q}^${n-1} = ${a*q**(n-1)}.`,'',{h:'aₙ = a₁·q^(n−1).'}),
-V(`PG: ${a}, ${a*q}, ${a*q*q}, … Qual é o próximo termo depois de ${a*q**3}?`,a*q**4,[a*q**3+q,a*q**3*q*q,a*q**3+a*q**2],`${a*q**3} · ${q} = ${a*q**4}.`,'',{h:'Multiplique pela razão.'}),
+V(`Uma cultura começa com ${a} mil bactérias na hora 1 e multiplica por ${q} a cada hora. Quantos milhares há na hora ${n}?`,a*q**(n-1),[a*q*n,a*q**n,(a*q)**(n-1)],`aₙ = ${a}·${q}^${n-1} = ${a*q**(n-1)}.`,'',{h:'aₙ = a₁·q^(n−1).'}),
+V(`Contagens da cultura (em milhares): ${a}, ${a*q}, ${a*q*q}, … Qual é a próxima depois de ${a*q**3}?`,a*q**4,[a*q**3+q,a*q**3*q*q,a*q**3+a*q**2],`${a*q**3} · ${q} = ${a*q**4}.`,'',{h:'Multiplique pela razão.'}),
 V(`Uma cultura começa com 1 bactéria na hora 1 e dobra a cada hora. Quantas bactérias há na hora ${n}?`,2**(n-1),[2*n,2**n,n*n],`1·2^${n-1} = ${2**(n-1)}.`,'',{h:'A rodada 1 é o termo a₁.'})]},
 (c)=>{const a=R(1,5),q=pick([2,3,4]);return[
-V(`PG: ${a}, ${a*q}, ${a*q*q}, ${a*q**3}. Qual é a razão?`,q,[q+a,a*q-a,q*q],`${a*q} ÷ ${a} = ${q}.`,'',{h:'Divida um termo pelo anterior.'}),
-V(`Numa PG, a₂ = ${a*q} e a₃ = ${a*q*q}. Qual é a₁?`,a,[a*q-q,a*q*q-a*q,a+q],`a₁ = a₂ ÷ q = ${a*q} ÷ ${q} = ${a}.`,'',{h:'Primeiro ache a razão.'}),
+V(`Contagens da cultura (em milhares): ${a}, ${a*q}, ${a*q*q}, ${a*q**3}. Por quanto ela multiplica a cada hora?`,q,[q+a,a*q-a,q*q],`${a*q} ÷ ${a} = ${q}.`,'',{h:'Divida um termo pelo anterior.'}),
+V(`Na hora 2 há ${a*q} mil bactérias e na hora 3 há ${a*q*q} mil. Quantas mil havia na hora 1?`,a,[a*q-q,a*q*q-a*q,a+q],`a₁ = a₂ ÷ q = ${a*q} ÷ ${q} = ${a}.`,'',{h:'Primeiro ache a razão.'}),
 V(`Uma amostra radioativa perde metade da massa a cada meia-vida. Se tem ${a*16} g hoje, qual a razão da PG das massas?`,0.5,[2,1/4,16],`Cada valor é o anterior × ½.`,'',{h:'Cada termo é uma fração do anterior.'})]},
 (c)=>{const a=R(1,3),q=pick([2,3]),n=R(4,6),h=R(3,8);return[
-V(`PG com a₁ = ${a} e razão ${q}. Qual é a soma dos ${n} primeiros termos?`,a*(q**n-1)/(q-1),[a*q**n,a*(q**n-1),a*(q**(n-1))],`S = ${a}(${q}^${n} − 1)/(${q} − 1) = ${a*(q**n-1)/(q-1)}.`,'',{h:'Sₙ = a₁(qⁿ − 1)/(q − 1).'}),
+V(`Uma cultura começa com ${a} mil bactérias e multiplica por ${q} a cada hora. Qual é a soma das contagens (em milhares) das ${n} primeiras horas?`,a*(q**n-1)/(q-1),[a*q**n,a*(q**n-1),a*(q**(n-1))],`S = ${a}(${q}^${n} − 1)/(${q} − 1) = ${a*(q**n-1)/(q-1)}.`,'',{h:'Sₙ = a₁(qⁿ − 1)/(q − 1).'}),
 V(`Numa cultura, a hora 0 tem 1 bactéria e o número dobra a cada hora. Quantas bactérias há na hora ${h}?`,2**h,[2*h,h*h,2**h-1],`Cada rodada dobra: 2^${h} = ${2**h}.`,'',{h:'2 elevado ao número da rodada.'}),
 V(`Nessa cultura, a hora ${h} tem ${2**h} bactérias. Quantas bactérias novas surgiram só nela? (a hora ${h-1} tinha ${2**(h-1)})`,2**(h-1),[2**h,2**h-2,2**(h-1)+1],`${2**h} − ${2**(h-1)} = ${2**(h-1)}.`,'',{h:'Subtraia os clientes da rodada anterior.'})]}]});
 
@@ -345,14 +346,14 @@ an:['Graus e radianos','Seno, cosseno e tangente','Girando um ponto'],
 ctx:[{nm:'Centrífuga', in:'A centrífuga gira e para num ângulo. Quantas voltas ela deu?'},{nm:'Agitador magnético', in:'O agitador gira sem parar. Que ângulo ele percorre em certo tempo?'},{nm:'Manômetro de ponteiro', in:'O ponteiro do manômetro gira conforme a pressão. Onde ele está?'},{nm:'Onda de luz', in:'A onda de luz do espectrofotômetro é um seno: cada ponto vem de um ângulo.'},{nm:'Ciclo da estufa', in:'A temperatura da estufa sobe e desce em ciclos, como uma onda.'}],
 gen:[()=>{const ds=mix([30,45,60,90,120,135,150,180,210,225,240,270,300,315,330]).slice(0,3);const d=ds[0],d2=ds[1];const alt=x=>[radS(x),radS(x===30?60:x===60?30:x===45?90:180-x)];
  const cong=R(2,5)*360+pick([30,45,60,90,120]),base=cong%360;
- return[K(`Quanto vale ${d}° em radianos?`,radS(d),mix(ALL.map(radS).filter(x=>x!==radS(d))).slice(0,2),`${d}° · π/180 = ${radS(d)}.`,{h:'180° = π rad. Divida por 180 e simplifique.'}),
- K(`Quanto vale ${radS(d2)} rad em graus?`,d2+'°',mix(ALL.filter(x=>x!==d2)).slice(0,2).map(x=>x+'°'),`Troque π por 180°: ${radS(d2)} → ${d2}°.`,{h:'Troque π por 180°.'}),
- K(`Um ângulo de ${cong}° dá ${Math.floor(cong/360)} voltas completas e sobra qual ângulo?`,base+'°',[(base+90)%360+'°',(360-base)%360+'°'].map(x=>x==='0°'?'90°':x),`${cong} − ${Math.floor(cong/360)}·360 = ${base}.`,{h:'Retire as voltas inteiras de 360°.'})]},
+ return[K(`O ponteiro do manômetro girou ${d}°. Quanto vale em radianos?`,radS(d),mix(ALL.map(radS).filter(x=>x!==radS(d))).slice(0,2),`${d}° · π/180 = ${radS(d)}.`,{h:'180° = π rad. Divida por 180 e simplifique.'}),
+ K(`O ponteiro do manômetro girou ${radS(d2)} rad. Quanto vale em graus?`,d2+'°',mix(ALL.filter(x=>x!==d2)).slice(0,2).map(x=>x+'°'),`Troque π por 180°: ${radS(d2)} → ${d2}°.`,{h:'Troque π por 180°.'}),
+ K(`A centrífuga girou ${cong}°, que são ${Math.floor(cong/360)} voltas completas e mais um pedaço. Em que ângulo ela parou?`,base+'°',[(base+90)%360+'°',(360-base)%360+'°'].map(x=>x==='0°'?'90°':x),`${cong} − ${Math.floor(cong/360)}·360 = ${base}.`,{h:'Retire as voltas inteiras de 360°.'})]},
 ()=>{const as=mix(ALL).slice(0,3);const fns=mix(['sen','cos','tg']);return as.map((a,i)=>{const fn=fns[i],r=fn==='sen'?sinV(a):fn==='cos'?cosV(a):tgV(a);const w=mix(vals.filter(x=>x!==r&&x.replace('−','')!==r.replace('−','')||x!==r)).filter(x=>x!==r);const same=r.startsWith('−')?r.slice(1):'−'+r;return K(`Quanto vale ${fn} ${a}°?`,r,[same,...w.filter(x=>x!==same)],`Ângulo de referência ${refA(a)}° no ${quad(a)}º quadrante. ${fn} ${refA(a)}° = ${fn==='sen'?SV[refA(a)][0]:fn==='cos'?SV[refA(a)][1]:SV[refA(a)][2]}; o sinal vem do quadrante.`,{h:'Reduza ao 1º quadrante e confira o sinal.'})})},
 ()=>{const k=R(2,8),a=pick([30,45,60]);const X={30:rd(k,3),45:rd(k,2),60:String(k)}[a],Y={30:String(k),45:rd(k,2),60:rd(k,3)}[a],X2={30:String(k),45:rd(k,2),60:rd(k,3)}[a];
  const voltas=R(2,9),per=R(2,5);const dir=[[0,'direita'],[90,'cima'],[180,'esquerda'],[270,'baixo']],d=pick(dir);
- return[K(`Um ponto em um círculo de raio ${2*k} cm está a ${a}° do eixo x. Qual é a sua coordenada y (altura)?`,Y+' cm',[X+' cm',X2+' cm',(2*k)+' cm',rd(k,3)+' cm',rd(2*k,2)+' cm'].filter(x=>x!==Y+' cm'),`y = r·sen θ = ${2*k}·${a===30?'½':a===45?'√2/2':'√3/2'} = ${Y}.`,{h:'y = r·sen θ.'}),
- K(`No mesmo ponto (raio ${2*k} cm, ${a}°), qual é a coordenada x?`,X+' cm',[Y+' cm',(2*k)+' cm',rd(k,a===60?2:3)+' cm',rd(2*k,2)+' cm'].filter(x=>x!==X+' cm'),`x = r·cos θ = ${2*k}·${a===30?'√3/2':a===45?'√2/2':'½'} = ${X}.`,{h:'x = r·cos θ.'}),
+ return[K(`Um ponto na borda de uma centrífuga de raio ${2*k} cm está a ${a}° do eixo x. Qual é a sua coordenada y (altura)?`,Y+' cm',[X+' cm',X2+' cm',(2*k)+' cm',rd(k,3)+' cm',rd(2*k,2)+' cm'].filter(x=>x!==Y+' cm'),`y = r·sen θ = ${2*k}·${a===30?'½':a===45?'√2/2':'√3/2'} = ${Y}.`,{h:'y = r·sen θ.'}),
+ K(`No mesmo ponto da centrífuga (raio ${2*k} cm, ${a}°), qual é a coordenada x?`,X+' cm',[Y+' cm',(2*k)+' cm',rd(k,a===60?2:3)+' cm',rd(2*k,2)+' cm'].filter(x=>x!==X+' cm'),`x = r·cos θ = ${2*k}·${a===30?'√3/2':a===45?'√2/2':'½'} = ${X}.`,{h:'x = r·cos θ.'}),
  K(`Uma centrífuga lenta dá 1 volta (360°) em ${per} s. Quantas voltas completas dá em ${per*voltas} s?`,String(voltas),[String(voltas+1),String(voltas*2),String(per)],`${per*voltas} ÷ ${per} = ${voltas} voltas.`,{h:'Divida o tempo total pelo tempo de uma volta.'})]}]});
 /* --- 2º ano: análise combinatória, binômio de Newton, probabilidades --- */
 const fat=n=>n<2?1:n*fat(n-1),Cb=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},rowP=n=>Array.from({length:n+1},(_,k)=>Cb(n,k)),pw=(v,e)=>e===1?v:v+sup(e);
@@ -431,17 +432,17 @@ f:['Retângulo: A = b·h; P = 2(b + h)','Triângulo: A = b·h/2','Círculo: A = 
 an:['Retângulos e triângulos','Círculos e setores','Figuras compostas'],
 ctx:[{nm:'A bancada do laboratório', in:'A bancada é um retângulo; precisamos da área e do contorno.'},{nm:'A placa de Petri', in:'A placa de Petri é um círculo.'},{nm:'O piso do laboratório', in:'O piso é um retângulo com recortes circulares dos pilares.'},{nm:'O gráfico de composição', in:'O gráfico de pizza da composição usa setores de círculo.'},{nm:'A janela da capela', in:'A janela da capela junta retângulo e semicírculo.'}],
 gen:[(c)=>{const b=R(5,20),h=R(3,15),s=R(3,12);return[
-V(`Um retângulo de ${b} m por ${h} m. Qual é a área?`,b*h,[2*(b+h),b+h,b*h/2],`A = b·h = ${b}·${h} = ${b*h} m².`,' m²',{h:'Área do retângulo: base × altura.'}),
-V(`O mesmo retângulo de ${b} m por ${h} m. Qual é o perímetro?`,2*(b+h),[b*h,b+h,2*b*h],`P = 2(${b} + ${h}) = ${2*(b+h)} m.`,' m',{h:'Some os quatro lados.'}),
-V(`Um triângulo de base ${2*s} m e altura ${h} m. Qual é a área?`,s*h,[2*s*h,2*s+h,s+h],`A = ${2*s}·${h}/2 = ${s*h} m².`,' m²',{h:'Triângulo: base × altura ÷ 2.'})]},
+V(`A bancada do laboratório mede ${b} m por ${h} m. Qual é a área?`,b*h,[2*(b+h),b+h,b*h/2],`A = b·h = ${b}·${h} = ${b*h} m².`,' m²',{h:'Área do retângulo: base × altura.'}),
+V(`Na mesma bancada de ${b} m por ${h} m, quantos metros de fita de segurança dão a volta (perímetro)?`,2*(b+h),[b*h,b+h,2*b*h],`P = 2(${b} + ${h}) = ${2*(b+h)} m.`,' m',{h:'Some os quatro lados.'}),
+V(`Um suporte triangular tem base de ${2*s} m e altura de ${h} m. Qual é a área?`,s*h,[2*s*h,2*s+h,s+h],`A = ${2*s}·${h}/2 = ${s*h} m².`,' m²',{h:'Triângulo: base × altura ÷ 2.'})]},
 (c)=>{const r=R(2,10),S=[[90,[2,4,6,8,10]],[180,[2,4,6,8,10]],[60,[6,12]],[120,[3,6,9]]],[th,rs]=pick(S),rr=pick(rs);const area=rr*rr*th/360,arc=rr*th/180;return[
-K(`Um círculo de raio ${r} m. Qual é a área?`,pi(r*r)+' m²',[pi(2*r)+' m²',pi(r)+' m²',pi(2*r*r)+' m²'],`A = πr² = π·${r}² = ${pi(r*r)}.`,{h:'A = πr².'}),
-K(`Um círculo de raio ${r} m. Qual é o comprimento da circunferência?`,pi(2*r)+' m',[pi(r*r)+' m',pi(r)+' m',pi(4*r)+' m'],`C = 2πr = ${pi(2*r)}.`,{h:'C = 2πr.'}),
-K(`Um setor de ${th}° num círculo de raio ${rr} m. Qual é a área do setor?`,pi(area)+' m²',[pi(rr*rr)+' m²',pi(area*2)+' m²',pi(rr)+' m²',pi(area+rr)+' m²',pi(area*3)+' m²'],`A = (${th}/360)·π·${rr}² = ${pi(area)}.`,{h:'Fração do círculo: θ/360.'})]},
+K(`Uma bancada circular tem raio de ${r} m. Qual é a área?`,pi(r*r)+' m²',[pi(2*r)+' m²',pi(r)+' m²',pi(2*r*r)+' m²'],`A = πr² = π·${r}² = ${pi(r*r)}.`,{h:'A = πr².'}),
+K(`Para contornar a bancada circular de raio ${r} m, quanto mede a borda (circunferência)?`,pi(2*r)+' m',[pi(r*r)+' m',pi(r)+' m',pi(4*r)+' m'],`C = 2πr = ${pi(2*r)}.`,{h:'C = 2πr.'}),
+K(`Num gráfico de pizza de raio ${rr} m, um setor tem ${th}°. Qual é a área do setor?`,pi(area)+' m²',[pi(rr*rr)+' m²',pi(area*2)+' m²',pi(rr)+' m²',pi(area+rr)+' m²',pi(area*3)+' m²'],`A = (${th}/360)·π·${rr}² = ${pi(area)}.`,{h:'Fração do círculo: θ/360.'})]},
 (c)=>{const b=R(6,14)*2,h=R(5,12),r=R(1,3);return[
-K(`Piso de ${b} m por ${h} m com um recorte circular de raio ${r} m. Qual é a área restante?`,`${b*h} − ${pi(r*r)}`,[`${b*h} + ${pi(r*r)}`,`${b*h} − ${pi(2*r)}`,`${b*h} − ${pi(r)}`],`Área do retângulo (${b*h}) menos a do círculo (${pi(r*r)}).`,{h:'Subtraia a área do recorte.'}),
-V(`Mesmo piso, usando π = 3, qual é a área restante?`,b*h-3*r*r,[b*h,b*h+3*r*r,b*h-6*r],`${b*h} − 3·${r*r} = ${b*h-3*r*r} m².`,' m²',{h:'Troque π por 3.'}),
-K(`Um semicírculo de raio ${r+2} m (com o diâmetro). Qual é o perímetro?`,`${pi(r+2)} + ${2*(r+2)}`,[`${pi(2*(r+2))} + ${2*(r+2)}`,pi(r+2),`${pi(r+2)} + ${r+2}`],`Meia circunferência (π·r) mais o diâmetro (2r).`,{h:'Contorno = arco + diâmetro.'})]}]});
+K(`O piso do laboratório mede ${b} m por ${h} m e tem um pilar redondo de raio ${r} m. Qual é a área livre?`,`${b*h} − ${pi(r*r)}`,[`${b*h} + ${pi(r*r)}`,`${b*h} − ${pi(2*r)}`,`${b*h} − ${pi(r)}`],`Área do retângulo (${b*h}) menos a do círculo (${pi(r*r)}).`,{h:'Subtraia a área do recorte.'}),
+V(`No mesmo piso, usando π = 3, qual é a área livre?`,b*h-3*r*r,[b*h,b*h+3*r*r,b*h-6*r],`${b*h} − 3·${r*r} = ${b*h-3*r*r} m².`,' m²',{h:'Troque π por 3.'}),
+K(`A janela da capela é um semicírculo de raio ${r+2} m (com a base reta). Qual é o perímetro?`,`${pi(r+2)} + ${2*(r+2)}`,[`${pi(2*(r+2))} + ${2*(r+2)}`,pi(r+2),`${pi(r+2)} + ${r+2}`],`Meia circunferência (π·r) mais o diâmetro (2r).`,{h:'Contorno = arco + diâmetro.'})]}]});
 
 /* --- inscritas e circunscritas --- */
 const IC={tri:{nm:'triângulo equilátero',L:k=>6*k,R:k=>rd(2*k,3),r:k=>rd(k,3)},qua:{nm:'quadrado',L:k=>2*k,R:k=>rd(k,2),r:k=>String(k)},hex:{nm:'hexágono regular',L:k=>2*k,R:k=>String(2*k),r:k=>rd(k,3)}};
@@ -451,12 +452,12 @@ idea:'Uma figura inscrita tem os vértices sobre a circunferência (que é circu
 f:['Triângulo (lado l): R = l√3/3; r = l√3/6','Quadrado: R = l√2/2; r = l/2','Hexágono: R = l; r = l√3/2','Área do círculo: πR²'],
 an:['Raio da circunferência circunscrita','Raio da circunferência inscrita','Áreas e lados'],
 ctx:[{nm:'Tubo dentro de tubo', in:'O tubo quadrado cabe dentro de um tubo redondo.'},{nm:'Porca hexagonal', in:'A porca hexagonal tem um círculo que a envolve.'},{nm:'Cristal hexagonal', in:'A seção do cristal é um hexágono dentro de um círculo.'},{nm:'Placa de aviso', in:'A placa de aviso é um triângulo equilátero dentro de um círculo.'},{nm:'Tampa quadrada', in:'A tampa quadrada do tanque cobre uma abertura redonda.'}],
-gen:[()=>{const ts=mix(['tri','qua','hex']);return ts.map(t=>{const k=R(2,6),L=IC[t].L(k);return K(`Um ${IC[t].nm} de lado ${L} cm. Qual é o raio da circunferência circunscrita (que passa pelos vértices)?`,IC[t].R(k)+' cm',wr(t,k,'R').map(x=>x+' cm'),`R = ${t==='tri'?'l√3/3':t==='qua'?'l√2/2':'l'} para o ${IC[t].nm}: R = ${IC[t].R(k)}.`,{h:'Use a tabela de fórmulas: R em função do lado.'})})},
-()=>{const ts=mix(['tri','qua','hex']);return ts.map(t=>{const k=R(2,6),L=IC[t].L(k);return K(`Um ${IC[t].nm} de lado ${L} cm. Qual é o raio da circunferência inscrita (que toca o meio dos lados)?`,IC[t].r(k)+' cm',wr(t,k,'r').map(x=>x+' cm'),`r = ${t==='tri'?'l√3/6':t==='qua'?'l/2':'l√3/2'} para o ${IC[t].nm}: r = ${IC[t].r(k)}.`,{h:'O raio inscrito (apótema) é menor que o circunscrito.'})})},
+gen:[()=>{const ts=mix(['tri','qua','hex']);return ts.map(t=>{const k=R(2,6),L=IC[t].L(k);return K(`Uma peça em forma de ${IC[t].nm} de lado ${L} cm vai dentro de um tubo redondo. Qual é o raio da circunferência circunscrita (que passa pelos vértices)?`,IC[t].R(k)+' cm',wr(t,k,'R').map(x=>x+' cm'),`R = ${t==='tri'?'l√3/3':t==='qua'?'l√2/2':'l'} para o ${IC[t].nm}: R = ${IC[t].R(k)}.`,{h:'Use a tabela de fórmulas: R em função do lado.'})})},
+()=>{const ts=mix(['tri','qua','hex']);return ts.map(t=>{const k=R(2,6),L=IC[t].L(k);return K(`Uma peça em forma de ${IC[t].nm} de lado ${L} cm tem um furo redondo. Qual é o raio da circunferência inscrita (que toca o meio dos lados)?`,IC[t].r(k)+' cm',wr(t,k,'r').map(x=>x+' cm'),`r = ${t==='tri'?'l√3/6':t==='qua'?'l/2':'l√3/2'} para o ${IC[t].nm}: r = ${IC[t].r(k)}.`,{h:'O raio inscrito (apótema) é menor que o circunscrito.'})})},
 ()=>{const k=R(2,6);return[
-K(`Um quadrado de lado ${2*k} cm está inscrito numa circunferência. Qual é a área do círculo?`,pi(2*k*k)+' cm²',[pi(k*k)+' cm²',pi(4*k*k)+' cm²',pi(k)+' cm²'],`R = ${rd(k,2)}; área = π·R² = π·${2*k*k} = ${pi(2*k*k)}.`,{h:'Ache R e depois πR².'}),
-K(`Um hexágono regular de lado ${2*k} cm tem uma circunferência inscrita. Qual é a área desse círculo?`,pi(3*k*k)+' cm²',[pi(4*k*k)+' cm²',pi(k*k)+' cm²',pi(2*k*k)+' cm²'],`r = ${rd(k,3)}; área = π·r² = π·${3*k*k} = ${pi(3*k*k)}.`,{h:'Ache r e depois πr².'}),
-K(`Um triângulo equilátero está inscrito numa circunferência de raio ${k} cm. Qual é o lado do triângulo?`,rd(k,3)+' cm',[rd(k,2)+' cm',(2*k)+' cm',k+' cm'],`R = l√3/3 ⇒ l = R·3/√3 = R√3 = ${rd(k,3)}.`,{h:'l = R√3.'})]}]});
+K(`Uma barra de seção quadrada de lado ${2*k} cm está inscrita num tubo redondo. Qual é a área do círculo do tubo?`,pi(2*k*k)+' cm²',[pi(k*k)+' cm²',pi(4*k*k)+' cm²',pi(k)+' cm²'],`R = ${rd(k,2)}; área = π·R² = π·${2*k*k} = ${pi(2*k*k)}.`,{h:'Ache R e depois πR².'}),
+K(`Uma porca hexagonal regular de lado ${2*k} cm tem um furo circular inscrito. Qual é a área do furo?`,pi(3*k*k)+' cm²',[pi(4*k*k)+' cm²',pi(k*k)+' cm²',pi(2*k*k)+' cm²'],`r = ${rd(k,3)}; área = π·r² = π·${3*k*k} = ${pi(3*k*k)}.`,{h:'Ache r e depois πr².'}),
+K(`Uma placa triangular equilátera está inscrita num círculo de raio ${k} cm. Qual é o lado da placa?`,rd(k,3)+' cm',[rd(k,2)+' cm',(2*k)+' cm',k+' cm'],`R = l√3/3 ⇒ l = R·3/√3 = R√3 = ${rd(k,3)}.`,{h:'l = R√3.'})]}]});
 
 /* --- poliedros --- */
 const PFV={prisma:{F:n=>n+2,V:n=>2*n,A:n=>3*n},'pirâmide':{F:n=>n+1,V:n=>n+1,A:n=>2*n}};
@@ -465,16 +466,16 @@ idea:'Poliedro é um sólido de faces planas. Faces (F), vértices (V) e arestas
 f:['Euler: V − A + F = 2','Prisma de base com n lados: F = n + 2, V = 2n, A = 3n','Pirâmide de base com n lados: F = n + 1, V = n + 1, A = 2n','Faces triangulares t e quadrangulares q: A = (3t + 4q)/2'],
 an:['Conte as partes','Relação de Euler','Monte pelas faces'],
 ctx:[{nm:'Cristal de sal', in:'O cristal de sal é um cubo: faces, vértices e arestas.'},{nm:'Molécula de metano', in:'A molécula de metano tem forma de tetraedro.'},{nm:'Cristal de diamante', in:'O diamante cristaliza em octaedros.'},{nm:'Embalagem de reagente', in:'A caixa de reagente é um prisma.'},{nm:'Dado de sorteio', in:'Os dados do sorteio do laboratório são poliedros.'}],
-gen:[()=>{const mk=(s,n)=>{const p=PFV[s];return[K(`Quantas faces tem uma ${s==='prisma'?'prisma':'pirâmide'} de base com ${n} lados?`.replace('uma prisma','um prisma'),String(p.F(n)),[String(p.F(n)-1),String(p.F(n)+1)],`${s==='prisma'?'n laterais + 2 bases':'n laterais + 1 base'} = ${p.F(n)}.`,{h:'Conte as laterais e some as bases.'}),
- K(`Quantos vértices tem ${s==='prisma'?'um prisma':'uma pirâmide'} de base com ${n} lados?`,String(p.V(n)),[String(p.V(n)+n),String(p.V(n)-1)],s==='prisma'?`${n} em cada base: 2·${n}.`:`${n} na base e 1 no topo.`,{h:'Conte os cantos das bases e do topo.'}),
- K(`Quantas arestas tem ${s==='prisma'?'um prisma':'uma pirâmide'} de base com ${n} lados?`,String(p.A(n)),[String(p.A(n)+n),String(p.A(n)-1)],s==='prisma'?`${n} + ${n} + ${n} = ${3*n}.`:`${n} na base e ${n} subindo ao topo: ${2*n}.`,{h:'Some arestas das bases e as que ligam.'})]};
+gen:[()=>{const mk=(s,n)=>{const p=PFV[s];return[K(`Um cristal tem forma de ${s==='prisma'?'prisma':'pirâmide'} de base com ${n} lados. Quantas faces ele tem?`,String(p.F(n)),[String(p.F(n)-1),String(p.F(n)+1)],`${s==='prisma'?'n laterais + 2 bases':'n laterais + 1 base'} = ${p.F(n)}.`,{h:'Conte as laterais e some as bases.'}),
+ K(`Um cristal tem forma de ${s==='prisma'?'prisma':'pirâmide'} de base com ${n} lados. Quantos vértices ele tem?`,String(p.V(n)),[String(p.V(n)+n),String(p.V(n)-1)],s==='prisma'?`${n} em cada base: 2·${n}.`:`${n} na base e 1 no topo.`,{h:'Conte os cantos das bases e do topo.'}),
+ K(`Um cristal tem forma de ${s==='prisma'?'prisma':'pirâmide'} de base com ${n} lados. Quantas arestas ele tem?`,String(p.A(n)),[String(p.A(n)+n),String(p.A(n)-1)],s==='prisma'?`${n} + ${n} + ${n} = ${3*n}.`:`${n} na base e ${n} subindo ao topo: ${2*n}.`,{h:'Some arestas das bases e as que ligam.'})]};
  return pick([mk('prisma',R(3,9)),mk('pirâmide',R(3,9))])},
 ()=>{const mk=()=>{const V=R(5,16),F=R(5,14);return[V,V+F-2,F]};const[V1,A1,F1]=mk(),[V2,A2,F2]=mk(),[V3,A3,F3]=mk();return[
-V(`Um poliedro tem ${V1} vértices e ${F1} faces. Quantas arestas?`,A1,[V1+F1,A1+1,V1+F1+2],`V − A + F = 2 ⇒ A = V + F − 2 = ${A1}.`,'',{h:'Isole A na relação de Euler.'}),
-V(`Um poliedro tem ${A2} arestas e ${F2} faces. Quantos vértices?`,V2,[A2+F2,V2+1,A2-F2],`V = 2 + A − F = ${V2}.`,'',{h:'V = 2 + A − F.'}),
-V(`Um poliedro tem ${V3} vértices e ${A3} arestas. Quantas faces?`,F3,[A3-V3,F3+1,A3+V3],`F = 2 − V + A = ${F3}.`,'',{h:'F = 2 − V + A.'})]},
+V(`Um cristal (poliedro) tem ${V1} vértices e ${F1} faces. Quantas arestas?`,A1,[V1+F1,A1+1,V1+F1+2],`V − A + F = 2 ⇒ A = V + F − 2 = ${A1}.`,'',{h:'Isole A na relação de Euler.'}),
+V(`Um cristal (poliedro) tem ${A2} arestas e ${F2} faces. Quantos vértices?`,V2,[A2+F2,V2+1,A2-F2],`V = 2 + A − F = ${V2}.`,'',{h:'V = 2 + A − F.'}),
+V(`Um cristal (poliedro) tem ${V3} vértices e ${A3} arestas. Quantas faces?`,F3,[A3-V3,F3+1,A3+V3],`F = 2 − V + A = ${F3}.`,'',{h:'F = 2 − V + A.'})]},
 ()=>{const t=pick([2,4,6,8]),q=R(1,5),A=(3*t+4*q)/2,F=t+q,Vv=2+A-F;return[
-V(`Um poliedro tem ${t} faces triangulares e ${q} quadrangulares. Quantas faces?`,F,[t*q,t+q+1,3*t+4*q],`${t} + ${q} = ${F}.`,'',{h:'Some as faces.'}),
+V(`Um cristal tem ${t} faces triangulares e ${q} quadrangulares. Quantas faces ele tem?`,F,[t*q,t+q+1,3*t+4*q],`${t} + ${q} = ${F}.`,'',{h:'Some as faces.'}),
 V(`Esse poliedro (${t} triangulares e ${q} quadrangulares): quantas arestas?`,A,[3*t+4*q,t+q,A+1],`Cada aresta é de duas faces: (3·${t} + 4·${q})/2 = ${A}.`,'',{h:'Conte os lados de todas as faces e divida por 2.'}),
 V(`Esse mesmo poliedro: quantos vértices?`,Vv,[A+F,A-F,Vv+1],`V = 2 + A − F = 2 + ${A} − ${F} = ${Vv}.`,'',{h:'Use Euler com A e F.'})]}]});
 
@@ -486,17 +487,17 @@ f:['V = Aᵦ · h','Paralelepípedo: V = a·b·c; A = 2(ab + ac + bc)','Diagonal
 an:['Paralelepípedo','Diagonal','Prismas de base regular'],
 ctx:[{nm:'Tanque retangular', in:'O tanque retangular guarda solvente. Quanto cabe? Quanto de chapa é preciso?'},{nm:'Caixa de reagentes', in:'A caixa de reagentes tem forma de paralelepípedo.'},{nm:'Almoxarifado', in:'A sala do almoxarifado precisa de ventilação: depende do volume.'},{nm:'Container de produtos', in:'Um container de produtos: volume e a maior barra que cabe pela diagonal.'},{nm:'Cubo de gelo seco', in:'O cubo de gelo seco tem arestas iguais.'}],
 gen:[()=>{const[a,b,c]=pick(DG);return[
-V(`Caixa de ${a} × ${b} × ${c} dm. Qual é o volume?`,a*b*c,[a+b+c,2*(a*b+a*c+b*c),a*b+c],`V = ${a}·${b}·${c} = ${a*b*c} dm³.`,' dm³',{h:'Multiplique as três arestas.'}),
-V(`Caixa de ${a} × ${b} × ${c} dm. Qual é a área total da superfície?`,2*(a*b+a*c+b*c),[a*b*c,a*b+a*c+b*c,2*a*b*c],`A = 2(${a*b} + ${a*c} + ${b*c}) = ${2*(a*b+a*c+b*c)} dm².`,' dm²',{h:'São seis faces, em três pares.'}),
-V(`Cubo de aresta ${a+1} dm. Qual é o volume?`,(a+1)**3,[3*(a+1),6*(a+1)**2,(a+1)**2],`V = a³ = ${(a+1)**3} dm³.`,' dm³',{h:'a elevado ao cubo.'})]},
+V(`Um tanque de solvente mede ${a} × ${b} × ${c} dm. Qual é o volume (em dm³, que equivale a litros)?`,a*b*c,[a+b+c,2*(a*b+a*c+b*c),a*b+c],`V = ${a}·${b}·${c} = ${a*b*c} dm³.`,' dm³',{h:'Multiplique as três arestas.'}),
+V(`O mesmo tanque, de ${a} × ${b} × ${c} dm, precisa de quanta chapa para fechar todas as faces?`,2*(a*b+a*c+b*c),[a*b*c,a*b+a*c+b*c,2*a*b*c],`A = 2(${a*b} + ${a*c} + ${b*c}) = ${2*(a*b+a*c+b*c)} dm².`,' dm²',{h:'São seis faces, em três pares.'}),
+V(`Um cubo de gelo seco tem aresta de ${a+1} dm. Qual é o volume?`,(a+1)**3,[3*(a+1),6*(a+1)**2,(a+1)**2],`V = a³ = ${(a+1)**3} dm³.`,' dm³',{h:'a elevado ao cubo.'})]},
 ()=>{const t=mix(DG).slice(0,2),k=R(2,8);return[
-V(`Qual é a diagonal de uma caixa de ${t[0][0]} × ${t[0][1]} × ${t[0][2]} dm?`,t[0][3],[t[0][0]+t[0][1]+t[0][2],t[0][3]+1,t[0][3]-1],`d² = ${t[0][0]}² + ${t[0][1]}² + ${t[0][2]}² = ${t[0][3]**2}; d = ${t[0][3]}.`,' dm',{h:'d = √(a² + b² + c²).'}),
-V(`Qual é a diagonal de uma caixa de ${t[1][0]} × ${t[1][1]} × ${t[1][2]} dm?`,t[1][3],[t[1][0]+t[1][1]+t[1][2],t[1][3]+2,t[1][3]-1],`d² = ${t[1][3]**2}; d = ${t[1][3]}.`,' dm',{h:'Some os quadrados e tire a raiz.'}),
-K(`Qual é a diagonal de um cubo de aresta ${k} dm?`,rd(k,3)+' dm',[rd(k,2)+' dm',(3*k)+' dm',rd(3*k,1)+' dm'],`d = a√3 = ${rd(k,3)}.`,{h:'d = a√3.'})]},
+V(`Qual é o maior tubo reto que cabe dentro de um tanque de ${t[0][0]} × ${t[0][1]} × ${t[0][2]} dm (a diagonal)?`,t[0][3],[t[0][0]+t[0][1]+t[0][2],t[0][3]+1,t[0][3]-1],`d² = ${t[0][0]}² + ${t[0][1]}² + ${t[0][2]}² = ${t[0][3]**2}; d = ${t[0][3]}.`,' dm',{h:'d = √(a² + b² + c²).'}),
+V(`Qual é a diagonal de uma caixa de reagentes de ${t[1][0]} × ${t[1][1]} × ${t[1][2]} dm?`,t[1][3],[t[1][0]+t[1][1]+t[1][2],t[1][3]+2,t[1][3]-1],`d² = ${t[1][3]**2}; d = ${t[1][3]}.`,' dm',{h:'Some os quadrados e tire a raiz.'}),
+K(`Qual é a diagonal de um cubo de gelo seco de aresta ${k} dm?`,rd(k,3)+' dm',[rd(k,2)+' dm',(3*k)+' dm',rd(3*k,1)+' dm'],`d = a√3 = ${rd(k,3)}.`,{h:'d = a√3.'})]},
 ()=>{const k=R(1,4),h=R(2,6);return[
-K(`Prisma de base triângulo equilátero de lado ${2*k} dm e altura ${h} dm. Qual é o volume?`,rd(k*k*h,3)+' dm³',[rd(2*k*k*h,3)+' dm³',rd(k*k*h,2)+' dm³',rd(4*k*k*h,3)+' dm³'],`Base = (2k)²√3/4 = ${rd(k*k,3)}; V = base·h = ${rd(k*k*h,3)}.`,{h:'Área da base = l²√3/4.'}),
-K(`Prisma de base hexágono regular de lado ${2*k} dm e altura ${h} dm. Qual é o volume?`,rd(6*k*k*h,3)+' dm³',[rd(3*k*k*h,3)+' dm³',rd(12*k*k*h,3)+' dm³',rd(6*k*k*h,2)+' dm³'],`Base = 3l²√3/2 = ${rd(6*k*k,3)}; V = ${rd(6*k*k*h,3)}.`,{h:'Área da base = 3l²√3/2.'}),
-V(`Prisma hexagonal de lado ${2*k} dm e altura ${h} dm. Qual é a área das faces laterais (soma)?`,12*k*h,[6*k*h,2*k*h,12*k+h],`6 faces de ${2*k}·${h}: ${12*k*h} dm².`,' dm²',{h:'6 retângulos iguais.'})]}]});
+K(`Um tanque em forma de prisma de base triângulo equilátero de lado ${2*k} dm e altura ${h} dm. Qual é o volume?`,rd(k*k*h,3)+' dm³',[rd(2*k*k*h,3)+' dm³',rd(k*k*h,2)+' dm³',rd(4*k*k*h,3)+' dm³'],`Base = (2k)²√3/4 = ${rd(k*k,3)}; V = base·h = ${rd(k*k*h,3)}.`,{h:'Área da base = l²√3/4.'}),
+K(`Um tanque em forma de prisma de base hexágono regular de lado ${2*k} dm e altura ${h} dm. Qual é o volume?`,rd(6*k*k*h,3)+' dm³',[rd(3*k*k*h,3)+' dm³',rd(12*k*k*h,3)+' dm³',rd(6*k*k*h,2)+' dm³'],`Base = 3l²√3/2 = ${rd(6*k*k,3)}; V = ${rd(6*k*k*h,3)}.`,{h:'Área da base = 3l²√3/2.'}),
+V(`Um tanque de prisma hexagonal de lado ${2*k} dm e altura ${h} dm. Qual é a área das faces laterais (soma)?`,12*k*h,[6*k*h,2*k*h,12*k+h],`6 faces de ${2*k}·${h}: ${12*k*h} dm².`,' dm²',{h:'6 retângulos iguais.'})]}]});
 
 /* --- pirâmides --- */
 const PT=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[4,3,5],[12,5,13],[8,6,10]];
@@ -505,8 +506,8 @@ idea:'Volume da pirâmide = ⅓ · área da base · altura. A altura (h), a meta
 f:['V = ⅓ · Aᵦ · h','Base quadrada de lado l = 2m','g² = h² + m²','Área lateral = 4 · (l·g/2) = 2·l·g','Área total = l² + 2·l·g'],
 an:['Volume','Apótema lateral','Áreas'],
 ctx:[{nm:'Cristal piramidal', in:'O cristal tem forma de pirâmide de base quadrada.'},{nm:'Telhado do galpão', in:'O telhado do galpão é uma pirâmide.'},{nm:'Pilha de enxofre', in:'A pilha de enxofre no pátio tem forma de pirâmide.'},{nm:'Embalagem piramidal', in:'A embalagem de reagente é uma pirâmide de base quadrada.'},{nm:'Funil piramidal', in:'O funil de descarga é uma pirâmide invertida.'}],
-gen:[()=>{const t=mix(PT).slice(0,3);return t.map(([m,h,g])=>V(`Pirâmide de base quadrada de lado ${2*m} cm e altura ${h} cm. Qual é o volume?`,4*m*m*h/3,[4*m*m*h,m*m*h/3,2*m*h],`V = ⅓·(${2*m})²·${h} = ${4*m*m*h/3} cm³.`,' cm³',{h:'V = ⅓·base·altura.'}))},
-()=>{const t=mix(PT).slice(0,3);return t.map(([m,h,g])=>V(`Pirâmide de base quadrada de lado ${2*m} cm e altura ${h} cm. Qual é a apótema lateral g?`,g,[m+h,h+1,g+2],`g² = ${h}² + ${m}² = ${g*g}; g = ${g} cm.`,' cm',{h:'g² = h² + m², com m a metade do lado.'}))},
+gen:[()=>{const t=mix(PT).slice(0,3);return t.map(([m,h,g])=>V(`Um cristal em forma de pirâmide de base quadrada tem lado de ${2*m} cm e altura de ${h} cm. Qual é o volume?`,4*m*m*h/3,[4*m*m*h,m*m*h/3,2*m*h],`V = ⅓·(${2*m})²·${h} = ${4*m*m*h/3} cm³.`,' cm³',{h:'V = ⅓·base·altura.'}))},
+()=>{const t=mix(PT).slice(0,3);return t.map(([m,h,g])=>V(`Um cristal em forma de pirâmide de base quadrada tem lado de ${2*m} cm e altura de ${h} cm. Qual é a apótema lateral g?`,g,[m+h,h+1,g+2],`g² = ${h}² + ${m}² = ${g*g}; g = ${g} cm.`,' cm',{h:'g² = h² + m², com m a metade do lado.'}))},
 ()=>{const t=mix(PT).slice(0,3);const[a,b,c]=t;return[
 V(`Base quadrada de lado ${2*a[0]} cm e apótema lateral ${a[2]} cm. Qual é a área lateral?`,4*a[0]*a[2],[2*a[0]*a[2],a[0]*a[2],4*a[0]*a[0]],`4 triângulos de base ${2*a[0]} e altura ${a[2]}: 2·${2*a[0]}·${a[2]} = ${4*a[0]*a[2]} cm².`,' cm²',{h:'São 4 triângulos iguais.'}),
 V(`Base quadrada de lado ${2*b[0]} cm e apótema lateral ${b[2]} cm. Qual é a área total?`,4*b[0]*b[0]+4*b[0]*b[2],[4*b[0]*b[2],2*b[0]*b[0]+4*b[0]*b[2],4*b[0]*b[0]],`Base ${4*b[0]*b[0]} + lateral ${4*b[0]*b[2]} = ${4*b[0]*b[0]+4*b[0]*b[2]} cm².`,' cm²',{h:'Base + laterais.'}),
@@ -519,17 +520,17 @@ f:['V = 4πr³/3','A = 4πr²','Hemisfério: V = 2πr³/3','Raio dobra: V × 8; 
 an:['Volume e área','Hemisfério','Com número (π = 3)'],
 ctx:[{nm:'Balão volumétrico', in:'O balão do laboratório tem a parte de baixo esférica.'},{nm:'Bolha de sabão', in:'A bolha de sabão é uma esfera.'},{nm:'Modelo de átomo', in:'O modelo do átomo é uma esfera.'},{nm:'Tanque esférico de gás', in:'O tanque de gás é uma esfera.'},{nm:'Bola de naftalina', in:'A bola de naftalina é uma esfera.'}],
 gen:[()=>{const r=pick([3,6,9]),r2=R(2,9);return[
-K(`Esfera de raio ${r} cm. Qual é o volume?`,pi(4*r**3/3)+' cm³',[pi(4*r*r)+' cm³',pi(r**3)+' cm³',pi(4*r**3)+' cm³'],`V = 4π·${r}³/3 = ${pi(4*r**3/3)}.`,{h:'V = 4πr³/3.'}),
-K(`Esfera de raio ${r2} cm. Qual é a área da superfície?`,pi(4*r2*r2)+' cm²',[pi(4*r2**3/3)+' cm²',pi(2*r2*r2)+' cm²',pi(r2*r2)+' cm²'],`A = 4π·${r2}² = ${pi(4*r2*r2)}.`,{h:'A = 4πr².'}),
-K(`Esfera de diâmetro ${2*r} cm. Qual é o volume?`,pi(4*r**3/3)+' cm³',[pi(4*(2*r)**3/3)+' cm³',pi(4*r*r)+' cm³',pi(r**3)+' cm³'],`Diâmetro ${2*r} ⇒ raio ${r}. V = ${pi(4*r**3/3)}.`,{h:'O raio é metade do diâmetro.'})]},
+K(`Um balão de vidro esférico tem raio de ${r} cm. Qual é o volume?`,pi(4*r**3/3)+' cm³',[pi(4*r*r)+' cm³',pi(r**3)+' cm³',pi(4*r**3)+' cm³'],`V = 4π·${r}³/3 = ${pi(4*r**3/3)}.`,{h:'V = 4πr³/3.'}),
+K(`Quanto vidro (área da superfície) tem um balão esférico de raio ${r2} cm?`,pi(4*r2*r2)+' cm²',[pi(4*r2**3/3)+' cm²',pi(2*r2*r2)+' cm²',pi(r2*r2)+' cm²'],`A = 4π·${r2}² = ${pi(4*r2*r2)}.`,{h:'A = 4πr².'}),
+K(`Um balão esférico tem diâmetro de ${2*r} cm. Qual é o volume?`,pi(4*r**3/3)+' cm³',[pi(4*(2*r)**3/3)+' cm³',pi(4*r*r)+' cm³',pi(r**3)+' cm³'],`Diâmetro ${2*r} ⇒ raio ${r}. V = ${pi(4*r**3/3)}.`,{h:'O raio é metade do diâmetro.'})]},
 ()=>{const r=pick([3,6,9]);return[
-K(`Hemisfério de raio ${r} cm. Qual é o volume?`,pi(2*r**3/3)+' cm³',[pi(4*r**3/3)+' cm³',pi(r**3)+' cm³',pi(2*r*r)+' cm³'],`Metade de 4πr³/3: ${pi(2*r**3/3)}.`,{h:'Metade da esfera.'}),
+K(`A cúpula de vidro de um balão é um hemisfério de raio ${r} cm. Qual é o volume?`,pi(2*r**3/3)+' cm³',[pi(4*r**3/3)+' cm³',pi(r**3)+' cm³',pi(2*r*r)+' cm³'],`Metade de 4πr³/3: ${pi(2*r**3/3)}.`,{h:'Metade da esfera.'}),
 K(`Esfera de raio ${r} cm: qual é o volume do hemisfério e da esfera inteira, respectivamente?`,`${pi(2*r**3/3)} e ${pi(4*r**3/3)}`,[`${pi(4*r**3/3)} e ${pi(2*r**3/3)}`,`${pi(2*r**3/3)} e ${pi(2*r**3)}`],`O hemisfério é metade da esfera.`,{h:'A esfera é o dobro do hemisfério.'}),
 V(`Quantas vezes cabe o hemisfério de raio ${r} cm na esfera de raio ${r} cm?`,2,[3,4],`A esfera tem o dobro do volume do hemisfério.`,' vezes',{h:'Hemisfério é metade.'})]},
 ()=>{const r=R(2,9);return[
-V(`Usando π = 3, qual é o volume (cm³) de uma esfera de raio ${r} cm?`,4*r**3,[12*r*r,4*r*r,3*r**3],`V = 4·3·r³/3 = 4r³ = ${4*r**3}.`,' cm³',{h:'V = 4π r³/3 com π = 3.'}),
+V(`Usando π = 3, qual é o volume (cm³) de um balão esférico de raio ${r} cm?`,4*r**3,[12*r*r,4*r*r,3*r**3],`V = 4·3·r³/3 = 4r³ = ${4*r**3}.`,' cm³',{h:'V = 4π r³/3 com π = 3.'}),
 V(`Usando π = 3, qual é a área (cm²) de uma esfera de raio ${r} cm?`,12*r*r,[4*r**3,12*r,3*r*r],`A = 4·3·r² = ${12*r*r}.`,' cm²',{h:'A = 4πr² com π = 3.'}),
-K(`Se o raio de uma esfera dobra, o volume fica…`,'8 vezes maior',['2 vezes maior','4 vezes maior'],`V depende de r³: 2³ = 8.`,{h:'O raio está elevado ao cubo.'})]}]});
+K(`Se o raio de um balão esférico dobra, o volume fica…`,'8 vezes maior',['2 vezes maior','4 vezes maior'],`V depende de r³: 2³ = 8.`,{h:'O raio está elevado ao cubo.'})]}]});
 
 /* --- cilindros --- */
 CT.push({id:'cl',ano:3,ic:'🛢️',nm:'Cilindros',tt:'Quanto cabe numa proveta ou num tambor?',
@@ -538,16 +539,16 @@ f:['V = π·r²·h','Lateral: Aₗ = 2π·r·h','Total: A = 2π·r(r + h)','Com 
 an:['Volume','Área lateral e total','Com número (π = 3)'],
 ctx:[{nm:'A proveta', in:'A proveta é um cilindro: o volume mede quanto líquido cabe.'},{nm:'O tambor de produto', in:'O tambor de produto tem raio e altura conhecidos.'},{nm:'O tubo de ensaio', in:'O tubo de ensaio é um cilindro longo.'},{nm:'O cilindro de gás', in:'O cilindro de gás tem raio e altura conhecidos.'},{nm:'O béquer', in:'O béquer é um cilindro.'}],
 gen:[()=>{const r=R(2,8),h=R(3,12);return[
-K(`Cilindro de raio ${r} cm e altura ${h} cm. Qual é o volume?`,pi(r*r*h)+' cm³',[pi(2*r*h)+' cm³',pi(r*h)+' cm³',pi(r*r)+' cm³'],`V = π·${r}²·${h} = ${pi(r*r*h)}.`,{h:'V = πr²h.'}),
-K(`Cilindro de raio ${r} cm e altura ${h} cm. Qual é a área da base?`,pi(r*r)+' cm²',[pi(2*r)+' cm²',pi(r*h)+' cm²',pi(r*r*h)+' cm²'],`πr² = ${pi(r*r)}.`,{h:'A base é um círculo.'}),
-K(`Cilindro de diâmetro ${2*r} cm e altura ${h} cm. Qual é o volume?`,pi(r*r*h)+' cm³',[pi(4*r*r*h)+' cm³',pi(2*r*h)+' cm³',pi(r*h)+' cm³'],`Raio = ${r}; V = ${pi(r*r*h)}.`,{h:'Raio é metade do diâmetro.'})]},
+K(`Uma proveta tem raio de ${r} cm e altura de ${h} cm. Qual é o volume?`,pi(r*r*h)+' cm³',[pi(2*r*h)+' cm³',pi(r*h)+' cm³',pi(r*r)+' cm³'],`V = π·${r}²·${h} = ${pi(r*r*h)}.`,{h:'V = πr²h.'}),
+K(`Uma proveta tem raio de ${r} cm e altura de ${h} cm. Qual é a área da base?`,pi(r*r)+' cm²',[pi(2*r)+' cm²',pi(r*h)+' cm²',pi(r*r*h)+' cm²'],`πr² = ${pi(r*r)}.`,{h:'A base é um círculo.'}),
+K(`Um tambor de produto tem diâmetro de ${2*r} cm e altura de ${h} cm. Qual é o volume?`,pi(r*r*h)+' cm³',[pi(4*r*r*h)+' cm³',pi(2*r*h)+' cm³',pi(r*h)+' cm³'],`Raio = ${r}; V = ${pi(r*r*h)}.`,{h:'Raio é metade do diâmetro.'})]},
 ()=>{const r=R(2,8),h=R(3,12);return[
-K(`Cilindro de raio ${r} cm e altura ${h} cm. Qual é a área lateral?`,pi(2*r*h)+' cm²',[pi(r*r*h)+' cm²',pi(r*h)+' cm²',pi(2*r*r)+' cm²'],`Aₗ = 2π·${r}·${h} = ${pi(2*r*h)}.`,{h:'Desenrolada, é um retângulo 2πr por h.'}),
-K(`Cilindro de raio ${r} cm e altura ${h} cm. Qual é a área total?`,pi(2*r*(r+h))+' cm²',[pi(2*r*h)+' cm²',pi(2*r*r)+' cm²',pi(r*(r+h))+' cm²'],`Lateral ${pi(2*r*h)} + 2 bases ${pi(2*r*r)} = ${pi(2*r*(r+h))}.`,{h:'Lateral + duas bases.'}),
+K(`Um tambor tem raio de ${r} cm e altura de ${h} cm. Qual é a área lateral do rótulo?`,pi(2*r*h)+' cm²',[pi(r*r*h)+' cm²',pi(r*h)+' cm²',pi(2*r*r)+' cm²'],`Aₗ = 2π·${r}·${h} = ${pi(2*r*h)}.`,{h:'Desenrolada, é um retângulo 2πr por h.'}),
+K(`Um tambor tem raio de ${r} cm e altura de ${h} cm. Qual é a área total da chapa?`,pi(2*r*(r+h))+' cm²',[pi(2*r*h)+' cm²',pi(2*r*r)+' cm²',pi(r*(r+h))+' cm²'],`Lateral ${pi(2*r*h)} + 2 bases ${pi(2*r*r)} = ${pi(2*r*(r+h))}.`,{h:'Lateral + duas bases.'}),
 K(`Qual é o comprimento do retângulo da superfície lateral desenrolada (raio ${r} cm)?`,pi(2*r)+' cm',[pi(r)+' cm',pi(r*r)+' cm',(2*r)+' cm'],`É o contorno da base: 2πr = ${pi(2*r)}.`,{h:'O comprimento é a circunferência da base.'})]},
 ()=>{const r=R(2,8),h=R(3,12);return[
-V(`Usando π = 3, qual é o volume de um cilindro de raio ${r} cm e altura ${h} cm?`,3*r*r*h,[6*r*h,3*r*h,3*r*r],`V = 3·${r}²·${h} = ${3*r*r*h} cm³.`,' cm³',{h:'V = π r² h com π = 3.'}),
-V(`Usando π = 3, qual é a área lateral de um cilindro de raio ${r} cm e altura ${h} cm?`,6*r*h,[3*r*r*h,3*r*h,6*r*r],`2·3·${r}·${h} = ${6*r*h} cm².`,' cm²',{h:'2πrh com π = 3.'}),
+V(`Usando π = 3, qual é o volume de uma proveta de raio ${r} cm e altura ${h} cm?`,3*r*r*h,[6*r*h,3*r*h,3*r*r],`V = 3·${r}²·${h} = ${3*r*r*h} cm³.`,' cm³',{h:'V = π r² h com π = 3.'}),
+V(`Usando π = 3, qual é a área lateral de um tambor de raio ${r} cm e altura ${h} cm?`,6*r*h,[3*r*r*h,3*r*h,6*r*r],`2·3·${r}·${h} = ${6*r*h} cm².`,' cm²',{h:'2πrh com π = 3.'}),
 K(`Se a altura de um cilindro dobra (o raio fica igual), o volume fica…`,'2 vezes maior',['4 vezes maior','8 vezes maior'],`V é proporcional à altura.`,{h:'V = πr²h: o h aparece uma vez.'})]}]});
 
 /* --- cones --- */
@@ -556,11 +557,11 @@ idea:'Cone de raio r, altura h e geratriz g (g² = r² + h²). Volume = ⅓πr²
 f:['g² = r² + h²','V = ⅓·π·r²·h','Aₗ = π·r·g','A = π·r·(r + g)'],
 an:['Volume','Geratriz','Áreas'],
 ctx:[{nm:'Funil de separação', in:'O funil de separação é um cone: o volume diz quanto cabe.'},{nm:'Cone de Imhoff', in:'O cone de Imhoff mede sedimentos: é um cone.'},{nm:'Pilha de sal', in:'A pilha de sal no pátio tem forma de cone.'},{nm:'Cone de sinalização', in:'O cone de sinalização do pátio.'},{nm:'Ponteira de pipeta', in:'A ponteira de pipeta é um cone.'}],
-gen:[()=>{const t=mix(PT).slice(0,3);return t.map(([r,h,g])=>K(`Cone de raio ${r} cm e altura ${h} cm. Qual é o volume?`,pi(r*r*h/3)+' cm³',[pi(r*r*h)+' cm³',pi(r*h/3)+' cm³',pi(r*r*g/3)+' cm³'].filter(x=>x!==pi(r*r*h/3)+' cm³'),`V = ⅓·π·${r}²·${h} = ${pi(r*r*h/3)}.`,{h:'V = ⅓πr²h.'}))},
-()=>{const t=mix(PT).slice(0,3);return t.map(([r,h,g])=>V(`Cone de raio ${r} cm e altura ${h} cm. Qual é a geratriz?`,g,[r+h,g+1,g-1],`g² = ${r}² + ${h}² = ${g*g}; g = ${g} cm.`,' cm',{h:'g² = r² + h².'}))},
+gen:[()=>{const t=mix(PT).slice(0,3);return t.map(([r,h,g])=>K(`Um funil cônico tem raio de ${r} cm e altura de ${h} cm. Qual é o volume?`,pi(r*r*h/3)+' cm³',[pi(r*r*h)+' cm³',pi(r*h/3)+' cm³',pi(r*r*g/3)+' cm³'].filter(x=>x!==pi(r*r*h/3)+' cm³'),`V = ⅓·π·${r}²·${h} = ${pi(r*r*h/3)}.`,{h:'V = ⅓πr²h.'}))},
+()=>{const t=mix(PT).slice(0,3);return t.map(([r,h,g])=>V(`Um funil cônico tem raio de ${r} cm e altura de ${h} cm. Qual é a geratriz (a parede inclinada)?`,g,[r+h,g+1,g-1],`g² = ${r}² + ${h}² = ${g*g}; g = ${g} cm.`,' cm',{h:'g² = r² + h².'}))},
 ()=>{const t=mix(PT).slice(0,3);const[a,b,c]=t;return[
-K(`Cone de raio ${a[0]} cm e geratriz ${a[2]} cm. Qual é a área lateral?`,pi(a[0]*a[2])+' cm²',[pi(a[0]*a[1])+' cm²',pi(a[0]*a[0])+' cm²',pi(a[0]*(a[0]+a[2]))+' cm²'],`Aₗ = π·r·g = π·${a[0]}·${a[2]} = ${pi(a[0]*a[2])}.`,{h:'Aₗ = π r g.'}),
-K(`Cone de raio ${b[0]} cm e geratriz ${b[2]} cm. Qual é a área total?`,pi(b[0]*(b[0]+b[2]))+' cm²',[pi(b[0]*b[2])+' cm²',pi(b[0]*b[0])+' cm²',pi(b[0]*(b[0]+b[1]))+' cm²'],`π·r·(r + g) = ${pi(b[0]*(b[0]+b[2]))}.`,{h:'Lateral + base.'}),
+K(`Um funil cônico tem raio de ${a[0]} cm e geratriz de ${a[2]} cm. Qual é a área lateral?`,pi(a[0]*a[2])+' cm²',[pi(a[0]*a[1])+' cm²',pi(a[0]*a[0])+' cm²',pi(a[0]*(a[0]+a[2]))+' cm²'],`Aₗ = π·r·g = π·${a[0]}·${a[2]} = ${pi(a[0]*a[2])}.`,{h:'Aₗ = π r g.'}),
+K(`Um cone de Imhoff tem raio de ${b[0]} cm e geratriz de ${b[2]} cm. Qual é a área total?`,pi(b[0]*(b[0]+b[2]))+' cm²',[pi(b[0]*b[2])+' cm²',pi(b[0]*b[0])+' cm²',pi(b[0]*(b[0]+b[1]))+' cm²'],`π·r·(r + g) = ${pi(b[0]*(b[0]+b[2]))}.`,{h:'Lateral + base.'}),
 K(`Um cone tem a mesma base e a mesma altura que um cilindro. Quantos cones enchem o cilindro?`,'3',['2','4'],`V cone = ⅓ V cilindro.`,{h:'V cone = ⅓πr²h.'})]}]});
 /* --- troncos --- */
 CT.push({id:'tc',ano:3,ic:'🔭',nm:'Troncos de pirâmide e de cone',tt:'Qual é o volume do balde de limpeza?',
@@ -569,12 +570,12 @@ f:['Tronco de pirâmide: V = h/3 · (B + √(B·b) + b)','Bases quadradas: V = h
 an:['Tronco de pirâmide','Tronco de cone','Semelhança'],
 ctx:[{nm:'Copo descartável', in:'O copo descartável é um tronco de cone.'},{nm:'Balde de limpeza', in:'O balde de limpeza do laboratório é um tronco de cone.'},{nm:'Funil sem ponta', in:'Um funil cortado: de cone, sobra um tronco.'},{nm:'Cuba de reação', in:'A cuba de reação tem forma de tronco de pirâmide.'},{nm:'Tanque tronco-cônico', in:'O tanque tronco-cônico do pátio.'}],
 gen:[()=>{const mk=()=>{const h=3*R(1,4),L=R(4,10),l=R(1,L-1);return[h,L,l,h*(L*L+L*l+l*l)/3]};const[a,b,c]=[mk(),mk(),mk()];return[
-V(`Tronco de pirâmide de bases quadradas de lados ${a[1]} cm e ${a[2]} cm e altura ${a[0]} cm. Qual é o volume?`,a[3],[a[0]*(a[1]*a[1]+a[2]*a[2])/3,a[0]*(a[1]+a[2])/3,a[3]+a[0]],`V = ${a[0]}/3·(${a[1]}² + ${a[1]}·${a[2]} + ${a[2]}²) = ${a[3]} cm³.`,' cm³',{h:'V = h/3·(L² + L·l + l²).'}),
-V(`Tronco de pirâmide de bases quadradas de lados ${b[1]} cm e ${b[2]} cm e altura ${b[0]} cm. Qual é o volume?`,b[3],[b[0]*(b[1]*b[1]+b[2]*b[2])/3,b[0]*b[1]*b[1]/3,b[3]+b[0]],`V = ${b[0]}/3·(${b[1]*b[1]} + ${b[1]*b[2]} + ${b[2]*b[2]}) = ${b[3]}.`,' cm³',{h:'Some os três termos.'}),
+V(`Uma cuba de reação tem forma de tronco de pirâmide, com bases quadradas de lados ${a[1]} cm e ${a[2]} cm e altura ${a[0]} cm. Qual é o volume?`,a[3],[a[0]*(a[1]*a[1]+a[2]*a[2])/3,a[0]*(a[1]+a[2])/3,a[3]+a[0]],`V = ${a[0]}/3·(${a[1]}² + ${a[1]}·${a[2]} + ${a[2]}²) = ${a[3]} cm³.`,' cm³',{h:'V = h/3·(L² + L·l + l²).'}),
+V(`Uma cuba de reação em tronco de pirâmide tem bases quadradas de lados ${b[1]} cm e ${b[2]} cm e altura ${b[0]} cm. Qual é o volume?`,b[3],[b[0]*(b[1]*b[1]+b[2]*b[2])/3,b[0]*b[1]*b[1]/3,b[3]+b[0]],`V = ${b[0]}/3·(${b[1]*b[1]} + ${b[1]*b[2]} + ${b[2]*b[2]}) = ${b[3]}.`,' cm³',{h:'Some os três termos.'}),
 V(`Um tronco de pirâmide com bases de lados ${c[1]} e ${c[2]} cm tem volume ${c[3]} cm³. Qual é a altura?`,c[0],[c[3]/(c[1]*c[1]),c[0]+3,c[0]*3],`h = 3V/(L² + L·l + l²) = ${3*c[3]}/${c[1]*c[1]+c[1]*c[2]+c[2]*c[2]} = ${c[0]}.`,' cm',{h:'Isole h na fórmula.'})]},
 ()=>{const mk=()=>{const h=3*R(1,4),Rr=R(4,9),r=R(1,Rr-1);return[h,Rr,r,h/3*(Rr*Rr+Rr*r+r*r)]};const[a,b,c]=[mk(),mk(),mk()];return[
-K(`Tronco de cone com raios ${a[1]} cm e ${a[2]} cm e altura ${a[0]} cm. Qual é o volume?`,pi(a[3])+' cm³',[pi(a[0]*(a[1]*a[1]+a[2]*a[2])/3)+' cm³',pi(a[0]*a[1]*a[1]/3)+' cm³',pi(a[3]+a[0])+' cm³'],`V = π·${a[0]}/3·(${a[1]*a[1]} + ${a[1]*a[2]} + ${a[2]*a[2]}) = ${pi(a[3])}.`,{h:'V = πh/3·(R² + Rr + r²).'}),
-K(`Tronco de cone com raios ${b[1]} cm e ${b[2]} cm e altura ${b[0]} cm. Qual é o volume?`,pi(b[3])+' cm³',[pi(b[0]*(b[1]*b[1]+b[2]*b[2])/3)+' cm³',pi(b[0]*b[1]*b[1]/3)+' cm³',pi(b[3]+b[0])+' cm³'],`V = ${pi(b[3])}.`,{h:'Some os três termos.'}),
+K(`Um balde de limpeza em tronco de cone tem raios de ${a[1]} cm e ${a[2]} cm e altura de ${a[0]} cm. Qual é o volume?`,pi(a[3])+' cm³',[pi(a[0]*(a[1]*a[1]+a[2]*a[2])/3)+' cm³',pi(a[0]*a[1]*a[1]/3)+' cm³',pi(a[3]+a[0])+' cm³'],`V = π·${a[0]}/3·(${a[1]*a[1]} + ${a[1]*a[2]} + ${a[2]*a[2]}) = ${pi(a[3])}.`,{h:'V = πh/3·(R² + Rr + r²).'}),
+K(`Um copo descartável em tronco de cone tem raios de ${b[1]} cm e ${b[2]} cm e altura de ${b[0]} cm. Qual é o volume?`,pi(b[3])+' cm³',[pi(b[0]*(b[1]*b[1]+b[2]*b[2])/3)+' cm³',pi(b[0]*b[1]*b[1]/3)+' cm³',pi(b[3]+b[0])+' cm³'],`V = ${pi(b[3])}.`,{h:'Some os três termos.'}),
 V(`Usando π = 3, o volume do tronco de cone de raios ${c[1]} cm e ${c[2]} cm e altura ${c[0]} cm vale quanto?`,3*c[3],[c[3],3*c[0]*(c[1]*c[1]+c[2]*c[2])/3,3*c[3]+c[0]],`3·${c[3]} = ${3*c[3]} cm³.`,' cm³',{h:'Troque π por 3.'})]},
 ()=>{const k=pick([2,3]),m=R(2,6),V0=m*k**3;return[
 V(`Uma pirâmide de volume ${V0} cm³ é cortada por um plano paralelo à base, de modo que a pirâmide pequena do topo tem 1/${k} da altura total. Qual é o volume da pirâmide pequena do topo?`,m,[V0/k,V0/(k*k),V0-m],`Razão de alturas 1/${k} ⇒ razão de volumes 1/${k**3}. ${V0}/${k**3} = ${m}.`,' cm³',{h:'Volumes ficam na razão do cubo.'}),
@@ -588,13 +589,13 @@ f:['Esfera inscrita no cubo: r = a/2','Esfera circunscrita ao cubo: R = a√3/2'
 an:['Esfera e cubo','Cilindro no cubo','O que sobra'],
 ctx:[{nm:'Bola na caixa', in:'Uma bola de vidro cabe justa numa caixa cúbica de embalagem.'},{nm:'Lata no cubo', in:'Uma lata cilíndrica cabe justa dentro da caixa cúbica.'},{nm:'Frasco esférico', in:'O balão de vidro vem numa caixa cúbica.'},{nm:'Esfera no cubo', in:'A esfera de aço cabe dentro do cubo de espuma.'},{nm:'Caixa que envolve', in:'A caixa de transporte envolve o frasco inteiro.'}],
 gen:[()=>{const k=R(2,8);return[
-K(`Cubo de aresta ${2*k} cm. Qual é o raio da esfera inscrita (que toca o meio das faces)?`,k+' cm',[rd(k,3)+' cm',(2*k)+' cm',rd(k,2)+' cm'],`r = a/2 = ${k}.`,{h:'O diâmetro é igual à aresta.'}),
-K(`Cubo de aresta ${2*k} cm. Qual é o raio da esfera circunscrita (que passa pelos vértices)?`,rd(k,3)+' cm',[k+' cm',rd(2*k,3)+' cm',rd(k,2)+' cm'],`R = a√3/2 = ${2*k}·√3/2 = ${rd(k,3)}.`,{h:'O diâmetro é a diagonal do cubo.'}),
+K(`Um balão esférico cabe justo numa caixa cúbica de aresta ${2*k} cm. Qual é o raio do balão (esfera inscrita, que toca o meio das faces)?`,k+' cm',[rd(k,3)+' cm',(2*k)+' cm',rd(k,2)+' cm'],`r = a/2 = ${k}.`,{h:'O diâmetro é igual à aresta.'}),
+K(`Uma esfera de aço passa pelos vértices de um cubo de espuma de aresta ${2*k} cm. Qual é o raio da esfera (circunscrita)?`,rd(k,3)+' cm',[k+' cm',rd(2*k,3)+' cm',rd(k,2)+' cm'],`R = a√3/2 = ${2*k}·√3/2 = ${rd(k,3)}.`,{h:'O diâmetro é a diagonal do cubo.'}),
 K(`Cubo de aresta ${2*k} cm. Qual é a diagonal do cubo?`,rd(2*k,3)+' cm',[rd(k,3)+' cm',rd(2*k,2)+' cm',(2*k)+' cm'],`d = a√3 = ${rd(2*k,3)}.`,{h:'d = a√3.'})]},
 ()=>{const k=R(2,8);return[
-K(`Cilindro inscrito num cubo de aresta ${2*k} cm. Qual é o raio da base do cilindro?`,k+' cm',[(2*k)+' cm',rd(k,2)+' cm',rd(k,3)+' cm'],`O diâmetro da base é igual à aresta: r = ${k}.`,{h:'O cilindro toca as quatro laterais.'}),
-K(`Cilindro inscrito num cubo de aresta ${2*k} cm. Qual é a altura do cilindro?`,(2*k)+' cm',[k+' cm',rd(2*k,2)+' cm',(4*k)+' cm'],`A altura é igual à aresta.`,{h:'O cilindro vai do chão ao teto do cubo.'}),
-K(`Cilindro inscrito num cubo de aresta ${2*k} cm. Qual é o volume do cilindro?`,pi(2*k**3)+' cm³',[pi(k**3)+' cm³',pi(4*k**3)+' cm³',pi(8*k**3)+' cm³'],`V = π·${k}²·${2*k} = ${pi(2*k**3)}.`,{h:'V = πr²h com r = k e h = 2k.'})]},
+K(`Uma lata cilíndrica cabe justa numa caixa cúbica de aresta ${2*k} cm. Qual é o raio da base da lata?`,k+' cm',[(2*k)+' cm',rd(k,2)+' cm',rd(k,3)+' cm'],`O diâmetro da base é igual à aresta: r = ${k}.`,{h:'O cilindro toca as quatro laterais.'}),
+K(`Uma lata cilíndrica cabe justa numa caixa cúbica de aresta ${2*k} cm. Qual é a altura da lata?`,(2*k)+' cm',[k+' cm',rd(2*k,2)+' cm',(4*k)+' cm'],`A altura é igual à aresta.`,{h:'O cilindro vai do chão ao teto do cubo.'}),
+K(`Uma lata cilíndrica cabe justa numa caixa cúbica de aresta ${2*k} cm. Qual é o volume da lata?`,pi(2*k**3)+' cm³',[pi(k**3)+' cm³',pi(4*k**3)+' cm³',pi(8*k**3)+' cm³'],`V = π·${k}²·${2*k} = ${pi(2*k**3)}.`,{h:'V = πr²h com r = k e h = 2k.'})]},
 ()=>{const k=pick([3,6]);return[
 K(`Que fração do volume do cubo é ocupada pela esfera inscrita?`,'π/6',['π/4','π/3'],`Esfera 4πk³/3 dividida pelo cubo 8k³ = π/6.`,{h:'Compare 4πr³/3 com (2r)³.'}),
 K(`Cubo de aresta ${2*k} cm com uma esfera inscrita. Quanto sobra de volume (cubo − esfera)?`,`${8*k**3} − ${pi(4*k**3/3)}`,[`${8*k**3} − ${pi(4*k**3)}`,`${8*k**3} + ${pi(4*k**3/3)}`,`${k**3} − ${pi(4*k**3/3)}`],`Cubo: ${8*k**3}. Esfera: 4π·${k}³/3 = ${pi(4*k**3/3)}.`,{h:'Subtraia os dois volumes.'}),
@@ -608,12 +609,12 @@ f:['d = √[(x₂−x₁)² + (y₂−y₁)²]','Ponto médio: ((x₁+x₂)/2 , 
 an:['Distância e ponto médio','A reta','Áreas e cortes'],
 ctx:[{nm:'Planta da fábrica', in:'Na planta, cada equipamento é um ponto (x, y). Quão longe está do operador?'},{nm:'Rota da tubulação', in:'A tubulação segue em linha reta entre dois pontos da planta.'},{nm:'Sensores no pátio', in:'Cada sensor é um ponto na planta do pátio.'},{nm:'Percurso do operador', in:'O operador vai em linha reta do ponto A ao ponto B.'},{nm:'Mapa de monitoramento', in:'No mapa de monitoramento, cada poço é um ponto.'}],
 gen:[()=>{const[dx,dy,d]=pick([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[12,5,13]]),x1=R(0,6),y1=R(0,6),k=R(2,6),a=R(1,5),b=R(1,5);return[
-V(`Distância entre A(${x1}, ${y1}) e B(${x1+dx}, ${y1+dy})?`,d,[dx+dy,d+1,d-1],`d = √(${dx}² + ${dy}²) = √${d*d} = ${d}.`,' m',{h:'Pitágoras com os catetos dx e dy.'}),
-K(`Distância entre A(${x1}, ${y1}) e B(${x1+k}, ${y1+k})?`,rd(k,2)+' m',[(2*k)+' m',rd(k,3)+' m',k+' m'],`d = √(${k}² + ${k}²) = √${2*k*k} = ${rd(k,2)}.`,{h:'dx e dy iguais: a diagonal do quadrado.'}),
-K(`Qual é o ponto médio entre A(${2*a}, ${2*b}) e B(${2*a+2*k}, ${2*b+4})?`,`(${2*a+k}, ${2*b+2})`,[`(${2*a+2*k}, ${2*b+4})`,`(${a+k}, ${b+2})`,`(${2*a+k+1}, ${2*b+2})`],`Média das coordenadas: x = (${2*a} + ${2*a+2*k})/2 = ${2*a+k}; y = ${2*b+2}.`,{h:'Média das abscissas e das ordenadas.'})]},
+V(`Na planta da fábrica, um tanque está em A(${x1}, ${y1}) e uma bomba em B(${x1+dx}, ${y1+dy}). Qual é a distância entre eles?`,d,[dx+dy,d+1,d-1],`d = √(${dx}² + ${dy}²) = √${d*d} = ${d}.`,' m',{h:'Pitágoras com os catetos dx e dy.'}),
+K(`Na planta, o reator está em A(${x1}, ${y1}) e o painel em B(${x1+k}, ${y1+k}). Qual é a distância?`,rd(k,2)+' m',[(2*k)+' m',rd(k,3)+' m',k+' m'],`d = √(${k}² + ${k}²) = √${2*k*k} = ${rd(k,2)}.`,{h:'dx e dy iguais: a diagonal do quadrado.'}),
+K(`Dois sensores estão em A(${2*a}, ${2*b}) e B(${2*a+2*k}, ${2*b+4}). Onde fica o ponto médio entre eles?`,`(${2*a+k}, ${2*b+2})`,[`(${2*a+2*k}, ${2*b+4})`,`(${a+k}, ${b+2})`,`(${2*a+k+1}, ${2*b+2})`],`Média das coordenadas: x = (${2*a} + ${2*a+2*k})/2 = ${2*a+k}; y = ${2*b+2}.`,{h:'Média das abscissas e das ordenadas.'})]},
 ()=>{const m=pick([-3,-2,-1,1,2,3]),n=R(-5,6),x1=R(0,3),x2=x1+R(1,4);const y1=m*x1+n,y2=m*x2+n;return[
-V(`A reta passa por (${x1}, ${y1}) e (${x2}, ${y2}). Qual é a inclinação m?`,m,[-m,(y2-y1),(x2-x1)],`m = (${y2} − ${y1})/(${x2} − ${x1}) = ${m}.`,'',{neg:1,h:'m = Δy/Δx.'}),
-K(`A reta passa por (${x1}, ${y1}) e (${x2}, ${y2}). Qual é a equação?`,eq(m,n),[eq(-m,n),eq(m,-n),eq(m,n+m)],`m = ${m}; n = ${y1} − ${m}·${x1} = ${n}.`,{h:'Ache m e depois n com um ponto.'}),
+V(`Uma tubulação passa pelos pontos (${x1}, ${y1}) e (${x2}, ${y2}). Qual é a inclinação m?`,m,[-m,(y2-y1),(x2-x1)],`m = (${y2} − ${y1})/(${x2} − ${x1}) = ${m}.`,'',{neg:1,h:'m = Δy/Δx.'}),
+K(`Uma tubulação passa pelos pontos (${x1}, ${y1}) e (${x2}, ${y2}). Qual é a equação da reta?`,eq(m,n),[eq(-m,n),eq(m,-n),eq(m,n+m)],`m = ${m}; n = ${y1} − ${m}·${x1} = ${n}.`,{h:'Ache m e depois n com um ponto.'}),
 V(`Na reta ${eq(m,n)}, onde ela corta o eixo y?`,n,[m,-n,m+n],`Em x = 0: y = ${n}.`,'',{neg:1,h:'Faça x = 0.'})]},
 ()=>{const dd=pick([5,10,13]),want=R(0,1),r1=R(2,dd-3),sm=want?dd+R(0,2):dd-R(1,2),r2=Math.max(1,sm-r1),m=pick([1,2,3]),k=R(1,4);const col=r1+r2>=dd;return[
 K(`Duas áreas de risco circulares têm raios ${r1} e ${r2} m, com centros a ${dd} m de distância. As áreas se sobrepõem?`,col?'Sim, se sobrepõem':'Não, não se sobrepõem',[col?'Não, não se sobrepõem':'Sim, se sobrepõem','Só se uma fonte de risco se mover'],`Se sobrepõem quando a distância é menor ou igual à soma dos raios: ${dd} ${col?'≤':'>'} ${r1+r2}.`,{h:'Compare a distância com r₁ + r₂.'}),
@@ -628,16 +629,16 @@ f:['(x − a)² + (y − b)² = r²','Dentro: (x−a)² + (y−b)² < r²','Sobr
 an:['Leia a equação','Escreva a equação','Dentro, sobre ou fora'],
 ctx:[{nm:'Zona de risco', in:'Um vazamento forma uma zona de risco circular; é preciso saber se o operador está dentro.'},{nm:'Alcance do sensor', in:'O sensor detecta gás num círculo ao redor dele.'},{nm:'Nuvem de gás', in:'A nuvem de gás se espalha em círculo ao redor da fonte.'},{nm:'Zona de isolamento', in:'A zona de isolamento é um círculo ao redor do tanque.'},{nm:'Placa de Petri', in:'Na imagem do microscópio, a placa de Petri é uma circunferência.'}],
 gen:[()=>{const nz=()=>pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);const t=()=>[nz(),nz(),R(2,9)];const[a,b,r]=t(),[c,d,s]=t();const eqs=(a,b,r)=>`${sq(a,'x')} + ${sq(b,'y')} = ${r*r}`;return[
-K(`${eqs(a,b,r)}. Qual é o centro?`,`(${a}, ${b})`,[`(${-a}, ${-b})`,`(${b}, ${a})`,`(${a}, ${-b})`],`Os sinais dentro dos parênteses são trocados: x − ${a} ⇒ ${a}.`,{h:'(x − a): o centro tem x = a.'}),
-V(`${eqs(c,d,s)}. Qual é o raio?`,s,[s*s,s+1,s*2],`r² = ${s*s} ⇒ r = ${s}.`,' m',{h:'O lado direito é r².'}),
-K(`${eqs(a,b,r)}. Qual é a área de risco (círculo)?`,pi(r*r),[pi(r),pi(2*r),pi(r*r*2)],`π·r² = π·${r*r}.`,{h:'A = πr².'})]},
+K(`A zona de isolamento do tanque é ${eqs(a,b,r)}. Qual é o centro?`,`(${a}, ${b})`,[`(${-a}, ${-b})`,`(${b}, ${a})`,`(${a}, ${-b})`],`Os sinais dentro dos parênteses são trocados: x − ${a} ⇒ ${a}.`,{h:'(x − a): o centro tem x = a.'}),
+V(`O alcance do sensor é ${eqs(c,d,s)}. Qual é o raio?`,s,[s*s,s+1,s*2],`r² = ${s*s} ⇒ r = ${s}.`,' m',{h:'O lado direito é r².'}),
+K(`A zona de risco é ${eqs(a,b,r)}. Qual é a área de risco (círculo)?`,pi(r*r),[pi(r),pi(2*r),pi(r*r*2)],`π·r² = π·${r*r}.`,{h:'A = πr².'})]},
 ()=>{const nz=()=>pick([-5,-4,-3,-2,-1,1,2,3,4,5,6]);const t=()=>[nz(),nz(),R(2,8)];const eqs=(a,b,r)=>`${sq(a,'x')} + ${sq(b,'y')} = ${r*r}`;const[a,b,r]=t(),[c,d,s]=t(),[e,f2,u]=t();return[
-K(`Centro (${a}, ${b}) e raio ${r}. Qual é a equação?`,eqs(a,b,r),[eqs(-a,-b,r),eqs(a,b,r*r).replace(/= \d+/,'= '+r),eqs(b,a,r)],`(x − ${a})² + (y − ${b})² = ${r}² = ${r*r}.`.replace('− -','+ '),{h:'Troque o sinal das coordenadas do centro e eleve r ao quadrado.'}),
-K(`Centro (${c}, ${d}) e raio ${s}. Qual é a equação?`,eqs(c,d,s),[eqs(-c,-d,s),eqs(c,d,s).replace(/= \d+/,'= '+s),eqs(d,c,s)],`r² = ${s*s}.`,{h:'O lado direito é r².'}),
-K(`Centro na origem e raio ${u}. Qual é a equação?`,`x² + y² = ${u*u}`,[`x² + y² = ${u}`,`x + y = ${u*u}`],`Com centro (0, 0): x² + y² = r².`,{h:'Sem deslocamento de centro.'})]},
+K(`A nuvem de gás tem centro (${a}, ${b}) e raio ${r}. Qual é a equação?`,eqs(a,b,r),[eqs(-a,-b,r),eqs(a,b,r*r).replace(/= \d+/,'= '+r),eqs(b,a,r)],`(x − ${a})² + (y − ${b})² = ${r}² = ${r*r}.`.replace('− -','+ '),{h:'Troque o sinal das coordenadas do centro e eleve r ao quadrado.'}),
+K(`O sensor tem centro (${c}, ${d}) e alcance ${s}. Qual é a equação?`,eqs(c,d,s),[eqs(-c,-d,s),eqs(c,d,s).replace(/= \d+/,'= '+s),eqs(d,c,s)],`r² = ${s*s}.`,{h:'O lado direito é r².'}),
+K(`A zona de segurança tem centro na origem e raio ${u}. Qual é a equação?`,`x² + y² = ${u*u}`,[`x² + y² = ${u}`,`x + y = ${u*u}`],`Com centro (0, 0): x² + y² = r².`,{h:'Sem deslocamento de centro.'})]},
 ()=>{const T=pick([[3,4,5],[6,8,10],[5,12,13]]),[dx,dy,r]=T,a=pick([-4,-3,-2,-1,1,2,3,4]),b=pick([-4,-3,-2,-1,1,2,3,4]);const f3=(x,y)=>(x-a)**2+(y-b)**2;
  const pts=mix([['sobre',a+dx,b+dy],['dentro',a+1,b],['fora',a+r+1,b+1]]);const lab=(s)=>s==='sobre'?'Sobre a circunferência':s==='dentro'?'Dentro do círculo':'Fora do círculo';
- const mk=([s,x,y])=>K(`Círculo ${sq(a,'x')} + ${sq(b,'y')} = ${r*r}. Onde está o operador (${x}, ${y})?`,lab(s),['Sobre a circunferência','Dentro do círculo','Fora do círculo'].filter(z=>z!==lab(s)),`(${x} − ${a})² + (${y} − ${b})² = ${f3(x,y)}; comparando com ${r*r}: ${s==='sobre'?'igual':s==='dentro'?'menor':'maior'}.`.replace(/− -/g,'+ '),{h:'Calcule (x−a)² + (y−b)² e compare com r².'});return pts.map(mk)}]});
+ const mk=([s,x,y])=>K(`A zona de risco do vazamento é ${sq(a,'x')} + ${sq(b,'y')} = ${r*r}. Onde está o operador (${x}, ${y})?`,lab(s),['Sobre a circunferência','Dentro do círculo','Fora do círculo'].filter(z=>z!==lab(s)),`(${x} − ${a})² + (${y} − ${b})² = ${f3(x,y)}; comparando com ${r*r}: ${s==='sobre'?'igual':s==='dentro'?'menor':'maior'}.`.replace(/− -/g,'+ '),{h:'Calcule (x−a)² + (y−b)² e compare com r².'});return pts.map(mk)}]});
 
 /* --- complexos --- */
 const mn=a=>a<0?'−'+(-a):String(a);
@@ -648,7 +649,7 @@ f:['i² = −1; i³ = −i; i⁴ = 1','(a+bi) + (c+di) = (a+c) + (b+d)i','(a+bi)
 an:['Soma, conjugado e módulo','Produto e potências de i','Iterando z² + c'],
 ctx:[{nm:'Corrente alternada', in:'Em circuitos de corrente alternada, tensão e corrente viram números complexos.'},{nm:'Sinal do instrumento', in:'Em processamento de sinais, cada frequência vira um complexo.'},{nm:'Imagem do microscópio', in:'Filtros de imagem do microscópio usam números complexos para girar e escalar.'},{nm:'Rotação de fase', in:'Multiplicar por i gira um ponto 90° no plano.'},{nm:'Plano complexo', in:'Cada número complexo é um ponto do plano: a é o x e b é o y.'}],
 gen:[()=>{const a=R(1,9),b=R(1,9),c=R(1,9),d=R(1,9),T=pick([[3,4,5],[6,8,10],[5,12,13]]);return[
-K(`z = ${cs(a,b)} e w = ${cs(c,d)}. Quanto vale z + w?`,cs(a+c,b+d),[cs(a+c,b-d),cs(a*c,b*d),cs(a+c,b+d+1)],`Some partes reais e partes imaginárias: ${cs(a+c,b+d)}.`,{h:'Real com real, imaginário com imaginário.'}),
+K(`Num circuito de corrente alternada, duas tensões são z = ${cs(a,b)} e w = ${cs(c,d)}. Quanto vale z + w?`,cs(a+c,b+d),[cs(a+c,b-d),cs(a*c,b*d),cs(a+c,b+d+1)],`Some partes reais e partes imaginárias: ${cs(a+c,b+d)}.`,{h:'Real com real, imaginário com imaginário.'}),
 K(`Qual é o conjugado de ${cs(a,b)}?`,cs(a,-b),[cs(-a,b),cs(-a,-b),cs(b,a)],`O conjugado troca o sinal da parte imaginária.`,{h:'Só muda o sinal da parte com i.'}),
 V(`Qual é o módulo de ${cs(T[0],T[1])}?`,T[2],[T[0]+T[1],T[2]+1,T[0]*T[1]],`|z| = √(${T[0]}² + ${T[1]}²) = √${T[2]**2} = ${T[2]}.`,'',{h:'Pitágoras com a e b.'})]},
 ()=>{const a=R(1,5),b=R(1,5),c=R(1,5),d=R(1,5),n=R(5,30);const ip=['1','i','−1','−i'][n%4];return[
@@ -669,7 +670,7 @@ f:['P(a) = valor numérico','P(0) = termo independente','P(1) = soma dos coefici
 an:['Valor numérico','Raízes','Resto e divisão'],
 ctx:[{nm:'Rendimento da reação', in:'O rendimento depende da temperatura por um polinômio.'},{nm:'Custo do processo', in:'O custo total é um polinômio na quantidade produzida.'},{nm:'Curva de calibração', in:'A curva de calibração do instrumento pode ser ajustada por um polinômio.'},{nm:'Equação balanceada', in:'Os coeficientes de uma equação química são números inteiros que se ajustam, como num polinômio.'},{nm:'Taxa de reação', in:'A taxa de reação pode ser aproximada por um polinômio na concentração.'}],
 gen:[()=>{const cf=[R(1,3),R(-4,4),R(-5,5),R(-6,6)],x=R(-2,3);return[
-V(`P(x) = ${pS(cf)}. Quanto vale P(${x})?`,pV(cf,x),[pV(cf,x)+cf[1],pV(cf,x)-cf[3],pV(cf,-x)],`Troque x por ${x} e calcule: P(${x}) = ${pV(cf,x)}.`,'',{neg:1,h:'Substitua x e efetue.'}),
+V(`A curva de calibração do instrumento é P(x) = ${pS(cf)}. Quanto vale P(${x})?`,pV(cf,x),[pV(cf,x)+cf[1],pV(cf,x)-cf[3],pV(cf,-x)],`Troque x por ${x} e calcule: P(${x}) = ${pV(cf,x)}.`,'',{neg:1,h:'Substitua x e efetue.'}),
 V(`P(x) = ${pS(cf)}. Quanto vale P(0)?`,cf[3],[cf[2],cf[0],-cf[3]],`P(0) é o termo independente: ${cf[3]}.`,'',{neg:1,h:'Com x = 0 só sobra o termo sem x.'}),
 V(`P(x) = ${pS(cf)}. Quanto vale P(1)?`,cf[0]+cf[1]+cf[2]+cf[3],[cf[0]*cf[1]*cf[2]*cf[3],cf[0]+cf[1]+cf[2],cf[3]],`P(1) é a soma dos coeficientes: ${cf[0]+cf[1]+cf[2]+cf[3]}.`,'',{neg:1,h:'1 elevado a qualquer expoente é 1.'})]},
 ()=>{const r=mix([1,2,3,-1,-2,-3,4]).slice(0,3);const cf=[1,-(r[0]+r[1]+r[2]),r[0]*r[1]+r[0]*r[2]+r[1]*r[2],-r[0]*r[1]*r[2]];const nr=[...new Set([r[0]+5,r[1]+7,-r[2]-9].filter(x=>!r.includes(x)))];return[
