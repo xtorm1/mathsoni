@@ -136,6 +136,162 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Ranking de Administração (resumo público por aluno). Ninguém apaga.
+    match /adm/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 26
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.cl is string
+        && request.resource.data.cl.size() <= 12
+        && request.resource.data.a is string
+        && request.resource.data.a.size() <= 20
+        && request.resource.data.p is number
+        && request.resource.data.p >= 0
+        && request.resource.data.p <= 1000000
+        && request.resource.data.t is number
+        && request.resource.data.t >= 0
+        && request.resource.data.t <= 1000000
+        && request.resource.data.yt is number
+        && request.resource.data.yt >= 0
+        && request.resource.data.ck is map
+        && request.resource.data.ck.size() <= 10;
+      allow delete: if false;
+    }
+
+    // Progresso de Administração guardado por apelido (para continuar em outro aparelho). Ninguém apaga.
+    match /admp/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 3
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.d is string
+        && request.resource.data.d.size() <= 200000
+        && request.resource.data.u is number;
+      allow delete: if false;
+    }
+
+    // Ranking de Química (resumo público por aluno). Ninguém apaga.
+    match /quim/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 26
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.cl is string
+        && request.resource.data.cl.size() <= 12
+        && request.resource.data.a is string
+        && request.resource.data.a.size() <= 20
+        && request.resource.data.p is number
+        && request.resource.data.p >= 0
+        && request.resource.data.p <= 1000000
+        && request.resource.data.t is number
+        && request.resource.data.t >= 0
+        && request.resource.data.t <= 1000000
+        && request.resource.data.yt is number
+        && request.resource.data.yt >= 0
+        && request.resource.data.ck is map
+        && request.resource.data.ck.size() <= 10;
+      allow delete: if false;
+    }
+
+    // Progresso de Química guardado por apelido (para continuar em outro aparelho). Ninguém apaga.
+    match /quimp/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 3
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.d is string
+        && request.resource.data.d.size() <= 200000
+        && request.resource.data.u is number;
+      allow delete: if false;
+    }
+
+    // Ranking de Alimentos (resumo público por aluno). Ninguém apaga.
+    match /alim/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 26
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.cl is string
+        && request.resource.data.cl.size() <= 12
+        && request.resource.data.a is string
+        && request.resource.data.a.size() <= 20
+        && request.resource.data.p is number
+        && request.resource.data.p >= 0
+        && request.resource.data.p <= 1000000
+        && request.resource.data.t is number
+        && request.resource.data.t >= 0
+        && request.resource.data.t <= 1000000
+        && request.resource.data.yt is number
+        && request.resource.data.yt >= 0
+        && request.resource.data.ck is map
+        && request.resource.data.ck.size() <= 10;
+      allow delete: if false;
+    }
+
+    // Progresso de Alimentos guardado por apelido (para continuar em outro aparelho). Ninguém apaga.
+    match /alimp/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 3
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.d is string
+        && request.resource.data.d.size() <= 200000
+        && request.resource.data.u is number;
+      allow delete: if false;
+    }
+
+    // Ranking de Edificações (resumo público por aluno). Ninguém apaga.
+    match /edif/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 26
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.cl is string
+        && request.resource.data.cl.size() <= 12
+        && request.resource.data.a is string
+        && request.resource.data.a.size() <= 20
+        && request.resource.data.p is number
+        && request.resource.data.p >= 0
+        && request.resource.data.p <= 1000000
+        && request.resource.data.t is number
+        && request.resource.data.t >= 0
+        && request.resource.data.t <= 1000000
+        && request.resource.data.yt is number
+        && request.resource.data.yt >= 0
+        && request.resource.data.ck is map
+        && request.resource.data.ck.size() <= 10;
+      allow delete: if false;
+    }
+
+    // Progresso de Edificações guardado por apelido (para continuar em outro aparelho). Ninguém apaga.
+    match /edifp/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 40
+        && request.resource.data.size() <= 3
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1
+        && request.resource.data.n.size() <= 20
+        && request.resource.data.d is string
+        && request.resource.data.d.size() <= 200000
+        && request.resource.data.u is number;
+      allow delete: if false;
+    }
+
     // Turmas, tarefas, mural/bloqueios/campeões, professores e medalhas de ajudante
     match /{col}/{id} {
       allow read: if col in ['classes','tasks','board','staff','kudos'];
