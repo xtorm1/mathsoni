@@ -421,7 +421,7 @@ V(`${s} Quantas sequências diferentes existem?`,T,[2*n,n*n,T+n],`2${sup(n)} = $
 V(`${s} Qual a chance, em %, de haver exatamente ${q} ${c.pk}?`,p,[Cq,Cq/T,100-p],`C(${n},${q}) ÷ ${T} × 100 = ${Cq} ÷ ${T} × 100 = ${f(p)}%.`,'%',{h:`Favoráveis: C(${n},${q}). Possíveis: ${T}.`}),
 V(`${s} Sabendo que ${c.fst}, qual a chance, em %, de haver exatamente ${q} ${c.pk} no total?`,cd,[p,Cb(n-1,q-1),cd+10],`Sobram ${n-1} ${c.un}: C(${n-1},${q-1}) ÷ ${2**(n-1)} × 100 = ${f(cd)}%.`,'%',{h:'O 1º já aconteceu: conte só as outras tentativas.'})]}]});
 /* --- 2º ano: matrizes, determinantes, sistemas lineares --- */
-const sb=n=>'₀₁₂₃₄₅₆₇₈₉'[n],plu=s=>/(r|ch|x)$/.test(s)?s+"es":s+"s";
+const sb=n=>'₀₁₂₃₄₅₆₇₈₉'[n],plu=s=>s.replace(/^(\S+)/,w=>/(r|ch|x)$/.test(w)?w+"es":w+"s");
 const mat=M=>`<span style="display:inline-grid;grid-template-columns:repeat(${M[0].length},auto);gap:2px 14px;padding:2px 10px;margin:2px 6px;border-left:3px solid currentColor;border-right:3px solid currentColor;border-radius:8px;vertical-align:middle;text-align:center;font-weight:800">${M.flat().map(x=>`<span>${typeof x==='number'?f(x):x}</span>`).join('')}</span>`;
 const rM=(n,m,a,b)=>Array.from({length:n},()=>Array.from({length:m},()=>R(a,b)));
 const det2=M=>M[0][0]*M[1][1]-M[0][1]*M[1][0];
@@ -481,14 +481,14 @@ ctx:[{nm:'Compra de periféricos',in:'O laboratório comprou periféricos e a no
 {nm:'Rede da escola',in:'A rede foi montada comprando equipamentos em pacotes. Cada nota diz o total pago; ache o preço de cada item.',it:['roteador','switch','cabo']},
 {nm:'Loja de games',in:'A loja de games vendeu acessórios em combos. Ache o preço de cada acessório pelos totais dos combos.',it:['headset','controle','mouse']},
 {nm:'Material do curso',in:'A coordenação comprou material para o curso de informática. Pelos totais, ache o preço de cada item.',it:['monitor','teclado','pendrive']}],
-gen:[(c)=>{const[A,B]=c.it,x=R(3,9),y=R(1,x-1),x2=R(2,9),y2=R(1,9),x3=R(2,9),y3=R(1,9);return[
-V(`1 ${A} e 1 ${B} custam juntos R$ ${x+y}. O preço de 1 ${A} excede o de 1 ${B} em R$ ${x-y}. Quanto custa 1 ${A}, em R$?`,x,[y,x+y,x-y],`x + y = ${x+y} e x − y = ${x-y}. Somando: 2x = ${2*x}, logo x = ${x}.`,'',{h:'Some as duas equações: o y some.'}),
-V(`1 ${A} e 1 ${B} custam R$ ${x2+y2}. 2 ${plu(A)} e 1 ${B} custam R$ ${2*x2+y2}. Quanto custa 1 ${A}, em R$?`,x2,[y2,2*x2+y2,x2+y2],`Subtraindo as compras: x = ${2*x2+y2} − ${x2+y2} = ${x2}.`,'',{h:'Tire uma compra da outra.'}),
-V(`1 ${A} e 1 ${B} custam R$ ${x3+y3}. 2 ${plu(A)} e 1 ${B} custam R$ ${2*x3+y3}. Quanto custa 1 ${B}, em R$?`,y3,[x3,2*x3+y3,x3+y3],`x = ${x3}. Então y = ${x3+y3} − ${x3} = ${y3}.`,'',{h:'Ache o primeiro preço e volte numa das compras.'})]},
-(c)=>{const[A,B,C]=c.it,x=R(1,6),y=R(1,6),z=R(1,6),S=x+y+z,T=x+y,U=y+z;return[
-V(`1 ${A}, 1 ${B} e 1 ${C} custam juntos R$ ${S}. 1 ${A} e 1 ${B} custam R$ ${T}. 1 ${B} e 1 ${C} custam R$ ${U}. Quanto custa 1 ${C}, em R$?`,z,[x,y,S-U],`z = ${S} − ${T} = ${z}.`,'',{h:'Tire do total o par que não inclui esse item.'}),
-V(`1 ${A}, 1 ${B} e 1 ${C} custam juntos R$ ${S}. 1 ${A} e 1 ${B} custam R$ ${T}. 1 ${B} e 1 ${C} custam R$ ${U}. Quanto custa 1 ${A}, em R$?`,x,[y,z,S-T],`x = ${S} − ${U} = ${x}.`,'',{h:'Tire do total o par que não inclui o item.'}),
-V(`1 ${A}, 1 ${B} e 1 ${C} custam juntos R$ ${S}. 1 ${A} e 1 ${B} custam R$ ${T}. 1 ${B} e 1 ${C} custam R$ ${U}. Quanto custa 1 ${B}, em R$?`,y,[x,z,T+U],`Com x = ${x} e z = ${z}: y = ${S} − ${x} − ${z} = ${y}.`,'',{h:'Ache dois preços e use o total.'})]},
+gen:[(c)=>{const[A,B]=c.it,vb=c.vb||'custam',vs=c.vs||'custa',pr=c.pr===undefined?'R$ ':c.pr,sf=c.sf||'',un=c.un||'R$',v=n=>pr+n+sf,x=R(3,9),y=R(1,x-1),x2=R(2,9),y2=R(1,9),x3=R(2,9),y3=R(1,9);return[
+V(`1 ${A} e 1 ${B} ${vb} juntos ${v(x+y)}. 1 ${A} ${vs} ${v(x-y)} a mais que 1 ${B}. Quanto ${vs} 1 ${A}, em ${un}?`,x,[y,x+y,x-y],`x + y = ${x+y} e x − y = ${x-y}. Somando: 2x = ${2*x}, logo x = ${x}.`,'',{h:'Some as duas equações: o y some.'}),
+V(`1 ${A} e 1 ${B} ${vb} ${v(x2+y2)}. 2 ${plu(A)} e 1 ${B} ${vb} ${v(2*x2+y2)}. Quanto ${vs} 1 ${A}, em ${un}?`,x2,[y2,2*x2+y2,x2+y2],`Subtraindo as compras: x = ${2*x2+y2} − ${x2+y2} = ${x2}.`,'',{h:'Tire uma compra da outra.'}),
+V(`1 ${A} e 1 ${B} ${vb} ${v(x3+y3)}. 2 ${plu(A)} e 1 ${B} ${vb} ${v(2*x3+y3)}. Quanto ${vs} 1 ${B}, em ${un}?`,y3,[x3,2*x3+y3,x3+y3],`x = ${x3}. Então y = ${x3+y3} − ${x3} = ${y3}.`,'',{h:'Ache o primeiro valor e volte numa das compras.'})]},
+(c)=>{const[A,B,C]=c.it,vb=c.vb||'custam',vs=c.vs||'custa',pr=c.pr===undefined?'R$ ':c.pr,sf=c.sf||'',un=c.un||'R$',v=n=>pr+n+sf,x=R(1,6),y=R(1,6),z=R(1,6),S=x+y+z,T=x+y,U=y+z,hd=`1 ${A}, 1 ${B} e 1 ${C} ${vb} juntos ${v(S)}. 1 ${A} e 1 ${B} ${vb} ${v(T)}. 1 ${B} e 1 ${C} ${vb} ${v(U)}.`;return[
+V(`${hd} Quanto ${vs} 1 ${C}, em ${un}?`,z,[x,y,S-U],`z = ${S} − ${T} = ${z}.`,'',{h:'Tire do total o par que não inclui esse item.'}),
+V(`${hd} Quanto ${vs} 1 ${A}, em ${un}?`,x,[y,z,S-T],`x = ${S} − ${U} = ${x}.`,'',{h:'Tire do total o par que não inclui o item.'}),
+V(`${hd} Quanto ${vs} 1 ${B}, em ${un}?`,y,[x,z,T+U],`Com x = ${x} e z = ${z}: y = ${S} − ${x} − ${z} = ${y}.`,'',{h:'Ache dois valores e use o total.'})]},
 (c)=>{const g=()=>{let a,b,cc,d,x,y;do{a=R(1,5);b=R(1,5);cc=R(1,5);d=R(1,5);x=R(1,6);y=R(1,6)}while(a*d-b*cc===0);return{a,b,cc,d,x,y,e:a*x+b*y,f:cc*x+d*y}};const s1=g(),s2=g(),s3=g(),m=R(2,5),n=R(2,5),s=R(1,6),Dx=s3.e*s3.d-s3.b*s3.f,D3=s3.a*s3.d-s3.b*s3.cc;return[
 V(`No sistema ${eq2(s1.a,s1.b,s1.e,'x','y')}; ${eq2(s1.cc,s1.d,s1.f,'x','y')}, qual é o determinante D dos coeficientes?`,s1.a*s1.d-s1.b*s1.cc,[s1.a*s1.d+s1.b*s1.cc,s1.a+s1.d,s1.b*s1.cc-s1.a*s1.d],`D = ${s1.a}·${s1.d} − ${s1.b}·${s1.cc} = ${f(s1.a*s1.d-s1.b*s1.cc)}.`,'',{neg:true,h:'D = ad − bc, só com os coeficientes de x e y.'}),
 V(`O sistema x + ${m}y = ${s}; ${n}x + ky = ${n*s} tem infinitas soluções quando D = 0. Qual é o valor de k?`,m*n,[m+n,n*s,m*n+1],`D = 1·k − ${m}·${n} = 0 ⇒ k = ${m*n}.`,'',{h:'Iguale k − m·n a zero.'}),
