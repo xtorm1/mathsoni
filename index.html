@@ -2338,7 +2338,21 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');cle
 function setBests(){const b=n=>(ME.mods[n]&&ME.mods[n].best)||0;best=b(1);best2=b(2);best3=b(3);best4=b(4);best5=b(5);best6=b(6);best7=b(7);best8=b(8);best9=b(9);best10=b(10);best11=b(11);for(let n=12;n<=20;n++)BEST[n]=b(n)}
 const normCls=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
 var clsSel='',editCl=false;
-function loginClick(){const v=$('nm').value.trim();if(!v){$('lmsg').textContent='Digite um nome para entrar.';return}const id=slug(v.replace(/\s+/g,' ').trim().slice(0,16)),staff=id==='soni'||!!STAFF[id],c=normCls($('cl').value);if(!staff&&(!c||!allCls().includes(c))){$('lmsg').textContent=allCls().length?'Escolha a sua turma para entrar.':'Ainda não há turmas. Peça ao professor para criar.';return}$('lmsg').textContent='';doLogin(v,staff?'':$('cl').value,selAv)}
+const BN={
+S:['caralho','caraio','boceta','porra','merda','buceta','bucet','xoxota','xereca','piroca','punheta','siririca','cuzinh','cuzao','cuzud','arrombad','fodase','fodasse','filhodaputa','filhadaputa','fidaputa','tomanocu','vaitomar','estupr','pedofil','nazist','hitler','boiola','fucc','asshole','motherfuc','putaria','putinha','putona','cabaco','bostinha','vagabund','prostitut','retardad','mongoloi','cacete','caceta','safad','desgrac','trepar','trepad','chupa','mamada','pornog','porno','xvideos'],
+P:['puta','puto','viado','viadinho','vadia','bosta','foda','fode','fudi','idiota','imbecil','otario','babaca','cretino','sexo','gostosa','gostoso','rabud','tesao','tesud','nude','bitch','pussy','fuc','nigg','slut','whore','shit','suicid','cuzao','cuzin','sapatao','pirocud','piranha'],
+T:['cu','pau','rola','ppk','fdp','tnc','vsf','vtnc','pqp','krl','crl','bct','mongol','dick','cock','cunt','sex','nazi','tarado','tarada','bixa','bicha','paudur','paudu','xota']};
+const nz=w=>w.replace(/k/g,'c');for(const g of['S','P','T'])BN[g]=BN[g].map(nz);
+function badNm(raw){
+ let s=String(raw||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ s=s.replace(/[@4]/g,'a').replace(/3/g,'e').replace(/[1!|]/g,'i').replace(/0/g,'o').replace(/[5$]/g,'s').replace(/7/g,'t').replace(/k/g,'c').replace(/ph/g,'f');
+ const col=t=>t.replace(/(.)\1+/g,'$1');let tk=s.split(/[^a-z]+/).filter(Boolean);
+ if(tk.length>1&&tk.every(t=>t.length===1))tk=[tk.join('')];
+ const all=s.replace(/[^a-z]/g,''),ca=col(all);
+ for(const w of BN.S){if(all.includes(w))return true;const cw=col(w);if(cw.length>=6&&ca.includes(cw))return true}
+ for(const t of tk){const ct=col(t);for(const w of BN.P){if(t.startsWith(w)||ct.startsWith(col(w)))return true}for(const w of BN.T){if(t===w||ct===col(w))return true}}
+ return false}
+function loginClick(){const v=$('nm').value.trim();if(!v){$('lmsg').textContent='Digite um nome para entrar.';return}const id=slug(v.replace(/\s+/g,' ').trim().slice(0,16)),staff=id==='soni'||!!STAFF[id],c=normCls($('cl').value);if(!staff&&badNm(v)){$('lmsg').textContent='Esse apelido não pode ser usado. Escolha outro nome.';return}if(!staff&&(!c||!allCls().includes(c))){$('lmsg').textContent=allCls().length?'Escolha a sua turma para entrar.':'Ainda não há turmas. Peça ao professor para criar.';return}$('lmsg').textContent='';doLogin(v,staff?'':$('cl').value,selAv)}
 $('nm').addEventListener('keydown',e=>{if(e.key=='Enter')loginClick()});
 async function saveMe(){if(!ME)return;if(isBlk(ME.id)&&!isTch())return;const all=localAll();all[ME.id]=ME;lsSet('ms_players',JSON.stringify(all));PLAYERS[ME.id]=ME;if(DB){try{await DB.doc('players/'+ME.id).set(docOf(ME));ME.pend=false}catch(e){ME.pend=true}}else ME.pend=true}
 const PINH=1897705733,pinHash=v=>{let h=5381;for(const ch of 'ms|'+v)h=(h*33^ch.charCodeAt(0))>>>0;return h};let pinOkMem=false,pinFail=0,pinLock=0;
@@ -3354,7 +3368,7 @@ function close(){syncNow();$('fi').style.display='none';try{VOZ.refresh()}catch(
 window.FI={sync:syncNow,act:actIntro,launch,gameEnd,back,_G:G,_cur:()=>G1&&G1.qs[G1.i],open,close,tab,rkMd,home:()=>home(),who:()=>{try{speechSynthesis.cancel()}catch(e){}who()},mod:levels,start,ans:answer,quit,
  say:()=>{if(G1)spk(qSpeak(G1.qs[G1.i]))},toggleVoice:()=>{VOZ.set(!VOZ.on());voiceOn=VOZ.on();if(!voiceOn)try{speechSynthesis.cancel()}catch(e){}if(scr=='home')home();else if(scr=='lv')levels(cur);else if(scr=='rk')rank();else if(scr=='ac')achs();else if(scr=='play'){const q=G1&&G1.qs[G1.i];const t=document.querySelector('#fi .top .ear');if(t)t.textContent=voiceOn?'🔊 Voz ligada':'🔇 Voz'}},
  pickP:id=>{P=loadP(id);if(P){ls.set(KP+'cur',id);home();pullP()}},claim:()=>{const o=window._fiOn;if(!o)return;window._fiOn=null;takeP(o);saveP();home()},av:a=>{window._fiAv=a;document.querySelectorAll('#fiAvs button').forEach(b=>b.classList.toggle('on',b.textContent==a))},
- create:async()=>{const nm=($('fiNm').value||'').replace(/\s+/g,' ').trim().slice(0,14);if(!nm){toast('Digite seu nome ou apelido');return}const id=slug(nm),ex=loadP(id),av=window._fiAv||'🐱';
+ create:async()=>{const nm=($('fiNm').value||'').replace(/\s+/g,' ').trim().slice(0,14);if(!nm){toast('Digite seu nome ou apelido');return}if(badNm(nm)){toast('Esse apelido não pode ser usado. Escolha outro nome.');return}const id=slug(nm),ex=loadP(id),av=window._fiAv||'🐱';
  const fresh=()=>{P={id,name:nm,av,lv:{},pts:0,ok:0,ok1:0,bs:0,days:[],ach:{}};saveP();home()};
  if(ex){P=ex;P.av=window._fiAv||P.av;saveP();home();pullP();return}
  const D=getDB();let on=null;if(D){try{const b=$('fiNm');if(b)b.disabled=true;const sn=await wtp(D.doc('efip/'+id).get(),4500);if(sn&&sn.exists)on=parseOn(sn.data())}catch(e){}}
