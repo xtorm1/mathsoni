@@ -1,0 +1,916 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Adm</title>
+<style>
+:root{color-scheme:light dark}
+html,body{margin:0}
+#app{--bg:light-dark(#fff,#0b1626);--ink:light-dark(#10223a,#eaf2ff);--mut:light-dark(#4a5f7a,#9fb6d4);--line:light-dark(#cbd8ea,#2a4263);--soft:light-dark(#e8f1fc,#13243d);--ac:light-dark(#0b5fa8,#6cc4ff);--on:light-dark(#fff,#0b1626);--hl:light-dark(#5b21b6,#6d28d9);--corn:#ffc928;--bad:light-dark(#a3260f,#ff9f87);
+min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+#app *{box-sizing:border-box;min-width:0}
+#app h1,#app h2,#app h3,#app p{margin:0;text-wrap:pretty}
+#app h1{font-weight:900;font-size:clamp(34px,8vw,50px);line-height:1.05}#app h2{font-weight:900;font-size:25px;line-height:1.15}#app h3{font-weight:900;font-size:18px;line-height:1.25}
+#app svg{display:block;width:100%}
+.w{max-width:760px;margin:auto;padding:20px 16px 48px;display:grid;gap:18px}.cn{padding-bottom:104px}
+.mut{color:var(--mut);font-size:15px}
+#app button{font:900 17px/1.2 Nunito,"Trebuchet MS",system-ui,sans-serif;min-height:48px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+#app button.go{background:var(--ac);border-color:var(--ac);color:var(--on)}
+#app button:disabled{opacity:.45;cursor:default}
+#app :focus-visible{outline:3px solid var(--corn);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{position:relative;overflow:hidden;color:#fff}.hero svg{height:clamp(260px,46vw,340px)}
+.hero>div{position:absolute;inset:0;max-width:760px;margin:auto;padding:22px 16px;text-shadow:0 2px 8px #0008}.hero p{font-weight:700;margin-top:6px;max-width:16em}
+.hy1{background:#0e5a86}.hy2{background:#065f46}.hy3{background:#5b1d9a}
+.nv{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.nv div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 10px}
+#app .nv button{flex-direction:column;gap:2px;font-size:14px;min-height:54px;padding:6px;border-color:transparent}#app .nv button[aria-current=page]{background:var(--soft);border-color:var(--ac);color:var(--ac)}.nv span{font-size:22px}
+.pf{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 12px;align-items:center}.pf>i{width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:32px}.pf .tr{font-size:22px;font-weight:900;white-space:nowrap}.pf .pb{grid-column:1/-1;display:grid;gap:4px}
+#app .tx{all:unset;cursor:pointer;color:var(--ac);font-weight:900;text-decoration:underline;text-underline-offset:3px;padding:8px 0;font-size:15px}
+.br{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.br i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:8px}#app .avs button{padding:0;font-size:27px;min-height:52px}#app .avs [aria-pressed=true]{border-color:var(--ac);border-width:4px;background:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#app .tabs button{padding:10px 4px}#app .tabs [aria-pressed=true]{background:var(--hl);border-color:var(--hl);color:#fff}
+.open{background:var(--hl);color:#fff;border-radius:20px;padding:20px;display:grid;gap:12px;justify-items:start}#app .open button{background:var(--corn);border-color:var(--corn);color:#2a1a00}
+#app .deg{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;align-items:center;width:100%;text-align:left;justify-content:stretch;padding:14px;margin-bottom:10px}
+.deg i{grid-row:span 2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;background:var(--soft);color:var(--ac)}.deg.ok i{background:var(--ac);color:var(--on)}.deg small{font-weight:500;font-size:15px;color:var(--mut)}
+#app .dsf:not(.ok){border-color:var(--ac);border-width:3px}.dsf:not(.ok) i{background:var(--corn)!important;color:#16261c!important}
+.scene{position:relative;overflow:hidden;color:#fff}.scene svg{height:200px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.top div{max-width:760px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px;font-weight:900}#app .top button{flex:none;padding:12px 13px}.top span:nth-child(2){flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top span:last-child{margin-left:auto;white-space:nowrap}
+.dots{display:flex;gap:6px}.dots i{height:8px;flex:1;border-radius:4px;background:var(--line)}.dots i.on{background:var(--ac)}
+.opts{display:grid;gap:10px}#app .opts button{justify-content:flex-start;text-align:left;font-weight:700}#app .opts button.ok{background:light-dark(#e6f5e4,#15301f);border-color:light-dark(#14603a,#7fd79a)}#app .opts button.no{opacity:.5;text-decoration:line-through}
+.msg{border-radius:14px;padding:14px 16px;background:var(--soft)}
+.fb{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border-radius:14px;padding:16px;border:2px solid var(--k);background:var(--kb);animation:fbin .25s ease-out}
+.fb>i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:18px;background:var(--k);color:var(--on)}.fb h3{color:var(--k);font-size:20px;line-height:34px}.fb p{margin-top:6px}
+.fb.ok{--k:light-dark(#14603a,#7fd79a);--kb:light-dark(#e6f5e4,#15301f)}.fb.no{--k:var(--bad);--kb:light-dark(#fdece7,#35190f)}
+@keyframes fbin{from{opacity:0;transform:translateY(6px)}}
+.ne{border-radius:14px;padding:16px;border:2px solid var(--ac);display:grid;gap:8px}
+.idea{border-radius:14px;padding:14px 16px;background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-weight:700;font-size:15px;text-align:center;margin:8px auto}td,th{border:1px solid var(--line);padding:8px 5px}th{background:var(--soft)}
+.fig{max-width:360px;margin:8px auto}
+dialog{border:0;padding:0;width:min(640px,100vw - 20px);max-height:88dvh;border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#0a1626b0}
+.dh{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px}.db{padding:16px;display:grid;gap:12px}
+.fl{font-family:ui-monospace,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px}
+.md{list-style:none;margin:10px 0 0;padding:0}.md li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.md li>i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:27px;background:var(--soft);filter:grayscale(1);opacity:.55}.md li.ok>i{filter:none;opacity:1;background:var(--corn)}.md span{display:block;color:var(--mut);font-size:15px}
+.ev{display:flex;gap:8px;align-items:end;margin:10px 0 6px}.ev div{flex:1;max-width:72px;display:grid;gap:4px;justify-items:center;font-size:14px}.ev i{width:100%;background:var(--ac);border-radius:6px 6px 0 0}
+.big{font-weight:900;font-size:clamp(46px,14vw,72px);line-height:1;color:var(--ac)}
+input[type=text]{font:900 22px Nunito,sans-serif;height:52px;width:100%;max-width:300px;padding:0 14px;border-radius:14px;border:2px solid var(--mut);background:var(--bg);color:var(--ink)}
+#app .rk{list-style:none;padding:0;margin:4px 0 0;display:block}.rk li{display:grid;grid-template-columns:36px 38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 8px;border-top:1px solid var(--line)}.rk .ps{text-align:center;font-size:22px}.rk i{font-style:normal;font-size:26px}.rk li.eu{background:var(--soft)}.rk span{display:block;color:var(--mut);font-size:14px}
+#app .ch{min-height:44px;padding:9px 14px;font-size:15px}#app .ch[aria-pressed=true]{background:var(--hl);border-color:var(--hl);color:#fff}
+#app .hero .vm{min-height:44px;padding:9px 14px;font-size:15px;margin-bottom:12px;background:#fff;color:#102;border-color:#fff;text-shadow:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main id="app"></main><script>
+/* ===== helpers ===== */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const f=n=>{n=Math.round(n*100)/100;let s=String(Math.abs(n)).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(n<0?'−':'')+s.join(',')};
+const rd=(k,n)=>n===1?String(k):(k===1?'√'+n:k+'√'+n);
+const pi=k=>k===1?'π':k+'π';
+const fr=(a,b)=>{const g=gcd(a,b);a/=g;b/=g;return b===1?String(a):a+'/'+b};
+const sup=n=>String(n).replace(/[0-9-]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789-'.indexOf(c)]);
+function K(t,r,w,why,x={}){r=String(r);let ws=[...new Set(w.map(String))].filter(v=>v!==r);if(ws.length<2){const m=/^(\d*)π(.*)$/.exec(r);if(m){const n=+(m[1]||1);for(const d of[n*2,n+2,n-2,n*3,n+4,Math.max(1,n-4)]){const v=(d===1?'':d)+'π'+m[2];if(d>0&&v!==r&&!ws.includes(v)&&ws.length<2)ws.push(v)}}}return{t,r,w:ws.slice(0,2),why,...x}}
+function V(t,r,c,why,u='',x={}){const s=[];for(const v of c)if(v!==r&&!s.includes(v)&&isFinite(v)&&(x.neg||v>=0))s.push(v);
+ for(const d of[1,-1,2,-2,10,-10,3,-3,5]){if(s.length>=2)break;const v=r+d;if(v!==r&&!s.includes(v)&&(x.neg||v>=0))s.push(v)}
+ return K(t,f(r)+u,s.slice(0,2).map(v=>f(v)+u),why,x)}
+/* diagrama de Venn */
+function venn(a,c,b,n,X,Y){return`<svg viewBox="0 0 320 170" class="fig"><rect x="2" y="2" width="316" height="166" rx="10" fill="#0f1b3a" stroke="#4b6bff"/><circle cx="125" cy="85" r="58" fill="#22d3ee" fill-opacity=".28" stroke="#22d3ee" stroke-width="3"/><circle cx="195" cy="85" r="58" fill="#facc15" fill-opacity=".25" stroke="#facc15" stroke-width="3"/><g font-size="20" font-weight="800" fill="#fff" text-anchor="middle"><text x="95" y="92">${a}</text><text x="160" y="92">${c}</text><text x="225" y="92">${b}</text><text x="296" y="30">${n}</text></g><g font-size="12" fill="#cfe0ff" text-anchor="middle"><text x="85" y="22">${X}</text><text x="235" y="22">${Y}</text><text x="285" y="48">fora</text></g></svg>`}
+/* tabela HTML */
+const tab=(h,rows)=>`<table class="tb"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+/* intervalos */
+const ivs=(lo,hi,lc,hc)=>(lc?'[':']')+lo+', '+hi+(hc?']':'[');
+/* plot: o aluno marca os pontos */
+const PLOT=(xs,ys,T,xl,yl,why,t)=>({t,r:'',w:[],why,plot:{xs,ys,T,xl,yl},html:tab([xl,...xs],[[yl,...xs.map(()=>'?')]])});
+const CT=[];
+/* ===== 1º ANO ===== */
+/* --- conjuntos --- */
+const cjP=()=>({a:R(3,15),b:R(3,15),c:R(2,10),n:R(2,8)});
+CT.push({id:'cj',ano:1,ic:'🧩',nm:'Conjuntos',tt:'Quem compra no balcão, quem compra online e quem compra nos dois?',
+idea:'Um diagrama separa quem está só em um grupo, nos dois ou em nenhum. Quem está nos dois não pode ser contado duas vezes. Na empresa, é assim que se cruzam listas de clientes, de fornecedores e de produtos.',
+f:['n(A ∪ B) = n(A) + n(B) − n(A ∩ B)','Só A = n(A) − n(A ∩ B)','Fora dos dois = Total − n(A ∪ B)'],
+an:['Leia o diagrama','Do total às partes','A fórmula da união'],
+ctx:[{nm:'Canais de venda',X:'balcão',Y:'online',u:'clientes',in:'A loja registrou quem comprou no balcão, quem comprou online, quem comprou nos dois canais e quem ainda não comprou.'},
+{nm:'Clientes e fornecedores',X:'cliente',Y:'fornecedor',u:'empresas',in:'O cadastro da empresa lista quem é cliente, quem é fornecedor, quem é os dois e quem só aparece no cadastro.'},
+{nm:'Formas de pagamento',X:'cartão',Y:'pix',u:'pagamentos',in:'O caixa anotou quem pagou com cartão, quem pagou com pix, quem usou os dois e quem pagou em dinheiro.'},
+{nm:'Produtos do estoque',X:'camisetas',Y:'bonés',u:'pedidos',in:'No pedido do mês, alguns lojistas pediram camisetas, outros bonés, outros os dois, e outros nenhum dos dois.'},
+{nm:'Pesquisa de satisfação',X:'preço',Y:'atendimento',u:'clientes',in:'Uma pesquisa perguntou quem elogiou o preço, quem elogiou o atendimento, quem elogiou os dois e quem não elogiou nenhum.'}],
+gen:[(c)=>{const{a,b,c:i,n}=cjP(),X=c.X,Y=c.Y,u=c.u,h=venn(a,i,b,n,X,Y);return[
+V(`Quantos ${u} têm ${X}?`,a+i,[a,a+i+b],`${X} inclui quem está só em ${X} e quem está nos dois: ${a} + ${i}.`,'',{html:h,h:'Quem está no meio também tem '+X+'.'}),
+V(`Quantos têm ${X} ou ${Y} (pelo menos um)?`,a+b+i,[a+b+2*i,a+b+i+n],`${a} + ${i} + ${b}. O meio entra só uma vez.`,'',{html:h,h:'Conte cada parte de dentro dos círculos uma única vez.'}),
+V(`Quantos têm só ${Y}?`,b,[b+i,i],`Só ${Y} é a parte do círculo que não encosta no outro: ${b}.`,'',{html:h})]},
+(c)=>{const{a,b,c:i,n}=cjP(),T=a+b+i+n,nx=a+i,ny=b+i,u=c.u,X=c.X,Y=c.Y;const s=`Total: ${T}. Têm ${X}: ${nx}. Têm ${Y}: ${ny}. Não têm nenhum: ${n}.`;return[
+V(`${s} Quantos têm os dois?`,i,[nx+ny-T,nx+ny,T-n],`Quem tem algum: ${T} − ${n} = ${T-n}. Somando as listas passa ${nx+ny-(T-n)} do total: é o meio.`,'',{h:'Primeiro ache quantos têm pelo menos um.'}),
+V(`${s} Quantos têm só ${X}?`,a,[nx,nx+i,ny],`${nx} − ${i} = ${a}.`,'',{h:'Do círculo de '+X+' tire quem também está em '+Y+'.'}),
+V(`${s} Quantos têm exatamente um dos dois?`,a+b,[a+b+i,nx+ny,T-n+i],`${a} + ${b} = ${a+b}. É a união menos o meio.`,'',{h:'Exatamente um: não vale quem tem os dois.'})]},
+(c)=>{const{a,b,c:i,n}=cjP(),nx=a+i,ny=b+i,U=a+b+i,T=U+n,X=c.X,Y=c.Y;return[
+V(`${nx} têm ${X}, ${ny} têm ${Y} e ${i} têm os dois. Quantos têm ${X} ou ${Y}?`,U,[nx+ny,nx+ny+i,nx],`n(A ∪ B) = ${nx} + ${ny} − ${i} = ${U}.`,'',{h:'Use n(A∪B) = n(A) + n(B) − n(A∩B).'}),
+V(`${nx} têm ${X}, ${ny} têm ${Y} e ${U} têm ${X} ou ${Y}. Quantos têm os dois?`,i,[nx+ny,U-nx,nx+ny+U],`${nx} + ${ny} − ${U} = ${i}.`,'',{h:'Isole n(A∩B) na fórmula da união.'}),
+V(`Total ${T}. ${U} têm ${X} ou ${Y}. Quantos não têm nenhum?`,n,[U,T+U,T-nx],`${T} − ${U} = ${n}.`,'',{h:'Total menos quem está nos círculos.'})]}]});
+
+/* --- conjuntos numéricos --- */
+const NU=[['7','ℕ','7 é natural: vem da contagem.'],['−4','ℤ','Tem sinal negativo e não é fração: é inteiro.'],['0,25','ℚ','0,25 = 1/4: decimal exato é racional.'],['1/3','ℚ','Uma fração de inteiros é racional.'],['√2','𝕀','√2 não vira fração: é irracional.'],['π','𝕀','π tem infinitas casas sem repetir: é irracional.'],['√16','ℕ','√16 = 4: é natural.'],['−√9','ℤ','−√9 = −3: é inteiro.'],['0,333…','ℚ','Dízima periódica é racional (1/3).'],['√3','𝕀','√3 não é raiz exata: irracional.'],['0','ℕ','0 conta como natural.'],['−1,5','ℚ','−1,5 = −3/2: racional.']];
+const NUS=['ℕ','ℤ','ℚ','𝕀'];
+const nuQ=(it,u)=>K(`Qual é o menor conjunto numérico que contém ${it[0]}?`,it[1],NUS.filter(x=>x!==it[1]).sort(()=>Math.random()-.5),it[2],{h:'Do menor para o maior: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Os irracionais ficam fora dos racionais.'});
+CT.push({id:'nu',ano:1,ic:'🔢',nm:'Conjuntos numéricos',tt:'Que tipo de número aparece em cada controle da empresa?',
+idea:'ℕ (contar), ℤ (com sinal), ℚ (frações e decimais que acabam ou repetem), 𝕀 (infinitas casas sem repetir). Juntos formam os reais ℝ. Na empresa: contagem de estoque é ℕ; saldo de caixa (pode ficar negativo) é ℤ; preço e taxa são ℚ; frações e dízimas escrevem o mesmo número de formas diferentes.',
+f:['ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ','𝕀 = ℝ − ℚ','Fração → decimal: divida o numerador pelo denominador','Decimal exato: denominador só com fatores 2 e 5','Dízima periódica: 1/3 = 0,333…'],
+an:['Classifique o número','Verdadeiro ou falso','Frações e decimais'],
+ctx:[{nm:'Contagem de estoque',in:'O estoque só guarda números naturais: caixas, peças, unidades. Vamos ver onde cada número se encaixa.'},{nm:'Saldo do caixa',in:'O caixa mostra saldo positivo e negativo. Que conjunto comporta cada valor?'},{nm:'Preços e taxas',in:'Preços e taxas usam decimais. Alguns decimais acabam; outros não.'},{nm:'Gráficos e relatórios',in:'Em relatórios aparecem raízes e π em medidas de embalagens e áreas. Quem é irracional?'},{nm:'Dados da planilha',in:'Na planilha, cada coluna guarda um tipo de número: contagem, saldo, preço, razão.'}],
+gen:[()=>mix(NU).slice(0,3).map(it=>nuQ(it)),
+()=>{const q=[];const A=[['Todo número natural é inteiro.','Verdadeira','Verdadeira','ℕ ⊂ ℤ.'],['√2 é um número racional.','Falsa','Verdadeira','√2 é irracional.'],['0,5 é um número racional.','Verdadeira','Falsa','0,5 = 1/2.'],['−3 é um número natural.','Falsa','Verdadeira','Naturais não têm sinal negativo.'],['π é um número irracional.','Verdadeira','Falsa','π é irracional.'],['Todo inteiro é racional.','Verdadeira','Falsa','Ex.: 5 = 5/1.'],['√25 é irracional.','Falsa','Verdadeira','√25 = 5.']];
+return mix(A).slice(0,3).map(([t,r,w,why])=>K(`Afirmação: “${t}”`,r,[r==='Verdadeira'?'Falsa':'Verdadeira','Falta informação para decidir'],why,{h:'Lembre da cadeia ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ.'}))},
+()=>{const d=pick([2,4,5,8,10,20,25]),n=R(1,d-1),dp=pick([3,6,7,9,11]),np=pick([1,2,4,5].filter(x=>x<dp)),dec=x=>f(x).replace('.','');
+const exato=n/d,fq=fr(n,d),w1=(n+1)/d;
+return[K(`Qual é a forma decimal de ${n}/${d}?`,f(exato),[f(d/n),f(exato*10),f(w1)],`${n} ÷ ${d} = ${f(exato)}.`,{h:'Divida o numerador pelo denominador.'}),
+K(`A fração ${np}/${dp} vira um decimal que…`,'repete sem parar (dízima periódica)',['termina logo (decimal exato)','nunca se repete (irracional)'],`O denominador ${dp} tem fatores além de 2 e 5: a divisão nunca termina, mas se repete.`,{h:'Denominador só com 2 e 5 dá decimal exato; senão, dízima.'}),
+K(`${f(exato)} escrito como fração irredutível é…`,fq.includes('/')?fq:fq+'/1',[`${n+1}/${d}`,`${d}/${n}`].map(x=>x),`${f(exato)} = ${n}/${d}${gcd(n,d)>1?', que simplifica para '+fq:''}.`,{h:'Escreva o decimal como fração de 10, 100… e simplifique.'})]}]});
+
+/* --- intervalos --- */
+const IVN=[['Idade do cliente',' anos',16,50],['Prazo de pagamento',' dias',5,120],['Desconto permitido',' %',5,60],['Estoque da loja',' unidades',20,200],['Jornada semanal',' horas',10,30]];
+const ivD=(lo,hi,lc,hc)=>`${lc?'de '+lo+', incluindo '+lo:'depois de '+lo+', sem incluir '+lo}, ${hc?'até '+hi+', incluindo '+hi:'até '+hi+', sem incluir '+hi}`;
+CT.push({id:'iv',ano:1,ic:'📏',nm:'Intervalos numéricos',tt:'A ponta da faixa vale ou não vale?',
+idea:'Colchete para dentro [ ] inclui a ponta; colchete para fora ] [ não inclui. É assim que se descrevem faixas: de 18 até 59 anos de idade, de 30 a 90 dias de prazo.',
+f:['[a, b] fechado nos dois lados','] a, b [ aberto nos dois lados','[a, b[ inclui a e não inclui b','Inteiros em [a, b]: b − a + 1'],
+an:['Leia o intervalo','Quantos números inteiros','União e interseção'],
+ctx:IVN.map(x=>({nm:x[0],u:x[1],lo:x[2],hi:x[3],in:'Na empresa, '+x[0].toLowerCase()+' costuma ter uma faixa permitida. Aqui, quem decide é a ponta: vale ou não vale?'})),
+gen:[(c)=>{const lo=R(c.lo,c.lo+20),hi=lo+R(10,40),k=R(0,3),lc=k%2===0,hc=k<2;const r=ivs(lo,hi,lc,hc);const ws=[ivs(lo,hi,!lc,hc),ivs(lo,hi,lc,!hc),ivs(lo,hi,!lc,!hc)];
+ const t=`Faixa válida: ${ivD(lo,hi,lc,hc)}${c.u}. Como se escreve?`;
+ const lo2=R(c.lo,c.lo+20),hi2=lo2+R(10,40),a=R(0,1)?lo2:hi2,inn=R(0,1);return[K(t,r,ws,'Colchete para dentro inclui a ponta; para fora, não inclui.',{h:'Cada ponta incluída leva colchete virado para dentro.'}),
+ K(`O valor ${lo}${c.u} pertence a ${ivs(lo,hi,lc,hc)}?`,lc?'Sim, pertence':'Não, não pertence',[lc?'Não, não pertence':'Sim, pertence','Só se for arredondado'],lc?'A ponta inferior é incluída.':'A ponta inferior não é incluída.',{h:'Veja o colchete do lado de '+lo+'.'}),
+ K(`O valor ${hi}${c.u} pertence a ${ivs(lo,hi,lc,hc)}?`,hc?'Sim, pertence':'Não, não pertence',[hc?'Não, não pertence':'Sim, pertence','Só se for arredondado'],hc?'A ponta superior é incluída.':'A ponta superior não é incluída.',{h:'Veja o colchete do lado de '+hi+'.'})]},
+(c)=>{const a=R(c.lo,c.lo+30),d=R(8,30),b=a+d;const qs=[[1,1,d+1],[1,0,d],[0,1,d],[0,0,d-1]];
+ return mix(qs).slice(0,3).map(([lc,hc,n])=>V(`Quantos números inteiros há em ${ivs(a,b,lc,hc)}?`,n,[b-a+1,b-a,b-a-1,b-a+2],`${lc&&hc?'Os dois extremos entram: '+b+' − '+a+' + 1':lc||hc?'Entra só uma ponta: '+b+' − '+a:'Nenhuma ponta entra: '+b+' − '+a+' − 1'} = ${n}.`,'',{h:'Conte as pontas que entram.'}))},
+(c)=>{const a=R(c.lo,c.lo+10),b=a+R(10,20),cc=a+R(4,b-a-3),dd=b+R(5,15),l1=R(0,1),h1=R(0,1),l2=R(0,1),h2=R(0,1);
+ const I1=ivs(a,b,l1,h1),I2=ivs(cc,dd,l2,h2);
+ const inter=ivs(cc,b,l2,h1),uni=ivs(a,dd,l1,h2);
+ return[K(`Qual é ${I1} ∩ ${I2}?`,inter,[ivs(cc,b,!l2,!h1),ivs(a,dd,l1,h2),ivs(cc,b,l2,!h1)],`A interseção começa onde o segundo começa (${cc}) e termina onde o primeiro termina (${b}); as pontas vêm de quem as define.`,{h:'A interseção é a parte comum.'}),
+ K(`Qual é ${I1} ∪ ${I2}?`,uni,[ivs(cc,b,l2,h1),ivs(a,dd,!l1,!h2),ivs(a,dd,l1,!h2)],`A união vai do começo do primeiro (${a}) ao fim do segundo (${dd}), pois eles se sobrepõem.`,{h:'Junte tudo, do começo ao fim.'}),
+ V(`Quantos inteiros há na interseção ${I1} ∩ ${I2}?`,(h1?b:b-1)-(l2?cc:cc+1)+1,[b-cc,b-cc+1,b-cc-1,b-cc+2],`Conte só os inteiros de ${l2?cc:cc+1} até ${h1?b:b-1}.`,'',{h:'Ache a interseção e depois conte os inteiros.'})]}]});
+
+/* --- porcentagem e juros --- */
+CT.push({id:'ju',ano:1,ic:'💸',nm:'Porcentagem e juros',tt:'Desconto, aumento e juros nas vendas e nas compras da empresa',
+idea:'1% é a centésima parte. Aumentar p% é multiplicar por (1 + p/100); descontar é multiplicar por (1 − p/100). No juro simples, o juro é sempre sobre o valor inicial; no composto, é juro sobre juro.',
+f:['p% de V = V · p/100','Aumento de p%: V · (1 + p/100)','Desconto de p%: V · (1 − p/100)','Juros simples: M = C(1 + i·t)','Juros compostos: M = C(1 + i)ᵗ'],
+an:['Porcentagem de um valor','Aumento e desconto','Juros simples e compostos'],
+ctx:[{nm:'A loja de roupas',what:'uma jaqueta',in:'A loja anuncia descontos e aumentos. Quem entende de porcentagem não cai em pegadinha.'},{nm:'O aluguel da sala',what:'o aluguel da sala comercial',in:'O contrato do aluguel é reajustado todo ano. Quantos por cento é isso?'},{nm:'A mensalidade do sistema',what:'a mensalidade do sistema de vendas',in:'A empresa paga uma mensalidade pelo sistema, e o fornecedor reajustou o valor.'},{nm:'A compra à vista',what:'a máquina de embalar',in:'A empresa vai comprar uma máquina e o fornecedor oferece desconto à vista.'},{nm:'A duplicata atrasada',what:'a duplicata do fornecedor',in:'A duplicata venceu e passou a render juros por atraso.'}],
+gen:[(c)=>{const p=pick([10,20,25,30,40,50]),v=R(2,20)*40;const val=v*p/100;return[
+V(`${f(p)}% de R$ ${f(v)} é quanto?`,val,[v-val,v/p,val*2],`${p}/100 · ${v} = ${f(val)}.`,'',{h:'1% é o valor dividido por 100.'}),
+V(`${c.what[0].toUpperCase()+c.what.slice(1)} custava R$ ${f(v)} e ficou R$ ${f(v+val)}. Qual foi o aumento em %?`,p,[p*2,p/2,100-p],`Aumento = ${f(val)}; ${f(val)}/${v} = ${p}%.`,'%',{h:'Aumento ÷ valor antigo.'}),
+V(`Um desconto de ${p}% sobre R$ ${f(v)} tira quantos reais?`,val,[v-val,val+v,p],`${p}% de ${v} = ${f(val)} reais de desconto.`,'',{h:'Calcule a porcentagem do preço.'})]},
+(c)=>{const v=R(2,15)*100,p=pick([10,20,25,50]);const up=v*(100+p)/100,dn=v*(100-p)/100;return[
+V(`Preço R$ ${f(v)} com aumento de ${p}%. Qual o novo preço?`,up,[v-v*p/100,v+p,v*p/100],`${v} · ${1+p/100} = ${f(up)}.`,'',{h:'Multiplique por 1 + p/100.'}),
+V(`Preço R$ ${f(v)} com desconto de ${p}%. Qual o novo preço?`,dn,[v+v*p/100,v-p,v*p/100],`${v} · ${1-p/100} = ${f(dn)}.`,'',{h:'Multiplique por 1 − p/100.'}),
+V(`O preço sobe ${p}% e depois cai ${p}%. Partindo de R$ ${f(v)}, qual o preço final?`,v*(100+p)*(100-p)/10000,[v,v*(100+p)/100,v*(100-2*p)/100],`Os ${p}% do segundo passo são sobre um valor maior. ${v}·${1+p/100}·${1-p/100} = ${f(v*(100+p)*(100-p)/10000)}.`,'',{h:'Os dois percentuais são sobre valores diferentes.'})]},
+(c)=>{const C=R(1,6)*1000,i=pick([10,20]),t=2;const s=C*(1+i*t/100),cm=C*Math.pow(1+i/100,t);return[
+V(`R$ ${f(C)} a juros simples de ${i}% ao mês por ${t} meses. Qual o montante?`,s,[cm,C+i,C*i/100*t],`M = C(1 + i·t) = ${C}·${1+i*t/100} = ${f(s)}.`,'',{h:'Juros simples: o mesmo juro todo mês.'}),
+V(`R$ ${f(C)} a juros compostos de ${i}% ao mês por ${t} meses. Qual o montante?`,cm,[s,C*(1+i/100)+i,C*(1+i/100)*2],`M = C(1+i)ᵗ = ${C}·${f(Math.pow(1+i/100,t))} = ${f(cm)}.`,'',{h:'No segundo mês o juro é sobre o valor do primeiro.'}),
+V(`Com os mesmos ${t} meses, quanto o composto rende a mais que o simples (R$ ${f(C)}, ${i}%)?`,cm-s,[s-C,cm-C,C*i/100],`${f(cm)} − ${f(s)} = ${f(cm-s)}. É juro sobre juro.`,'',{h:'Calcule os dois montantes e subtraia.'})]}]});
+
+/* --- noção de função --- */
+const fnT=(a,b,xs)=>tab(['x',...xs],[['f(x)',...xs.map(x=>a*x+b)]]);
+CT.push({id:'fn',ano:1,ic:'🔁',nm:'Noção de função',tt:'Para cada quantidade, um único valor',
+idea:'Função é uma regra que dá a cada entrada x uma única saída f(x). Na empresa: para cada quantidade vendida, uma comissão. Duas saídas diferentes para a mesma entrada não é função.',
+f:['f(x) = regra que liga x a y','Domínio: valores de x permitidos','Imagem: valores de y obtidos','Para cada x, só um y'],
+an:['Calcule f(x)','Domínio e imagem','Isto é função?'],
+ctx:[{nm:'Comissão do vendedor',in:'A comissão do vendedor depende de quantas peças ele vende: para cada quantidade, um valor.'},{nm:'Preço pela quantidade',in:'O total da nota depende da quantidade de itens comprados.'},{nm:'Frete pela distância',in:'O frete depende da distância da entrega: para cada distância, um valor.'},{nm:'Salário e horas extras',in:'O pagamento do mês depende das horas extras trabalhadas.'},{nm:'Consumo de energia',in:'A conta de energia da loja depende das horas de funcionamento.'}],
+gen:[()=>{const a=R(2,6),b=R(1,9),x=R(2,8),y=R(2,8);return[V(`f(x) = ${a}x + ${b}. Quanto vale f(${x})?`,a*x+b,[a+x+b,a*(x+b),a*x],`${a}·${x} + ${b} = ${a*x+b}.`,'',{h:'Troque x pelo número.'}),
+V(`f(x) = ${a}x + ${b}. Para qual x, f(x) = ${a*y+b}?`,y,[a*y+b,y+1,y-1],`${a*y+b} − ${b} = ${a*y}; ${a*y} ÷ ${a} = ${y}.`,'',{h:'Desfaça as contas, de trás para frente.'}),
+V(`${tab(['x','f(x)'],[[1,a+b],[2,2*a+b],[3,3*a+b]])}Qual é f(5)?`,5*a+b,[5*a,a+b+5,6*a+b],`A cada passo aumenta ${a}: f(x) = ${a}x + ${b}. f(5) = ${5*a+b}.`,'',{html:'',h:'Veja quanto muda de uma linha para outra.'})]},
+()=>{const a=R(2,5),b=R(0,5),xs=[1,2,3,4];const Img=xs.map(x=>a*x+b);const dom=`{${xs.join(', ')}}`;return[
+K(`f(x) = ${a}x + ${b}, com domínio ${dom}. Qual é a imagem?`,`{${Img.join(', ')}}`,[`{${Img.map(v=>v+1).join(', ')}}`,`{${Img.map(v=>v-a).join(', ')}}`],`Troque cada x do domínio na regra.`,{h:'Calcule f para cada valor do domínio.'}),
+V(`f(x) = ${a}x + ${b}, domínio {1, 2, 3, 4}. Qual o maior valor da imagem?`,a*4+b,[a*3+b,a*4,a+b],`O maior x dá o maior y: f(4) = ${a*4+b}.`,'',{h:'Quanto maior x, maior f(x).'}),
+K(`Quantos elementos tem a imagem de f(x) = ${a}x + ${b} no domínio {1, 2, 3, 4}?`,'4',['3','5'],`Cada x dá um y diferente: 4 valores.`,{h:'A regra nunca repete o valor de y.'})]},
+()=>{const x=R(1,5),y1=R(2,9),y2=y1+R(1,4);const Fn=(t)=>K(t[0],'Sim, é função',['Não, é função só se tiver três colunas','Não, é função só se x aumentar'],t[1]);
+ return[K(`${tab(['Entrada x','Saída y'],[[1,y1],[2,y2],[3,y1]])}Isto é uma função?`,'Sim, é função',['Não, o y se repete','Não, o x se repete'],'Cada x tem uma única saída. Dois x diferentes podem ter o mesmo y.',{h:'O que não pode é o mesmo x com dois y.'}),
+ K(`${tab(['Entrada x','Saída y'],[[x,y1],[x+1,y2],[x,y2]])}Isto é uma função?`,'Não, o mesmo x tem dois y',['Sim, é função','Sim, porque os y são diferentes'],`O x = ${x} aparece com ${y1} e ${y2}.`,{h:'Procure x repetido.'}),
+ K(`Uma loja cobra dois preços diferentes, ao mesmo tempo, pelo mesmo produto e para o mesmo cliente. O preço é função do produto?`,'Não, a mesma entrada dá duas saídas',['Sim, porque sempre há preço','Sim, desde que seja barato'],'Função exige uma única saída para cada entrada.',{h:'Mesma entrada, saídas diferentes.'})]}]});
+
+/* --- função afim --- */
+CT.push({id:'af',ano:1,ic:'📈',nm:'Função afim',tt:'Qual plano de serviço sai mais barato?',
+idea:'f(x) = a·x + b. O b é o valor fixo (taxa inicial) e o a é quanto cresce a cada passo. O gráfico é uma reta. Duas retas se encontram onde as duas funções valem o mesmo.',
+f:['f(x) = a·x + b','b: onde corta o eixo y (valor para x = 0)','Raiz: x = −b/a','Igualar planos: a₁x + b₁ = a₂x + b₂'],
+an:['Marque os pontos do gráfico','Leia a regra','Qual plano compensa'],
+ctx:[{nm:'Frete por quilômetro',u:'km',m:'R$',in:'A transportadora cobra uma taxa de saída e mais um valor por quilômetro rodado.'},{nm:'Aluguel de máquina',u:'dias',m:'R$',in:'A locadora cobra uma taxa de entrega e um valor por dia de aluguel.'},{nm:'Consultoria',u:'horas',m:'R$',in:'O consultor cobra uma taxa inicial e um valor por hora.'},{nm:'Gráfica',u:'cópias',m:'R$',in:'A gráfica cobra a arte e mais um valor por cópia impressa.'},{nm:'Salão de festas',u:'convidados',m:'R$',in:'O salão cobra uma taxa fixa e mais um valor por convidado.'}],
+gen:[(c)=>{const a=R(2,5),b=R(2,8),xs=[0,1,2,3,4],T={};xs.forEach(x=>T[x]=a*x+b);const ys=[];for(let y=0;y<=a*4+b+2;y++)ys.push(y);
+ return[PLOT(xs,ys,T,c.u,'custo ('+c.m+')',`f(x) = ${a}x + ${b}: a reta sobe ${a} a cada passo, partindo de ${b}.`,`Marque no gráfico o custo de cada valor de ${c.u}: custo = ${a}·${c.u} + ${b}.`),
+ V(`Custo = ${a}x + ${b}. Quanto custa com x = 6?`,6*a+b,[6*a,a+6+b,6*(a+b)],`${a}·6 + ${b} = ${6*a+b}.`,'',{h:'Troque x por 6.'}),
+ V(`Na regra custo = ${a}x + ${b}, quanto vale o custo fixo (com x = 0)?`,b,[a,a+b],`Com x = 0 só sobra o ${b}.`,'',{h:'O que é cobrado mesmo sem usar nada?'})]},
+(c)=>{const a=R(2,7),b=R(3,12),x1=R(1,3),x2=x1+R(2,4);return[
+V(`${tab([c.u,'custo'],[[x1,a*x1+b],[x2,a*x2+b]])}Qual é o valor cobrado a cada ${c.u.replace(/s$/,'')} a mais (coeficiente a)?`,a,[b,a+b,a*x2],`(${a*x2+b} − ${a*x1+b}) ÷ (${x2} − ${x1}) = ${a}.`,'',{h:'Variação do custo ÷ variação de x.'}),
+V(`${tab([c.u,'custo'],[[x1,a*x1+b],[x2,a*x2+b]])}Qual é a taxa fixa (b)?`,b,[a*x1,a,b+a],`${a*x1+b} − ${a}·${x1} = ${b}.`,'',{h:'Tire do custo a parte que depende de x.'}),
+V(`Custo = ${a}x + ${b}. Para qual x o custo é ${a*x2+b}?`,x2,[x1,x2+1,a*x2],`(${a*x2+b} − ${b}) ÷ ${a} = ${x2}.`,'',{h:'Desfaça a soma e depois a multiplicação.'})]},
+(c)=>{const x0=R(3,10),a1=R(2,4),a2=a1+R(1,3),b2=R(2,6),b1=b2+(a2-a1)*x0;return[
+V(`Plano A: ${a1}x + ${b1}. Plano B: ${a2}x + ${b2}. Em qual x os dois custam o mesmo?`,x0,[x0+1,x0-1,b1-b2],`${a1}x + ${b1} = ${a2}x + ${b2} → ${b1-b2} = ${a2-a1}x → x = ${x0}.`,'',{h:'Iguale as duas regras e junte os x de um lado.'}),
+K(`Plano A: ${a1}x + ${b1}. Plano B: ${a2}x + ${b2}. Para x = ${x0+3}, qual plano é mais barato?`,'Plano A',['Plano B','Os dois custam igual'],`A = ${a1*(x0+3)+b1} e B = ${a2*(x0+3)+b2}. Depois do encontro, o plano que cresce mais depressa (B) fica mais caro.`,{h:'Calcule os dois custos.'}),
+V(`Plano A: ${a1}x + ${b1}. Plano B: ${a2}x + ${b2}. Quanto custa o ponto de encontro?`,a1*x0+b1,[a2*x0+b2+1,a1*x0,b1],`No encontro, A e B valem o mesmo: ${a1}·${x0} + ${b1} = ${a1*x0+b1}.`,'',{h:'Troque x pelo valor do encontro.'})]}]});
+/* --- função quadrática --- */
+const sameP=()=>{for(;;){const r1=R(1,9),r2=R(1,9);if(r1<r2&&(r1+r2)%2===0)return[r1,r2]}};
+CT.push({id:'qd',ano:1,ic:'🎯',nm:'Função quadrática',tt:'Qual preço dá o maior lucro?',
+idea:'f(x) = ax² + bx + c desenha uma parábola. Com a > 0 ela abre para cima e tem um ponto mínimo; com a < 0, para baixo e tem um ponto máximo. O vértice fica no meio das raízes.',
+f:['f(x) = ax² + bx + c','Soma das raízes = −b/a; produto = c/a','Vértice: xᵥ = −b/(2a)','Valor no vértice: yᵥ = f(xᵥ)'],
+an:['Raízes e gráfico','Vértice','Máximo ou mínimo'],
+ctx:[{nm:'Lucro da venda',u:'preço',in:'Cobrar caro demais afasta os clientes; cobrar barato demais não paga os custos. O lucro tem um topo.'},{nm:'Receita do estande',u:'preço',in:'Na feira, o preço do ingresso muda quantas pessoas entram. A receita tem um valor máximo.'},{nm:'Área do depósito',u:'largura',in:'Com uma quantidade fixa de tela, a área do depósito muda conforme a largura escolhida.'},{nm:'Propaganda',u:'anúncios',in:'Poucos anúncios rendem pouco; demais não compensam o custo. Há um número ideal.'},{nm:'Custo do estoque',u:'lotes',in:'O custo médio cai com lotes maiores, até um ponto; depois, guardar custa mais.'}],
+gen:[(c)=>{const k=R(1,4),xs=[-2,-1,0,1,2],T={};xs.forEach(x=>T[x]=x*x+k);const ys=[];for(let y=0;y<=4+k+1;y++)ys.push(y);const[r1,r2]=sameP(),S=r1+r2,P=r1*r2;
+ return[PLOT(xs,ys,T,'x','f(x)',`f(x) = x² + ${k}: f(0)=${k}, f(±1)=${1+k}, f(±2)=${4+k}. É simétrica em torno de x = 0.`,`Marque os pontos de f(x) = x² + ${k}.`),
+ K(`Quais são as raízes de f(x) = x² − ${S}x + ${P}?`,`${r1} e ${r2}`,[`−${r1} e −${r2}`,`${S} e ${P}`],`Dois números que somam ${S} e multiplicam ${P}: ${r1} e ${r2}.`,{h:'Soma das raízes = S, produto = P.'}),
+ K(`O gráfico de f(x) = −x² + ${S}x − ${P} abre para…`,'baixo',['cima','os lados'],`Como a = −1 < 0, a parábola abre para baixo e tem ponto máximo.`,{h:'Olhe o sinal do número que multiplica x².'})]},
+(c)=>{const[r1,r2]=sameP(),S=r1+r2,P=r1*r2,xv=S/2,yv=P-xv*xv;return[
+V(`Qual é o x do vértice de f(x) = x² − ${S}x + ${P}?`,xv,[S,P,xv+1],`xᵥ = −b/(2a) = ${S}/2 = ${xv}. Fica no meio das raízes ${r1} e ${r2}.`,'',{h:'xᵥ = −b/(2a), com b = −'+S+'.'}),
+V(`Qual é o y do vértice de f(x) = x² − ${S}x + ${P}?`,yv,[-yv,P-xv,xv*xv],`f(${xv}) = ${xv*xv} − ${S*xv} + ${P} = ${yv}.`,'',{neg:1,h:'Troque x por xᵥ na função.'}),
+V(`O vértice de f(x) = x² − ${S}x + ${P} fica no meio de quais números?`,xv,[r1,r2,xv+2],`O vértice está no meio das duas raízes: (${r1} + ${r2})/2 = ${xv}.`,'',{h:'Use a média das raízes.'})]},
+(c)=>{const[r1,r2]=sameP(),m=(r1+r2)/2,mx=((r2-r1)/2)**2;return[
+V(`Lucro L(x) = −x² + ${r1+r2}x − ${r1*r2}. Que valor de x dá o maior lucro?`,m,[r1+r2,r1*r2,m+1],`O máximo está no vértice: x = ${r1+r2}/2 = ${m}.`,'',{h:'Vértice: −b/(2a).'}),
+V(`Lucro L(x) = −x² + ${r1+r2}x − ${r1*r2}. Qual é o lucro máximo?`,mx,[m,r1*r2-m,mx+m],`L(${m}) = −${m*m} + ${(r1+r2)*m} − ${r1*r2} = ${mx}.`,'',{h:'Calcule L no vértice.'}),
+V(`Lucro L(x) = −x² + ${r1+r2}x − ${r1*r2}. Para qual valor de x o lucro vale zero pela primeira vez?`,r1,[r2,m,r1+r2],`As raízes são ${r1} e ${r2}; a primeira vez é em x = ${r1}.`,'',{h:'Lucro zero = raízes da função.'})]}]});
+
+/* --- função exponencial --- */
+CT.push({id:'ex',ano:1,ic:'🚀',nm:'Função exponencial',tt:'Por que uma dívida ou um boato crescem tão rápido?',
+idea:'f(t) = a·bᵗ. Quando b > 1, cresce multiplicando; quando 0 < b < 1, decai pela metade, pelo terço… O crescimento parece lento no começo e explode depois.',
+f:['f(t) = a · bᵗ','a: valor inicial','b > 1: cresce; 0 < b < 1: decai','Dobrar a cada período: b = 2'],
+an:['Marque os pontos do gráfico','Quanto vale depois','Em quanto tempo'],
+ctx:[{nm:'Clientes por indicação',u:'semanas',what:'clientes',in:'Cada cliente satisfeito indica a loja para outros. No começo parece pouco, depois explode.'},{nm:'Dívida do cartão',u:'meses',what:'reais de dívida',in:'Uma dívida no rotativo do cartão cresce multiplicando todo mês. Parece pouco no começo e depois explode.'},{nm:'Máquina que desvaloriza',u:'anos',what:'mil reais de valor',in:'Uma máquina perde metade do valor a cada intervalo. O valor cai rápido no começo.'},{nm:'Boato na empresa',u:'rodadas',what:'pessoas',in:'Cada pessoa que ouve um boato conta para outras duas.'},{nm:'Promoção relâmpago',u:'dias',what:'caixas em estoque',in:'A cada dia, sobra a metade das caixas da promoção.'}],
+gen:[(c)=>{const a=pick([1,2]),xs=[0,1,2,3],T={};xs.forEach(t=>T[t]=a*2**t);const ys=[];for(let y=0;y<=a*8;y++)ys.push(y);
+ return[PLOT(xs,ys,T,c.u,c.what,`f(t) = ${a}·2ᵗ: ${xs.map(t=>a*2**t).join(', ')}. Cada ponto é o anterior vezes 2.`,`${c.what[0].toUpperCase()+c.what.slice(1)} começa em ${a} e dobra a cada passo. Marque os pontos de t = 0 a 3.`),
+ V(`f(t) = ${a}·2ᵗ. Quanto vale f(5)?`,a*32,[a*10,a*25,a*16],`2⁵ = 32; ${a}·32 = ${a*32}.`,'',{h:'Multiplique por 2 cinco vezes.'}),
+ K(`A função f(t) = 3·(1/2)ᵗ representa…`,'um decaimento (cai pela metade)',['um crescimento (dobra)','um valor constante'],'Quando a base está entre 0 e 1, o valor cai a cada período.',{h:'Olhe o número que fica elevado a t.'})]},
+(c)=>{const a=R(2,9),t=R(3,6),b=pick([2,3]),t2=R(2,4);return[
+V(`${c.what[0].toUpperCase()+c.what.slice(1)}: começa com ${a} e é multiplicado por ${b} a cada ${c.u.replace(/s$/,'')}. Quanto há após ${t2} ${c.u}?`,a*b**t2,[a*b*t2,a*(b+t2),a*t2**b],`${a}·${b}^${t2} = ${a}·${b**t2} = ${a*b**t2}.`,'',{h:'Multiplique por '+b+' vezes seguidas.'}),
+V(`Começa com ${a*16} e cai pela metade a cada ${c.u.replace(/s$/,'')}. Quanto sobra após 3 ${c.u}?`,a*2,[a*16-3,a*16/3,a*4],`${a*16} → ${a*8} → ${a*4} → ${a*2}.`,'',{h:'Divida por 2 três vezes.'}),
+V(`Dobrar a cada período corresponde a crescer quantos por cento por período?`,100,[200,50,2],`Dobrar é somar 100% ao valor: multiplicar por 1 + 1 = 2.`,'%',{h:'Dobrou = ganhou o valor original de novo.'})]},
+(c)=>{const a=R(1,6),k=R(3,6);return[
+V(`Começa com ${a} e dobra a cada ${c.u.replace(/s$/,'')}. Em quantos ${c.u} chega a ${a*2**k}?`,k,[a*2**k/2,k+1,k-1],`${a}·2^${k} = ${a*2**k}. São ${k} dobras.`,'',{h:'Quantas vezes foi preciso multiplicar por 2?'}),
+V(`Começa com ${a*2**k} e cai pela metade a cada ${c.u.replace(/s$/,'')}. Em quantos chega a ${a}?`,k,[k+1,2*k,k-1],`${a*2**k} dividido por 2, ${k} vezes, dá ${a}.`,'',{h:'Conte as divisões por 2.'}),
+V(`2ᵗ = ${2**k}. Qual é o valor de t?`,k,[2**k/2,k+1,k-1],`2^${k} = ${2**k}.`,'',{h:'Qual potência de 2 dá esse número?'})]}]});
+
+/* --- função logarítmica --- */
+CT.push({id:'lg',ano:1,ic:'🔍',nm:'Função logarítmica',tt:'Quantas dobras levam o capital até certo valor?',
+idea:'O logaritmo é a operação que desfaz a potência: log₂ 8 = 3 porque 2³ = 8. Aparece em contas de tempo (quantas dobras até chegar lá) e em escalas como decibéis.',
+f:['log_b x = y ⇔ bʸ = x','log(a·b) = log a + log b','log(a/b) = log a − log b','log_b 1 = 0; log_b b = 1'],
+an:['Marque os pontos do gráfico','O que é o logaritmo','Dobras e rodadas'],
+ctx:[{nm:'Capital que dobra',in:'Um capital dobra a cada período. Quantas dobras até chegar a certo valor?'},{nm:'Equipes que se dividem',in:'Uma equipe grande se divide ao meio a cada reunião. Quantas reuniões até sobrar uma pessoa?'},{nm:'Ranking de produtos',in:'Um torneio de produtos elimina metade a cada rodada. Quantas rodadas até o campeão?'},{nm:'Escala de decibéis',in:'O som do escritório é medido em escala logarítmica: poucos números para uma grande faixa de energia.'},{nm:'Árvore de decisões',in:'Cada decisão de sim ou não divide as opções ao meio. Quantas perguntas bastam?'}],
+gen:[(c)=>{const xs=[1,2,4,8,16],T={1:0,2:1,4:2,8:3,16:4},ys=[0,1,2,3,4];const k=R(2,7),b=pick([2,3,5,10]);return[
+ PLOT(xs,ys,T,'x','log₂ x',`log₂ 1 = 0, log₂ 2 = 1, log₂ 4 = 2, log₂ 8 = 3, log₂ 16 = 4. O gráfico sobe cada vez mais devagar.`,'Marque os pontos de y = log₂ x.'),
+ V(`Quanto vale log₂ ${2**k}?`,k,[2**k/2,k+1,2*k],`2^${k} = ${2**k}, então log₂ ${2**k} = ${k}.`,'',{h:'2 elevado a quanto dá '+2**k+'?'}),
+ V(`Quanto vale log_${b} ${b**3}?`,3,[b,b*3,b**2],`${b}³ = ${b**3}, então o logaritmo é 3.`,'',{h:b+' elevado a quanto dá '+b**3+'?'})]},
+(c)=>{const k=R(3,8),j=R(2,5),m=R(2,4);return[
+V(`log₂ x = ${k}. Quanto vale x?`,2**k,[2*k,k*k,2**k/2],`log₂ x = ${k} ⇔ 2^${k} = x = ${2**k}.`,'',{h:'Transforme o logaritmo em potência.'}),
+V(`Quanto vale log₂ (${2**j} · ${2**m})?`,j+m,[j*m,2**(j+m),j+m+1],`log do produto = soma dos logs: ${j} + ${m} = ${j+m}.`,'',{h:'log(a·b) = log a + log b.'}),
+V(`Quanto vale log₁₀ ${10**R(2,5)}?`,0,[],'',{})].slice(0,2).concat([(()=>{const e=R(2,5);return V(`Quanto vale log₁₀ ${10**e}?`,e,[10**e/10,e+1,10*e],`10^${e} = ${10**e}.`,'',{h:'Conte os zeros.'})})()])},
+(c)=>{const k=R(3,8);return[
+V(`Um capital dobra a cada período. Quantas vezes dobrou até ficar ${2**k} vezes maior?`,k,[2**k/2,k+1,k*2],`log₂ ${2**k} = ${k}. Cada dobra multiplica por 2.`,'',{h:'2 elevado a quantas dobras dá '+2**k+'?'}),
+V(`Uma equipe de ${2**k} pessoas se divide ao meio a cada reunião. Quantas reuniões até sobrar 1 pessoa?`,k,[2**k,2**k/2,k+1],`${2**k} → … → 1 em ${k} divisões: log₂ ${2**k} = ${k}.`,'',{h:'Cada reunião corta o grupo pela metade.'}),
+V(`Num torneio de ${2**k} produtos, metade é eliminada a cada rodada. Quantas rodadas até o campeão?`,k,[2**k/2,k-1,k+1],`log₂ ${2**k} = ${k}.`,'',{h:'Quantas vezes dá para dividir por 2 até sobrar 1?'})]}]});
+/* ===== 2º ANO ===== */
+/* --- PA --- */
+CT.push({id:'pa',ano:2,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quanto cresce a meta de vendas mês a mês?',
+idea:'Na PA, cada termo é o anterior mais um valor fixo, a razão r. É o que acontece com metas que crescem o mesmo valor, parcelas com acréscimo fixo e senhas de atendimento. Para somar muitos termos, junte o primeiro com o último.',
+f:['aₙ = a₁ + (n − 1)·r','r = a₂ − a₁','Sₙ = (a₁ + aₙ)·n / 2','Soma 1 a n: n(n+1)/2'],
+an:['Ache o termo','Some os termos','Descubra o que falta'],
+ctx:[{nm:'Metas de vendas',u:'a meta',in:'A gerente aumenta a meta de vendas sempre no mesmo valor a cada mês.'},{nm:'Salário com reajuste fixo',u:'o salário',in:'O salário sobe o mesmo valor em reais a cada ano de casa.'},{nm:'Parcelas crescentes',u:'a parcela',in:'Um financiamento tem parcelas que crescem o mesmo valor a cada mês.'},{nm:'Fila de atendimento',u:'a senha',in:'As senhas do atendimento saem de 5 em 5, a partir de uma senha inicial.'},{nm:'Estoque que cresce',u:'o estoque',in:'A cada semana chegam sempre as mesmas unidades a mais no estoque.'}],
+gen:[(c)=>{const a=R(3,20),r=R(2,7),n=R(8,20),n2=R(5,12);return[
+V(`PA com a₁ = ${a} e razão ${r}. Qual é o termo a${sup(n)}?`.replace('a'+sup(n),'a_'+n),a+(n-1)*r,[a+n*r,a*n,a+(n-1)+r],`aₙ = ${a} + (${n} − 1)·${r} = ${a+(n-1)*r}.`,'',{h:'aₙ = a₁ + (n − 1)·r.'}),
+V(`PA: ${a}, ${a+r}, ${a+2*r}, … Qual é o próximo termo depois de ${a+4*r}?`,a+5*r,[a+4*r+1,a+6*r,a+5*r-1],`Some a razão ${r}: ${a+4*r} + ${r} = ${a+5*r}.`,'',{h:'A razão é a diferença entre termos vizinhos.'}),
+V(`Na PA ${a}, ${a+r}, ${a+2*r}, …, qual é o termo de posição ${n2}?`,a+(n2-1)*r,[a+n2*r,a*n2,a+(n2-2)*r],`${a} + ${n2-1}·${r} = ${a+(n2-1)*r}.`,'',{h:'Do primeiro ao n-ésimo há n − 1 saltos.'})]},
+(c)=>{const a=R(2,12),r=R(2,6),n=R(6,14),an=a+(n-1)*r,m=R(8,30);return[
+V(`PA com a₁ = ${a}, a_${n} = ${an} e ${n} termos. Qual é a soma de todos?`,(a+an)*n/2,[(a+an)*n,a*n+an,(a+an)*(n-1)/2],`S = (${a} + ${an})·${n}/2 = ${(a+an)*n/2}.`,'',{h:'Sₙ = (a₁ + aₙ)·n/2.'}),
+V(`Qual é a soma 1 + 2 + 3 + … + ${m}?`,m*(m+1)/2,[m*m,m*(m+1),m*(m-1)/2],`${m}·${m+1}/2 = ${m*(m+1)/2}. (Truque de Gauss.)`,'',{h:'Junte o primeiro com o último: 1 + '+m+'.'}),
+V(`Uma pessoa lê ${a} páginas no 1º dia e ${r} a mais a cada dia. Quantas páginas lê em ${n} dias?`,(2*a+(n-1)*r)*n/2,[a*n+r*n,(a+an)*n,a+(n-1)*r],`a_${n} = ${an}; S = (${a} + ${an})·${n}/2 = ${(2*a+(n-1)*r)*n/2}.`,'',{h:'Ache o último dia e depois some.'})]},
+(c)=>{const a=R(3,15),r=R(2,8),n=R(6,15),an=a+(n-1)*r,k=R(3,5);return[
+V(`Numa PA, a₁ = ${a} e a_${n} = ${an}. Qual é a razão?`,r,[(an-a)/n,an-a,r+1],`(${an} − ${a})/(${n} − 1) = ${r}.`,'',{h:'(aₙ − a₁) ÷ (n − 1).'}),
+V(`Numa PA, a₁ = ${a} e razão ${r}. Qual é o número n para o termo valer ${an}?`,n,[n-1,n+1,an/r],`${an} = ${a} + (n − 1)·${r} → n − 1 = ${(an-a)/r} → n = ${n}.`,'',{h:'Isole (n − 1) na fórmula.'}),
+V(`Numa PA de razão ${r}, o termo a_${n} vale ${an}. Qual é o primeiro termo?`,a,[an-n*r,an-r,an+(n-1)*r],`${an} − ${n-1}·${r} = ${a}.`,'',{h:'Desfaça os saltos.'})]}]});
+
+/* --- PG --- */
+CT.push({id:'pg',ano:2,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantos clientes depois de cada rodada de indicações?',
+idea:'Na PG, cada termo é o anterior multiplicado por um valor fixo, a razão q. Indicações em cadeia, boatos e lucros que dobram crescem assim; uma máquina que perde metade do valor também: razão ½.',
+f:['aₙ = a₁ · qⁿ⁻¹','q = a₂ / a₁','Sₙ = a₁(qⁿ − 1)/(q − 1)','Clientes na rodada n: 2ⁿ (dobrando)'],
+an:['Ache o termo','A razão','Soma e rodadas'],
+ctx:[{nm:'Corrente de indicações',in:'Cada cliente indica dois novos clientes a cada rodada: o número se multiplica.'},{nm:'Máquina que desvaloriza',in:'Uma máquina perde metade do valor a cada período: cada valor é o anterior vezes ½.'},{nm:'Lucro que dobra',in:'A empresa dobra o lucro a cada ano durante um tempo.'},{nm:'Boato no escritório',in:'Cada pessoa conta o boato para outras três a cada rodada.'},{nm:'Campanha em cadeia',in:'Cada cliente repassa a promoção para outros dois amigos.'}],
+gen:[(c)=>{const a=R(1,5),q=pick([2,3]),n=R(4,7);return[
+V(`PG com a₁ = ${a} e razão ${q}. Qual é o termo a_${n}?`,a*q**(n-1),[a*q*n,a*q**n,(a*q)**(n-1)],`aₙ = ${a}·${q}^${n-1} = ${a*q**(n-1)}.`,'',{h:'aₙ = a₁·q^(n−1).'}),
+V(`PG: ${a}, ${a*q}, ${a*q*q}, … Qual é o próximo termo depois de ${a*q**3}?`,a*q**4,[a*q**3+q,a*q**3*q*q,a*q**3+a*q**2],`${a*q**3} · ${q} = ${a*q**4}.`,'',{h:'Multiplique pela razão.'}),
+V(`Uma corrente começa com 1 cliente na rodada 1 e dobra a cada rodada. Quantos clientes há na rodada ${n}?`,2**(n-1),[2*n,2**n,n*n],`1·2^${n-1} = ${2**(n-1)}.`,'',{h:'A rodada 1 é o termo a₁.'})]},
+(c)=>{const a=R(1,5),q=pick([2,3,4]);return[
+V(`PG: ${a}, ${a*q}, ${a*q*q}, ${a*q**3}. Qual é a razão?`,q,[q+a,a*q-a,q*q],`${a*q} ÷ ${a} = ${q}.`,'',{h:'Divida um termo pelo anterior.'}),
+V(`Numa PG, a₂ = ${a*q} e a₃ = ${a*q*q}. Qual é a₁?`,a,[a*q-q,a*q*q-a*q,a+q],`a₁ = a₂ ÷ q = ${a*q} ÷ ${q} = ${a}.`,'',{h:'Primeiro ache a razão.'}),
+V(`Uma máquina perde metade do valor a cada ano. Se vale ${a*16} mil hoje, qual a razão da PG dos valores?`,0.5,[2,1/4,16],`Cada valor é o anterior × ½.`,'',{h:'Cada termo é uma fração do anterior.'})]},
+(c)=>{const a=R(1,3),q=pick([2,3]),n=R(4,6),h=R(3,8);return[
+V(`PG com a₁ = ${a} e razão ${q}. Qual é a soma dos ${n} primeiros termos?`,a*(q**n-1)/(q-1),[a*q**n,a*(q**n-1),a*(q**(n-1))],`S = ${a}(${q}^${n} − 1)/(${q} − 1) = ${a*(q**n-1)/(q-1)}.`,'',{h:'Sₙ = a₁(qⁿ − 1)/(q − 1).'}),
+V(`Numa corrente de indicações, a rodada 0 tem 1 cliente e o número dobra a cada rodada. Quantos clientes há na rodada ${h}?`,2**h,[2*h,h*h,2**h-1],`Cada rodada dobra: 2^${h} = ${2**h}.`,'',{h:'2 elevado ao número da rodada.'}),
+V(`Nessa corrente, a rodada ${h} tem ${2**h} clientes. Quantos clientes novos chegaram só nela? (a rodada ${h-1} tinha ${2**(h-1)})`,2**(h-1),[2**h,2**h-2,2**(h-1)+1],`${2**h} − ${2**(h-1)} = ${2**(h-1)}.`,'',{h:'Subtraia os clientes da rodada anterior.'})]}]});
+
+/* --- trigonometria no triângulo retângulo --- */
+const TV={sen:{30:'1/2',45:'√2/2',60:'√3/2'},cos:{30:'√3/2',45:'√2/2',60:'1/2'},tg:{30:'√3/3',45:'1',60:'√3'}};
+const tvQ=(fn,a)=>{const r=TV[fn][a];const others=[...new Set(['1/2','√2/2','√3/2','√3/3','1','√3'].filter(x=>x!==r))];return K(`Quanto vale ${fn} ${a}°?`,r,mix(others).slice(0,2),`Tabela: ${fn} ${a}° = ${r}.`,{h:'Decore a tabela: 30°, 45° e 60°.',tbl:1})};
+const OPP={30:k=>String(k),45:k=>rd(k,2),60:k=>rd(k,3)},ADJ={30:k=>rd(k,3),45:k=>rd(k,2),60:k=>String(k)};
+CT.push({id:'euc',ano:2,ic:'📐',nm:'Trigonometria no triângulo retângulo',tt:'Que altura tem o letreiro que não dá para subir?',
+idea:'No triângulo retângulo: seno = cateto oposto ÷ hipotenusa; cosseno = adjacente ÷ hipotenusa; tangente = oposto ÷ adjacente. Os ângulos de 30°, 45° e 60° têm valores exatos com √2 e √3.',
+f:['sen θ = oposto/hipotenusa','cos θ = adjacente/hipotenusa','tg θ = oposto/adjacente','30°: sen ½; cos √3/2; tg √3/3','45°: sen √2/2; cos √2/2; tg 1','60°: sen √3/2; cos ½; tg √3'],
+an:['A tabela dos ângulos','Com a hipotenusa','Com o cateto'],
+ctx:[{nm:'O letreiro da loja',alt:'letreiro',in:'Para trocar a lâmpada do letreiro, ninguém sobe: a altura sai do ângulo e da distância.'},{nm:'O mastro da empresa',alt:'mastro',in:'Um cabo de aço prende o mastro da bandeira ao chão, formando um triângulo.'},{nm:'O outdoor da propaganda',alt:'outdoor',in:'Qual é a altura do outdoor? Mede-se o ângulo de visada a certa distância.'},{nm:'O totem de sinalização',alt:'totem',in:'A altura do totem do estacionamento sai do ângulo e da distância.'},{nm:'O painel de preços',alt:'painel',in:'O painel de preços do posto fica no alto: a altura sai do ângulo e da distância.'}],
+gen:[()=>{const fs=mix(['sen','cos','tg']),as=mix([30,45,60]);return[tvQ(fs[0],as[0]),tvQ(fs[1],as[1]),tvQ(fs[2],as[2])]},
+(c)=>{const q=[30,45,60].map(a=>a);const mk=(a,tipo,k)=>{const H=2*k,r=tipo==='o'?OPP[a](k):ADJ[a](k),w=tipo==='o'?ADJ[a](k):OPP[a](k);return K(`${c.alt[0].toUpperCase()+c.alt.slice(1)}: o cabo de aço mede ${H} m (hipotenusa) e faz ${a}° com o chão. Qual é o ${tipo==='o'?'cateto oposto ao ângulo (a altura)':'cateto adjacente ao ângulo (a distância no chão)'}?`,r+' m',[w+' m',rd(k,3)+' m',H+' m'],`${tipo==='o'?'oposto = hipotenusa·sen':'adjacente = hipotenusa·cos'} ${a}° = ${H}·${tipo==='o'?TV.sen[a]:TV.cos[a]} = ${r}.`,{h:tipo==='o'?'oposto = H·sen θ':'adjacente = H·cos θ'})};
+ const as=mix([30,45,60]);return[mk(as[0],'o',R(2,9)),mk(as[1],'a',R(2,9)),mk(as[2],'o',R(2,9))]},
+(c)=>{const as=mix([30,45,60]);const t=(a,k)=>{const d=a===30?3*k:a===45?k+R(0,4):k;let alt,txt;const tg={30:rd(d/3,3),45:String(d),60:rd(d,3)}[a];const hip={30:rd(2*d/3,3),45:rd(d,2),60:String(2*d)}[a];return[d,tg,hip,a]};
+ const[d1,tg1,,a1]=t(as[0],R(2,6)),[d2,,hip2,a2]=t(as[1],R(2,6)),[d3,tg3,,a3]=t(as[2],R(2,6));
+ const wrongTg=(a,d)=>({30:rd(d,3),45:rd(d,2),60:rd(d/3,3)}[a]);
+ return[K(`A ${d1} m da base do ${c.alt}, o ângulo de visada até o topo é ${a1}°. Qual é a altura do ${c.alt}?`,tg1+' m',[wrongTg(a1,d1)+' m',d1+' m',rd(d1,3)+' m'],`altura = distância·tg ${a1}° = ${d1}·${TV.tg[a1]} = ${tg1}.`,{h:'tg θ = oposto/adjacente.'}),
+ K(`Uma escada de manutenção forma ${a2}° com o chão e encosta a ${d2} m da base. Qual é o comprimento da escada (hipotenusa)?`,hip2+' m',[{30:rd(d2,3),45:rd(d2,3),60:rd(d2,3)}[a2]+' m',{30:rd(d2/2,1)+'',45:d2+'',60:d2+''}[a2]+' m'],`hipotenusa = adjacente ÷ cos ${a2}° = ${d2} ÷ ${TV.cos[a2]} = ${hip2}.`,{h:'cos θ = adjacente/hipotenusa.'}),
+ K(`A ${d3} m do ${c.alt}, o ângulo até o topo é ${a3}°. Qual é a altura?`,tg3+' m',[wrongTg(a3,d3)+' m',(a3===45?d3*2:d3)+' m',rd(d3,2)+' m'],`tg ${a3}° = ${TV.tg[a3]}; altura = ${d3}·${TV.tg[a3]} = ${tg3}.`,{h:'Use a tangente.'})]}]});
+/* --- lei dos senos e dos cossenos --- */
+const LCT=[[5,8,60,7],[3,8,60,7],[8,15,60,13],[3,5,120,7],[7,8,120,13],[5,16,120,19],[5,21,60,19],[8,7,120,13]];
+const LSN=[[30,45,k=>String(k),k=>rd(k,2)],[30,60,k=>String(k),k=>rd(k,3)],[60,30,k=>rd(k,3),k=>String(k)],[45,30,k=>rd(k,2),k=>String(k)],[45,60,k=>rd(k,2),k=>rd(k,3)],[60,45,k=>rd(k,3),k=>rd(k,2)]];
+CT.push({id:'lc',ano:2,ic:'🗺️',nm:'Lei dos senos e dos cossenos',tt:'Como medir uma distância que não dá para atravessar?',
+idea:'Quando o triângulo não tem ângulo reto, usamos duas leis. Lei dos cossenos: a² = b² + c² − 2bc·cos A (dois lados e o ângulo entre eles, ou três lados). Lei dos senos: a/sen A = b/sen B = 2R (dois ângulos e um lado).',
+f:['a² = b² + c² − 2·b·c·cos A','cos 60° = ½; cos 120° = −½','a/sen A = b/sen B = c/sen C = 2R','sen 30° = ½; sen 45° = √2/2; sen 60° = √3/2'],
+an:['Lei dos cossenos','Lei dos senos','Qual lei usar'],
+ctx:[{nm:'Filiais separadas por um lago',x:'a distância entre as filiais',in:'Duas filiais ficam em margens opostas de um lago. Mede-se de um ponto na margem: dois lados e o ângulo entre eles.'},{nm:'Pontos de entrega',x:'a distância entre os pontos de entrega',in:'Dois pontos de entrega ficam em lados opostos de uma obra. O motorista mede os lados até um ponto comum.'},{nm:'Terreno do novo depósito',x:'a distância entre os cantos do terreno',in:'Um canto do terreno é inacessível: medimos por fora, com lados e ângulo.'},{nm:'Rota do caminhão',x:'a distância em linha reta',in:'O caminhão faz duas retas com uma curva entre elas. Qual a distância em linha reta?'},{nm:'Lojas no shopping',x:'a distância entre as lojas',in:'Duas lojas enxergam o mesmo ponto; com ângulos e um lado, calcula-se a distância.'}],
+gen:[(c)=>{const t=mix(LCT).slice(0,2);const mk=([b,cc,A,a])=>K(`Para achar ${c.x}: dois lados medem ${b} m e ${cc} m, com ângulo de ${A}° entre eles. Qual é a distância?`,a+' m',[(b+cc)+' m',(a+2)+' m',(a-1)+' m'],`a² = ${b}² + ${cc}² − 2·${b}·${cc}·cos ${A}° = ${a*a}, então a = ${a}.`,{h:'cos 60° = ½ e cos 120° = −½.'});
+ return[mk(t[0]),mk(t[1]),K('Num triângulo, o ângulo entre os lados b e c é 120°. Na lei dos cossenos, o termo −2·b·c·cos 120° vale:','+ b·c',['− b·c','+ 2·b·c'],'cos 120° = −½, então −2bc·(−½) = +bc.',{h:'cos 120° é negativo.'})]},
+(c)=>{const t=mix(LSN).slice(0,3);const mk=([A,B,fa,fb],k)=>K(`Num triângulo, o lado a = ${fa(k)} m fica oposto ao ângulo de ${A}°. Qual é o lado b, oposto ao ângulo de ${B}°?`,fb(k)+' m',[fa(k)+' m',(fb(k)===String(k)?rd(k,2):k)+' m',rd(2*k,3)+' m'],`a/sen ${A}° = b/sen ${B}° ⇒ 2k = b/sen ${B}°, logo b = ${fb(k)}.`,{h:'a/sen A = b/sen B.'});
+ const q=t.map(x=>mk(x,R(2,9)));
+ return q},
+(c)=>{const k=R(2,8);const S=[['dois lados e o ângulo entre eles','Lei dos cossenos'],['os três lados','Lei dos cossenos'],['dois ângulos e um lado','Lei dos senos'],['um lado e o ângulo oposto a ele, mais outro ângulo','Lei dos senos'],['um ângulo reto e dois lados','Teorema de Pitágoras']];const t=mix(S).slice(0,2);
+ return[...t.map(([d,l])=>K(`Para achar ${c.x}, você tem ${d}. Qual lei usar?`,l,['Lei dos senos','Lei dos cossenos','Teorema de Pitágoras'].filter(x=>x!==l),`Com ${d}, a ferramenta indicada é ${l}.`,{h:'Dois lados e o ângulo entre eles → cossenos; dois ângulos → senos.'})),
+ (()=>{const kk=R(2,9),a=pick([30,60]);const aS=a===30?String(kk):rd(kk,3);return K(`A lei dos senos dá a/sen A = 2R. Com a = ${aS} m oposto a ${a}°, qual é o raio R da circunferência circunscrita?`,kk+' m',[(2*kk)+' m',aS+' m',(kk+1)+' m'],`2R = ${aS}/${a===30?'½':'√3/2'} = ${2*kk}, logo R = ${kk}.`,{h:'a/sen A = 2R.'})})()]}]});
+
+/* --- trigonometria na circunferência --- */
+const radS=d=>{const g=gcd(d,180),n=d/g,m=180/g;return(n===1?'π':n+'π')+(m===1?'':'/'+m)};
+const SV={30:['1/2','√3/2','√3/3'],45:['√2/2','√2/2','1'],60:['√3/2','1/2','√3']};
+const quad=a=>a<90?1:a<180?2:a<270?3:4;
+const refA=a=>{const q=quad(a);return q===1?a:q===2?180-a:q===3?a-180:360-a};
+const sg=(neg,s)=>(neg&&s!=='0'?'−':'')+s;
+const sinV=a=>{const r=refA(a);return sg(a>180,SV[r][0])},cosV=a=>{const r=refA(a);return sg(quad(a)===2||quad(a)===3,SV[r][1])},tgV=a=>{const r=refA(a);return sg(quad(a)===2||quad(a)===4,SV[r][2])};
+const ALL=[...new Set([].concat(...[30,45,60].map(x=>[x,180-x,180+x,360-x])))];
+const vals=['1/2','√2/2','√3/2','√3/3','1','√3'].flatMap(x=>[x,'−'+x]);
+CT.push({id:'ci',ano:2,ic:'🔄',nm:'Trigonometria na circunferência',tt:'Como descrever o que gira e se repete?',
+idea:'O círculo trigonométrico mede ângulos em graus ou radianos (180° = π rad). O seno é a altura (y) e o cosseno é a posição horizontal (x) de um ponto que gira. Roletas, gráficos de pizza, ponteiros e a sazonalidade das vendas usam isso.',
+f:['180° = π rad','rad = graus · π/180','x = r·cos θ; y = r·sen θ','Seno: + nos quadrantes 1 e 2','Cosseno: + nos quadrantes 1 e 4','Ângulo côngruo: θ − 360°·k'],
+an:['Graus e radianos','Seno, cosseno e tangente','Girando um ponto'],
+ctx:[{nm:'Roleta de promoção',in:'A roleta da promoção gira e para num ângulo. Cada setor premia um brinde.'},{nm:'Gráfico de pizza',in:'No gráfico de pizza, o círculo inteiro (360°) é o total. Cada fatia vira um ângulo.'},{nm:'Relógio de ponto',in:'O ponteiro dos minutos gira 6° por minuto. Onde ele está na hora de bater o ponto?'},{nm:'Sazonalidade das vendas',in:'As vendas sobem e descem todo ano, como uma onda: cada ponto vem de um ângulo.'},{nm:'Rotatória do estacionamento',in:'O carro dá voltas na rotatória do estacionamento. Que ângulo ele percorre?'}],
+gen:[()=>{const ds=mix([30,45,60,90,120,135,150,180,210,225,240,270,300,315,330]).slice(0,3);const d=ds[0],d2=ds[1];const alt=x=>[radS(x),radS(x===30?60:x===60?30:x===45?90:180-x)];
+ const cong=R(2,5)*360+pick([30,45,60,90,120]),base=cong%360;
+ return[K(`Quanto vale ${d}° em radianos?`,radS(d),mix(ALL.map(radS).filter(x=>x!==radS(d))).slice(0,2),`${d}° · π/180 = ${radS(d)}.`,{h:'180° = π rad. Divida por 180 e simplifique.'}),
+ K(`Quanto vale ${radS(d2)} rad em graus?`,d2+'°',mix(ALL.filter(x=>x!==d2)).slice(0,2).map(x=>x+'°'),`Troque π por 180°: ${radS(d2)} → ${d2}°.`,{h:'Troque π por 180°.'}),
+ K(`Um ângulo de ${cong}° dá ${Math.floor(cong/360)} voltas completas e sobra qual ângulo?`,base+'°',[(base+90)%360+'°',(360-base)%360+'°'].map(x=>x==='0°'?'90°':x),`${cong} − ${Math.floor(cong/360)}·360 = ${base}.`,{h:'Retire as voltas inteiras de 360°.'})]},
+()=>{const as=mix(ALL).slice(0,3);const fns=mix(['sen','cos','tg']);return as.map((a,i)=>{const fn=fns[i],r=fn==='sen'?sinV(a):fn==='cos'?cosV(a):tgV(a);const w=mix(vals.filter(x=>x!==r&&x.replace('−','')!==r.replace('−','')||x!==r)).filter(x=>x!==r);const same=r.startsWith('−')?r.slice(1):'−'+r;return K(`Quanto vale ${fn} ${a}°?`,r,[same,...w.filter(x=>x!==same)],`Ângulo de referência ${refA(a)}° no ${quad(a)}º quadrante. ${fn} ${refA(a)}° = ${fn==='sen'?SV[refA(a)][0]:fn==='cos'?SV[refA(a)][1]:SV[refA(a)][2]}; o sinal vem do quadrante.`,{h:'Reduza ao 1º quadrante e confira o sinal.'})})},
+()=>{const k=R(2,8),a=pick([30,45,60]);const X={30:rd(k,3),45:rd(k,2),60:String(k)}[a],Y={30:String(k),45:rd(k,2),60:rd(k,3)}[a],X2={30:String(k),45:rd(k,2),60:rd(k,3)}[a];
+ const voltas=R(2,9),per=R(2,5);const dir=[[0,'direita'],[90,'cima'],[180,'esquerda'],[270,'baixo']],d=pick(dir);
+ return[K(`Um ponto em um círculo de raio ${2*k} cm está a ${a}° do eixo x. Qual é a sua coordenada y (altura)?`,Y+' cm',[X+' cm',X2+' cm',(2*k)+' cm',rd(k,3)+' cm',rd(2*k,2)+' cm'].filter(x=>x!==Y+' cm'),`y = r·sen θ = ${2*k}·${a===30?'½':a===45?'√2/2':'√3/2'} = ${Y}.`,{h:'y = r·sen θ.'}),
+ K(`No mesmo ponto (raio ${2*k} cm, ${a}°), qual é a coordenada x?`,X+' cm',[Y+' cm',(2*k)+' cm',rd(k,a===60?2:3)+' cm',rd(2*k,2)+' cm'].filter(x=>x!==X+' cm'),`x = r·cos θ = ${2*k}·${a===30?'√3/2':a===45?'√2/2':'½'} = ${X}.`,{h:'x = r·cos θ.'}),
+ K(`Uma roleta de promoção dá 1 volta (360°) em ${per} s. Quantas voltas completas dá em ${per*voltas} s?`,String(voltas),[String(voltas+1),String(voltas*2),String(per)],`${per*voltas} ÷ ${per} = ${voltas} voltas.`,{h:'Divida o tempo total pelo tempo de uma volta.'})]}]});
+/* --- 2º ano: análise combinatória, binômio de Newton, probabilidades --- */
+const fat=n=>n<2?1:n*fat(n-1),Cb=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},rowP=n=>Array.from({length:n+1},(_,k)=>Cb(n,k)),pw=(v,e)=>e===1?v:v+sup(e);
+CT.push({id:'ac',ano:2,ic:'🔐',nm:'Análise combinatória',tt:'Quantos códigos e senhas diferentes existem?',
+idea:'Quando as escolhas vêm uma depois da outra, multiplique as opções de cada etapa. É assim que se conta senhas, códigos de produto e combos. Para pôr n itens em fila, o 1º lugar tem n opções, o 2º tem n − 1… e o produto é n!. Em grupo, a ordem não conta: conte com ordem e divida pelas repetições.',
+f:['Princípio multiplicativo: n₁ × n₂ × n₃','n! = n × (n − 1) × … × 1; 0! = 1','Fila de n itens: n!','Duplas sem ordem: n(n − 1)/2','Combinação: C(n,p) = n!/(p!·(n − p)!)'],
+an:['Multiplique as escolhas','Conte as ordens','Escolha sem ordem'],
+ctx:[{nm:'Código de produto',in:'A loja vai criar o código de cada produto.',st:['letra','algarismo','cor'],un:'códigos',it:'produtos',lug:'na vitrine',pe:'vendedores',pq:'atender no balcão'},
+{nm:'Senha do sistema',in:'A empresa vai criar senhas para o sistema de vendas.',st:['letra','algarismo','símbolo'],un:'senhas',it:'clientes',lug:'na fila do caixa',pe:'funcionários',pq:'fazer o inventário'},
+{nm:'Combo de lanche',in:'A lanchonete monta combos para o almoço.',st:['sanduíche','bebida','sobremesa'],un:'combos',it:'pedidos',lug:'na fila da chapa',pe:'atendentes',pq:'cuidar do caixa'},
+{nm:'Uniforme da equipe',in:'A empresa define o uniforme da equipe.',st:['camisa','calça','boné'],un:'uniformes',it:'documentos',lug:'na pilha do arquivo',pe:'colaboradores',pq:'defender o projeto na feira'},
+{nm:'Código do lote',in:'O estoque nomeia cada lote com um código.',st:['prefixo','número','sufixo'],un:'códigos',it:'volumes',lug:'na doca de entrega',pe:'analistas',pq:'revisar o contrato'}],
+gen:[(c)=>{const[a,b,d]=mix([2,3,4,5]).slice(0,3),[s1,s2,s3]=c.st,s=`Há ${a} opções de ${s1}, ${b} de ${s2} e ${d} de ${s3}.`;return[
+V(`${s} Quantos ${c.un} diferentes dá para ter só com ${s1} e ${s2}?`,a*b,[a+b,a*b*d,a*d],`${a} × ${b} = ${a*b}.`,'',{h:'Cada opção da 1ª etapa combina com todas as da 2ª: multiplique.'}),
+V(`${s} Quantos ${c.un} diferentes dá para ter com ${s1}, ${s2} e ${s3} juntos?`,a*b*d,[a+b+d,a*b,a*d*2],`${a} × ${b} × ${d} = ${a*b*d}.`,'',{h:'Multiplique as três etapas.'}),
+V(`${s} Se a escolha de ${s2} já está decidida, quantos ${c.un} diferentes ainda dá para ter?`,a*d,[a*b*d,a+d,b*d],`${a} × 1 × ${d} = ${a*d}.`,'',{h:'A etapa decidida vale uma opção só.'})]},
+(c)=>{const n=R(4,6),s=`Há ${n} ${c.it} para pôr ${c.lug}.`;return[
+V(`${s} De quantas ordens dá para pôr os ${n}?`,fat(n),[n*n,n*(n-1),n*(n-1)*(n-2)],`${n}! = ${f(fat(n))}.`,'',{h:'Cada lugar tem uma opção a menos que o anterior.'}),
+V(`${s} Se só houver 3 lugares, de quantas ordens dá para ocupá-los?`,n*(n-1)*(n-2),[fat(n),n*(n-1),n*3],`${n} × ${n-1} × ${n-2} = ${n*(n-1)*(n-2)}.`,'',{h:'Pare de multiplicar quando os lugares acabarem.'}),
+V(`${s} Se um deles já está fixo no 1º lugar, de quantas ordens dá para pôr os outros?`,fat(n-1),[fat(n),(n-1)*(n-1),n*(n-1)],`${n-1}! = ${f(fat(n-1))}.`,'',{h:'O que está fixo não entra na contagem.'})]},
+(c)=>{const n=R(5,8),s=`A empresa vai escolher alguns entre ${n} ${c.pe} para ${c.pq}.`;return[
+V(`${s} Se a ordem importasse (chefe e ajudante), quantas duplas dá para formar?`,n*(n-1),[n*(n-1)/2,2*n-1,n*n],`${n} × ${n-1} = ${n*(n-1)}.`,'',{h:'O chefe tem n opções; o ajudante, uma a menos.'}),
+V(`${s} Mas a ordem não importa. Quantas duplas diferentes dá para formar?`,n*(n-1)/2,[n*(n-1),n,n*(n-1)/2+n],`${n*(n-1)} ÷ 2 = ${n*(n-1)/2}.`,'',{h:'Cada dupla foi contada duas vezes.'}),
+V(`${s} Quantos grupos diferentes de 3 dá para formar?`,Cb(n,3),[n*(n-1)*(n-2),n*(n-1)/2,Cb(n,3)+n],`${n*(n-1)*(n-2)} ÷ 6 = ${Cb(n,3)}.`,'',{h:'Cada trio aparece em 6 ordens: divida por 6.'})]}]});
+
+CT.push({id:'bn',ano:2,ic:'🔺',nm:'Binômio de Newton',tt:'De quantas maneiras acontecem k vendas em n clientes?',
+idea:'Cada número do triângulo de Pascal é a soma dos dois que estão acima. A linha n guarda os números C(n,k): as maneiras de escolher k entre n. O binômio (x + y)ⁿ tem n + 1 termos, e o termo com yᵏ é C(n,k)·xⁿ⁻ᵏ·yᵏ. Trocando x e y por 1, a soma dos coeficientes é 2ⁿ.',
+f:['C(n,k) = n!/(k!·(n − k)!)','C(n,k) = C(n,n − k)','Pascal: C(n,k) = C(n−1,k−1) + C(n−1,k)','Termo geral: C(n,k)·xⁿ⁻ᵏ·yᵏ','Número de termos: n + 1','Soma dos coeficientes: 2ⁿ'],
+an:['Leia o triângulo','Expanda o binômio','Some os coeficientes'],
+ctx:[{nm:'Pedidos do dia',in:'Cada pedido do dia é entregue ou devolvido.',x:'entregue',y:'devolvido',xp:'entregues',xv:'são entregues',un:'pedidos',u1:'pedido'},
+{nm:'Clientes na loja',in:'Cada cliente que entra na loja compra ou não compra.',x:'comprador',y:'não comprador',xp:'compradores',xv:'são compradores',un:'clientes',u1:'cliente'},
+{nm:'Prova de V ou F',in:'Uma prova do curso tem questões de verdadeiro ou falso.',x:'V',y:'F',xp:'V',xv:'são V',un:'questões',u1:'questão'},
+{nm:'Boletos do mês',in:'Cada boleto enviado é pago ou fica em atraso.',x:'pago',y:'em atraso',xp:'pagos',xv:'são pagos',un:'boletos',u1:'boleto'},
+{nm:'Equipe do dia',in:'Cada funcionário da escala vem ou falta.',x:'presente',y:'ausente',xp:'presentes',xv:'estão presentes',un:'funcionários',u1:'funcionário'}],
+gen:[(c)=>{const n=R(4,7),j=R(1,n-1),s=`Em cada ${c.u1}, ${c.x} ou ${c.y}.`;return[
+V(`Linha ${n-1} do triângulo de Pascal: ${rowP(n-1).join(', ')}. Que número fica na posição ${j} da linha ${n}? A 1ª posição é a 0.`,Cb(n,j),[Cb(n-1,j),Cb(n-1,j-1),Cb(n,j)+1],`${Cb(n-1,j-1)} + ${Cb(n-1,j)} = ${Cb(n,j)}.`,'',{h:'Some os dois números vizinhos da linha de cima.'}),
+V(`${s} Com ${n} ${c.un}, de quantas maneiras exatamente ${j} ${c.un} ${c.xv}?`,Cb(n,j),[Cb(n,j+1),Cb(n,j-1),n*j,2**n],`C(${n},${j}) = ${Cb(n,j)}.`,'',{h:'É o número da posição certa na linha n.'}),
+V(`${s} E de quantas maneiras exatamente ${n-j} ${c.un} ${c.xv}?`,Cb(n,j),[Cb(n,j+1),Cb(n,j-1),Cb(n,n-j+1)],`C(${n},${n-j}) = C(${n},${j}) = ${Cb(n,j)}.`,'',{h:'A linha é um espelho: C(n,k) = C(n,n − k).'})]},
+(c)=>{const n=R(3,5),k=R(1,n-1),k2=R(1,n-1),m=pick([2,3]);return[
+V(`Quantos termos tem a expansão de (x + y)${sup(n)}?`,n+1,[n,2*n,n*n],`Os expoentes de y vão de 0 a ${n}: ${n+1} termos.`,'',{h:'O expoente 0 também é um termo.'}),
+V(`Qual é o coeficiente do termo ${pw('x',n-k)}·${pw('y',k)} em (x + y)${sup(n)}?`,Cb(n,k),[n*k,Cb(n,k+1),Cb(n,k-1)],`C(${n},${k}) = ${Cb(n,k)}.`,'',{h:'C(n,k) = n!/(k!·(n − k)!).'}),
+V(`Qual é o coeficiente de ${pw('x',n-k2)} em (x + ${m})${sup(n)}?`,Cb(n,k2)*m**k2,[Cb(n,k2),Cb(n,k2)*m*k2,Cb(n,k2)*m],`C(${n},${k2})·${m}${sup(k2)} = ${Cb(n,k2)}·${m**k2} = ${Cb(n,k2)*m**k2}.`,'',{h:`O ${m} entra elevado ao expoente de y.`})]},
+(c)=>{const n=R(3,5),m=pick([2,3]);return[
+V(`Os coeficientes de (x + y)${sup(n)} são ${rowP(n).join(', ')}. Quanto soma tudo?`,2**n,[2*n,n*n,2**n+n],`${rowP(n).join(' + ')} = ${2**n}.`,'',{h:'Some os números da linha.'}),
+V(`Em ${n} ${c.un}, cada um ${c.x} ou ${c.y}. Em quantas das ${2**n} maneiras há pelo menos um ${c.y}?`,2**n-1,[2**n,n,2**n-n],`${2**n} − 1 = ${2**n-1} (só fica de fora a maneira com todos ${c.xp}).`,'',{h:'Tire a única maneira sem nenhum.'}),
+V(`Qual é a soma dos coeficientes de (${m}x + y)${sup(n)}?`,(m+1)**n,[2**n,(m+1)*n,m**n+1],`(${m} + 1)${sup(n)} = ${(m+1)**n}.`,'',{h:'Troque x e y por 1.'})]}]});
+
+CT.push({id:'pb',ano:2,ic:'🎲',nm:'Teoria das probabilidades',tt:'Qual a chance de o cliente comprar?',
+idea:'Probabilidade é a parte dos casos que servem: chance = casos favoráveis ÷ casos possíveis. Em porcentagem, multiplique por 100. A chance do contrário é 100% menos a chance. O "ou" soma (se nunca juntos) e o "e" multiplica (se independentes). Com tentativas de 2 resultados, há 2ⁿ sequências, e C(n,k) delas têm exatamente k sucessos.',
+f:['P = favoráveis ÷ possíveis','Em %: P × 100','Contrário: 100% − P','A ou B (nunca juntos): P(A) + P(B)','A e B (independentes): P(A) × P(B)','A ou B (podem juntos): P(A) + P(B) − P(A e B)','k de n (2 resultados iguais): C(n,k)/2ⁿ'],
+an:['Favoráveis e possíveis','Combine os eventos','Conte as sequências'],
+ctx:[{nm:'Lote de produtos',in:'Um lote de produtos chegou ao estoque.',it:'produtos',m:1,l:['defeituoso','vencido','bom'],lp:['defeituosos','vencidos','bons'],e1:'o fornecedor atrasar a entrega',e2:'o cliente cancelar o pedido',rule:'Cada cliente que entra na loja compra ou não compra, com a mesma chance.',un:'clientes',pk:'clientes que compram',fst:'o 1º cliente compra'},
+{nm:'Cheques recebidos',in:'A empresa recebeu vários cheques no mês.',it:'cheques',m:1,l:['devolvido','sem fundo','bom'],lp:['devolvidos','sem fundo','bons'],e1:'o caixa fechar com diferença',e2:'o cliente atrasar o pagamento',rule:'Cada boleto enviado é pago ou fica em atraso, com a mesma chance.',un:'boletos',pk:'boletos pagos',fst:'o 1º boleto é pago'},
+{nm:'Pedidos da semana',in:'A central recebeu os pedidos da semana.',it:'pedidos',m:1,l:['cancelado','atrasado','entregue'],lp:['cancelados','atrasados','entregues'],e1:'o frete subir',e2:'o estoque acabar',rule:'Cada entrega chega no prazo ou atrasa, com a mesma chance.',un:'entregas',pk:'entregas no prazo',fst:'a 1ª entrega chega no prazo'},
+{nm:'Contratos',in:'O escritório guarda os contratos dos clientes.',it:'contratos',m:1,l:['rescindido','em renovação','ativo'],lp:['rescindidos','em renovação','ativos'],e1:'a empresa perder um cliente grande',e2:'o aluguel subir',rule:'Cada contrato é renovado ou não, com a mesma chance.',un:'contratos',pk:'contratos renovados',fst:'o 1º contrato é renovado'},
+{nm:'Moeda e sorteio',in:'A cada rodada, a equipe joga uma moeda para decidir quem atende primeiro: cara ou coroa.',it:'brindes',m:1,l:['quebrado','repetido','novo'],lp:['quebrados','repetidos','novos'],e1:'chover no dia da feira',e2:'faltar energia',rule:'A cada rodada, a equipe joga uma moeda para decidir quem atende primeiro: cara ou coroa.',un:'jogadas',pk:'caras',fst:'a 1ª jogada dá cara'}],
+gen:[(c)=>{const T=pick([20,25,50,100]),p1=R(1,Math.floor(T/4)),p2=R(1,Math.floor(T/4)),F=T-p1-p2,pc=Math.round(F/T*1e4)/100,s=`Há ${T} ${c.it}: ${p1} ${c.lp[0]}, ${p2} ${c.lp[1]} e o resto ${c.lp[2]}. Um é escolhido ao acaso.`;return[
+V(`${s} Quantos são ${c.lp[2]}?`,F,[p1+p2,T,F+p1],`${T} − ${p1} − ${p2} = ${F}.`,'',{h:'Tire do total os outros tipos.'}),
+V(`${s} Qual a chance, em %, de ser ${c.l[2]}?`,pc,[F,F/T,100-pc],`${F} ÷ ${T} × 100 = ${f(pc)}%.`,'%',{h:'Chance = favoráveis ÷ possíveis; depois × 100.'}),
+V(`${s} Qual a chance, em %, de NÃO ser ${c.l[2]}?`,100-pc,[pc,F,100-pc+p1],`100% − ${f(pc)}% = ${f(100-pc)}%.`,'%',{h:'O contrário completa 100%.'})]},
+(c)=>{const l=[];for(const a of[10,20,25,40,50,60,80])for(const b of[10,20,25,40,50,60,80])if(a*b%100===0&&a+b<=90)l.push([a,b]);const[a,b]=pick(l),ab=a*b/100,s=`Evento A: ${c.e1}, com ${a}% de chance. Evento B: ${c.e2}, com ${b}% de chance.`;return[
+V(`${s} Qual a chance, em %, de A não acontecer?`,100-a,[a,b,100-a-b],`100% − ${a}% = ${100-a}%.`,'%',{h:'O contrário completa 100%.'}),
+V(`${s} Se A e B nunca acontecem juntos, qual a chance, em %, de acontecer A ou B?`,a+b,[ab,a*b,Math.abs(a-b)],`${a}% + ${b}% = ${a+b}%.`,'%',{h:'Nunca juntos: some.'}),
+V(`${s} Se A e B não dependem um do outro, qual a chance, em %, de acontecerem os dois?`,ab,[a+b,a*b,a+b-ab],`${a} × ${b} ÷ 100 = ${f(ab)}%.`,'%',{h:'O "e" multiplica as chances.'})]},
+(c)=>{const n=pick([2,3,4]),q=pick([1,2,3].filter(x=>x<=n&&!(n===4&&x===4))),T=2**n,Cq=Cb(n,q),p=Math.round(Cq/T*1e4)/100,cd=Math.round(Cb(n-1,q-1)/2**(n-1)*1e4)/100,s=`${c.rule} Vão ser ${n} ${c.un}.`;return[
+V(`${s} Quantas sequências diferentes existem?`,T,[2*n,n*n,T+n],`2${sup(n)} = ${T}.`,'',{h:'Cada tentativa tem 2 resultados: multiplique.'}),
+V(`${s} Qual a chance, em %, de o número de ${c.pk} ser exatamente ${q}?`,p,[Cq,Cq/T,100-p],`C(${n},${q}) ÷ ${T} × 100 = ${Cq} ÷ ${T} × 100 = ${f(p)}%.`,'%',{h:`Favoráveis: C(${n},${q}). Possíveis: ${T}.`}),
+V(`${s} Sabendo que ${c.fst}, qual a chance, em %, de o total de ${c.pk} ser exatamente ${q}?`,cd,[p,Cb(n-1,q-1),cd+10],`Sobram ${n-1} ${c.un}: C(${n-1},${q-1}) ÷ ${2**(n-1)} × 100 = ${f(cd)}%.`,'%',{h:'O 1º já aconteceu: conte só as outras tentativas.'})]}]});
+/* ===== 3º ANO ===== */
+const sub=(c,k)=>k===0?String(c):`${c} − ${pi(k)}`;
+const CTX3=(a)=>a;
+/* --- geometria plana: área e perímetro --- */
+CT.push({id:'pv',ano:3,ic:'🖼️',nm:'Geometria plana: área e perímetro',tt:'Quantos metros quadrados tem o salão e quanto de rodapé?',
+idea:'Área é a superfície (em m²); perímetro é o contorno. Em círculos e setores a resposta fica em função de π. Quando precisar de número, use π = 3.',
+f:['Retângulo: A = b·h; P = 2(b + h)','Triângulo: A = b·h/2','Círculo: A = πr²; C = 2πr','Setor: A = (θ/360)·πr²; arco = (θ/360)·2πr','Composto: some ou subtraia as áreas'],
+an:['Retângulos e triângulos','Círculos e setores','Figuras compostas'],
+ctx:[{nm:'A placa de propaganda',in:'A placa é um retângulo; o gráfico precisa da área e do contorno.'},{nm:'O logo redondo',in:'O logo da empresa é recortado em círculo.'},{nm:'O piso do salão',in:'O piso é um retângulo com recortes circulares dos pilares.'},{nm:'O gráfico de pizza',in:'O gráfico de pizza do relatório usa setores de círculo.'},{nm:'O letreiro da fachada',in:'O letreiro junta quadrado, triângulo e círculo.'}],
+gen:[(c)=>{const b=R(5,20),h=R(3,15),s=R(3,12);return[
+V(`Um retângulo de ${b} m por ${h} m. Qual é a área?`,b*h,[2*(b+h),b+h,b*h/2],`A = b·h = ${b}·${h} = ${b*h} m².`,' m²',{h:'Área do retângulo: base × altura.'}),
+V(`O mesmo retângulo de ${b} m por ${h} m. Qual é o perímetro?`,2*(b+h),[b*h,b+h,2*b*h],`P = 2(${b} + ${h}) = ${2*(b+h)} m.`,' m',{h:'Some os quatro lados.'}),
+V(`Um triângulo de base ${2*s} m e altura ${h} m. Qual é a área?`,s*h,[2*s*h,2*s+h,s+h],`A = ${2*s}·${h}/2 = ${s*h} m².`,' m²',{h:'Triângulo: base × altura ÷ 2.'})]},
+(c)=>{const r=R(2,10),S=[[90,[2,4,6,8,10]],[180,[2,4,6,8,10]],[60,[6,12]],[120,[3,6,9]]],[th,rs]=pick(S),rr=pick(rs);const area=rr*rr*th/360,arc=rr*th/180;return[
+K(`Um círculo de raio ${r} m. Qual é a área?`,pi(r*r)+' m²',[pi(2*r)+' m²',pi(r)+' m²',pi(2*r*r)+' m²'],`A = πr² = π·${r}² = ${pi(r*r)}.`,{h:'A = πr².'}),
+K(`Um círculo de raio ${r} m. Qual é o comprimento da circunferência?`,pi(2*r)+' m',[pi(r*r)+' m',pi(r)+' m',pi(4*r)+' m'],`C = 2πr = ${pi(2*r)}.`,{h:'C = 2πr.'}),
+K(`Um setor de ${th}° num círculo de raio ${rr} m. Qual é a área do setor?`,pi(area)+' m²',[pi(rr*rr)+' m²',pi(area*2)+' m²',pi(rr)+' m²',pi(area+rr)+' m²',pi(area*3)+' m²'],`A = (${th}/360)·π·${rr}² = ${pi(area)}.`,{h:'Fração do círculo: θ/360.'})]},
+(c)=>{const b=R(6,14)*2,h=R(5,12),r=R(1,3);return[
+K(`Salão de ${b} m por ${h} m com um recorte circular de raio ${r} m. Qual é a área restante?`,`${b*h} − ${pi(r*r)}`,[`${b*h} + ${pi(r*r)}`,`${b*h} − ${pi(2*r)}`,`${b*h} − ${pi(r)}`],`Área do retângulo (${b*h}) menos a do círculo (${pi(r*r)}).`,{h:'Subtraia a área do recorte.'}),
+V(`Mesmo salão, usando π = 3, qual é a área restante?`,b*h-3*r*r,[b*h,b*h+3*r*r,b*h-6*r],`${b*h} − 3·${r*r} = ${b*h-3*r*r} m².`,' m²',{h:'Troque π por 3.'}),
+K(`Um semicírculo de raio ${r+2} m (com o diâmetro). Qual é o perímetro?`,`${pi(r+2)} + ${2*(r+2)}`,[`${pi(2*(r+2))} + ${2*(r+2)}`,pi(r+2),`${pi(r+2)} + ${r+2}`],`Meia circunferência (π·r) mais o diâmetro (2r).`,{h:'Contorno = arco + diâmetro.'})]}]});
+
+/* --- inscritas e circunscritas --- */
+const IC={tri:{nm:'triângulo equilátero',L:k=>6*k,R:k=>rd(2*k,3),r:k=>rd(k,3)},qua:{nm:'quadrado',L:k=>2*k,R:k=>rd(k,2),r:k=>String(k)},hex:{nm:'hexágono regular',L:k=>2*k,R:k=>String(2*k),r:k=>rd(k,3)}};
+const wr=(t,k,fnn)=>[IC[t][fnn==='R'?'r':'R'](k),...Object.keys(IC).filter(x=>x!==t).map(x=>IC[x][fnn](k)),rd(k,2),rd(2*k,3)].filter(x=>x!==IC[t][fnn](k));
+CT.push({id:'ic',ano:3,ic:'⬡',nm:'Figuras inscritas e circunscritas',tt:'Que tamanho tem o logo dentro do círculo?',
+idea:'Uma figura inscrita tem os vértices sobre a circunferência (que é circunscrita à figura). O raio R vai do centro ao vértice; o raio da circunferência inscrita (apótema r) vai do centro ao meio do lado. Veremos triângulo equilátero, quadrado e hexágono.',
+f:['Triângulo (lado l): R = l√3/3; r = l√3/6','Quadrado: R = l√2/2; r = l/2','Hexágono: R = l; r = l√3/2','Área do círculo: πR²'],
+an:['Raio da circunferência circunscrita','Raio da circunferência inscrita','Áreas e lados'],
+ctx:[{nm:'Logo em círculo',in:'O logo é um quadrado dentro de um círculo.'},{nm:'Mesa hexagonal',in:'A mesa de reunião é um hexágono dentro de uma circunferência.'},{nm:'Canteiro da entrada',in:'O canteiro hexagonal cabe dentro de um círculo de grama.'},{nm:'Placa triangular',in:'A placa de aviso é um triângulo equilátero dentro de um círculo.'},{nm:'Toldo circular',in:'O toldo redondo cobre uma mesa quadrada ou hexagonal.'}],
+gen:[()=>{const ts=mix(['tri','qua','hex']);return ts.map(t=>{const k=R(2,6),L=IC[t].L(k);return K(`Um ${IC[t].nm} de lado ${L} cm. Qual é o raio da circunferência circunscrita (que passa pelos vértices)?`,IC[t].R(k)+' cm',wr(t,k,'R').map(x=>x+' cm'),`R = ${t==='tri'?'l√3/3':t==='qua'?'l√2/2':'l'} para o ${IC[t].nm}: R = ${IC[t].R(k)}.`,{h:'Use a tabela de fórmulas: R em função do lado.'})})},
+()=>{const ts=mix(['tri','qua','hex']);return ts.map(t=>{const k=R(2,6),L=IC[t].L(k);return K(`Um ${IC[t].nm} de lado ${L} cm. Qual é o raio da circunferência inscrita (que toca o meio dos lados)?`,IC[t].r(k)+' cm',wr(t,k,'r').map(x=>x+' cm'),`r = ${t==='tri'?'l√3/6':t==='qua'?'l/2':'l√3/2'} para o ${IC[t].nm}: r = ${IC[t].r(k)}.`,{h:'O raio inscrito (apótema) é menor que o circunscrito.'})})},
+()=>{const k=R(2,6);return[
+K(`Um quadrado de lado ${2*k} cm está inscrito numa circunferência. Qual é a área do círculo?`,pi(2*k*k)+' cm²',[pi(k*k)+' cm²',pi(4*k*k)+' cm²',pi(k)+' cm²'],`R = ${rd(k,2)}; área = π·R² = π·${2*k*k} = ${pi(2*k*k)}.`,{h:'Ache R e depois πR².'}),
+K(`Um hexágono regular de lado ${2*k} cm tem uma circunferência inscrita. Qual é a área desse círculo?`,pi(3*k*k)+' cm²',[pi(4*k*k)+' cm²',pi(k*k)+' cm²',pi(2*k*k)+' cm²'],`r = ${rd(k,3)}; área = π·r² = π·${3*k*k} = ${pi(3*k*k)}.`,{h:'Ache r e depois πr².'}),
+K(`Um triângulo equilátero está inscrito numa circunferência de raio ${k} cm. Qual é o lado do triângulo?`,rd(k,3)+' cm',[rd(k,2)+' cm',(2*k)+' cm',k+' cm'],`R = l√3/3 ⇒ l = R·3/√3 = R√3 = ${rd(k,3)}.`,{h:'l = R√3.'})]}]});
+
+/* --- poliedros --- */
+const PFV={prisma:{F:n=>n+2,V:n=>2*n,A:n=>3*n},'pirâmide':{F:n=>n+1,V:n=>n+1,A:n=>2*n}};
+CT.push({id:'po',ano:3,ic:'🧊',nm:'Poliedros',tt:'Quantos vértices tem a embalagem?',
+idea:'Poliedro é um sólido de faces planas. Faces (F), vértices (V) e arestas (A) obedecem à relação de Euler: V − A + F = 2. Caixas, dados e embalagens são feitos desses polígonos.',
+f:['Euler: V − A + F = 2','Prisma de base com n lados: F = n + 2, V = 2n, A = 3n','Pirâmide de base com n lados: F = n + 1, V = n + 1, A = 2n','Faces triangulares t e quadrangulares q: A = (3t + 4q)/2'],
+an:['Conte as partes','Relação de Euler','Monte pelas faces'],
+ctx:[{nm:'Embalagem de produto',in:'Uma caixa de produto é um poliedro: faces, vértices e arestas.'},{nm:'Dado de sorteio',in:'Os dados do sorteio da loja são poliedros: cubo, tetraedro, octaedro…'},{nm:'Peça de vitrine',in:'A peça de acrílico da vitrine é um prisma.'},{nm:'Troféu de vendas',in:'O troféu do vendedor do mês é uma pirâmide.'},{nm:'Caixa de presente',in:'A caixa de presente tem faces retangulares e triangulares.'}],
+gen:[()=>{const mk=(s,n)=>{const p=PFV[s];return[K(`Quantas faces tem uma ${s==='prisma'?'prisma':'pirâmide'} de base com ${n} lados?`.replace('uma prisma','um prisma'),String(p.F(n)),[String(p.F(n)-1),String(p.F(n)+1)],`${s==='prisma'?'n laterais + 2 bases':'n laterais + 1 base'} = ${p.F(n)}.`,{h:'Conte as laterais e some as bases.'}),
+ K(`Quantos vértices tem ${s==='prisma'?'um prisma':'uma pirâmide'} de base com ${n} lados?`,String(p.V(n)),[String(p.V(n)+n),String(p.V(n)-1)],s==='prisma'?`${n} em cada base: 2·${n}.`:`${n} na base e 1 no topo.`,{h:'Conte os cantos das bases e do topo.'}),
+ K(`Quantas arestas tem ${s==='prisma'?'um prisma':'uma pirâmide'} de base com ${n} lados?`,String(p.A(n)),[String(p.A(n)+n),String(p.A(n)-1)],s==='prisma'?`${n} + ${n} + ${n} = ${3*n}.`:`${n} na base e ${n} subindo ao topo: ${2*n}.`,{h:'Some arestas das bases e as que ligam.'})]};
+ return pick([mk('prisma',R(3,9)),mk('pirâmide',R(3,9))])},
+()=>{const mk=()=>{const V=R(5,16),F=R(5,14);return[V,V+F-2,F]};const[V1,A1,F1]=mk(),[V2,A2,F2]=mk(),[V3,A3,F3]=mk();return[
+V(`Um poliedro tem ${V1} vértices e ${F1} faces. Quantas arestas?`,A1,[V1+F1,A1+1,V1+F1+2],`V − A + F = 2 ⇒ A = V + F − 2 = ${A1}.`,'',{h:'Isole A na relação de Euler.'}),
+V(`Um poliedro tem ${A2} arestas e ${F2} faces. Quantos vértices?`,V2,[A2+F2,V2+1,A2-F2],`V = 2 + A − F = ${V2}.`,'',{h:'V = 2 + A − F.'}),
+V(`Um poliedro tem ${V3} vértices e ${A3} arestas. Quantas faces?`,F3,[A3-V3,F3+1,A3+V3],`F = 2 − V + A = ${F3}.`,'',{h:'F = 2 − V + A.'})]},
+()=>{const t=pick([2,4,6,8]),q=R(1,5),A=(3*t+4*q)/2,F=t+q,Vv=2+A-F;return[
+V(`Um poliedro tem ${t} faces triangulares e ${q} quadrangulares. Quantas faces?`,F,[t*q,t+q+1,3*t+4*q],`${t} + ${q} = ${F}.`,'',{h:'Some as faces.'}),
+V(`Esse poliedro (${t} triangulares e ${q} quadrangulares): quantas arestas?`,A,[3*t+4*q,t+q,A+1],`Cada aresta é de duas faces: (3·${t} + 4·${q})/2 = ${A}.`,'',{h:'Conte os lados de todas as faces e divida por 2.'}),
+V(`Esse mesmo poliedro: quantos vértices?`,Vv,[A+F,A-F,Vv+1],`V = 2 + A − F = 2 + ${A} − ${F} = ${Vv}.`,'',{h:'Use Euler com A e F.'})]}]});
+
+/* --- prismas --- */
+const DG=[[1,2,2,3],[2,3,6,7],[4,4,7,9],[1,4,8,9],[2,6,9,11],[6,6,7,11],[3,4,12,13],[2,5,14,15],[4,8,8,12],[2,10,11,15]];
+CT.push({id:'pm',ano:3,ic:'📦',nm:'Prismas',tt:'Quanto espaço ocupa a caixa de papelão no estoque?',
+idea:'Volume de prisma = área da base × altura. Área total = 2 bases + laterais. No paralelepípedo, a diagonal vale √(a² + b² + c²); no cubo de aresta a, a√3.',
+f:['V = Aᵦ · h','Paralelepípedo: V = a·b·c; A = 2(ab + ac + bc)','Diagonal: d = √(a² + b² + c²)','Cubo: V = a³; A = 6a²; d = a√3','Base triângulo equilátero: l²√3/4','Base hexágono regular: 3l²√3/2'],
+an:['Paralelepípedo','Diagonal','Prismas de base regular'],
+ctx:[{nm:'Caixa de papelão',in:'O pedido sai numa caixa de papelão. Quanto cabe? Quanto de papelão é preciso?'},{nm:'Caixa do produto',in:'A caixa do produto tem forma de paralelepípedo.'},{nm:'Sala do escritório',in:'A sala retangular precisa de ar-condicionado: depende do volume.'},{nm:'Container de carga',in:'Um container de carga: volume e a maior barra que cabe pela diagonal.'},{nm:'Cubo de brindes',in:'A caixa cúbica de brindes tem arestas iguais.'}],
+gen:[()=>{const[a,b,c]=pick(DG);return[
+V(`Caixa de ${a} × ${b} × ${c} dm. Qual é o volume?`,a*b*c,[a+b+c,2*(a*b+a*c+b*c),a*b+c],`V = ${a}·${b}·${c} = ${a*b*c} dm³.`,' dm³',{h:'Multiplique as três arestas.'}),
+V(`Caixa de ${a} × ${b} × ${c} dm. Qual é a área total da superfície?`,2*(a*b+a*c+b*c),[a*b*c,a*b+a*c+b*c,2*a*b*c],`A = 2(${a*b} + ${a*c} + ${b*c}) = ${2*(a*b+a*c+b*c)} dm².`,' dm²',{h:'São seis faces, em três pares.'}),
+V(`Cubo de aresta ${a+1} dm. Qual é o volume?`,(a+1)**3,[3*(a+1),6*(a+1)**2,(a+1)**2],`V = a³ = ${(a+1)**3} dm³.`,' dm³',{h:'a elevado ao cubo.'})]},
+()=>{const t=mix(DG).slice(0,2),k=R(2,8);return[
+V(`Qual é a diagonal de uma caixa de ${t[0][0]} × ${t[0][1]} × ${t[0][2]} dm?`,t[0][3],[t[0][0]+t[0][1]+t[0][2],t[0][3]+1,t[0][3]-1],`d² = ${t[0][0]}² + ${t[0][1]}² + ${t[0][2]}² = ${t[0][3]**2}; d = ${t[0][3]}.`,' dm',{h:'d = √(a² + b² + c²).'}),
+V(`Qual é a diagonal de uma caixa de ${t[1][0]} × ${t[1][1]} × ${t[1][2]} dm?`,t[1][3],[t[1][0]+t[1][1]+t[1][2],t[1][3]+2,t[1][3]-1],`d² = ${t[1][3]**2}; d = ${t[1][3]}.`,' dm',{h:'Some os quadrados e tire a raiz.'}),
+K(`Qual é a diagonal de um cubo de aresta ${k} dm?`,rd(k,3)+' dm',[rd(k,2)+' dm',(3*k)+' dm',rd(3*k,1)+' dm'],`d = a√3 = ${rd(k,3)}.`,{h:'d = a√3.'})]},
+()=>{const k=R(1,4),h=R(2,6);return[
+K(`Prisma de base triângulo equilátero de lado ${2*k} dm e altura ${h} dm. Qual é o volume?`,rd(k*k*h,3)+' dm³',[rd(2*k*k*h,3)+' dm³',rd(k*k*h,2)+' dm³',rd(4*k*k*h,3)+' dm³'],`Base = (2k)²√3/4 = ${rd(k*k,3)}; V = base·h = ${rd(k*k*h,3)}.`,{h:'Área da base = l²√3/4.'}),
+K(`Prisma de base hexágono regular de lado ${2*k} dm e altura ${h} dm. Qual é o volume?`,rd(6*k*k*h,3)+' dm³',[rd(3*k*k*h,3)+' dm³',rd(12*k*k*h,3)+' dm³',rd(6*k*k*h,2)+' dm³'],`Base = 3l²√3/2 = ${rd(6*k*k,3)}; V = ${rd(6*k*k*h,3)}.`,{h:'Área da base = 3l²√3/2.'}),
+V(`Prisma hexagonal de lado ${2*k} dm e altura ${h} dm. Qual é a área das faces laterais (soma)?`,12*k*h,[6*k*h,2*k*h,12*k+h],`6 faces de ${2*k}·${h}: ${12*k*h} dm².`,' dm²',{h:'6 retângulos iguais.'})]}]});
+
+/* --- pirâmides --- */
+const PT=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[4,3,5],[12,5,13],[8,6,10]];
+CT.push({id:'pi',ano:3,ic:'🔺',nm:'Pirâmides',tt:'Quanto cabe numa embalagem em forma de pirâmide?',
+idea:'Volume da pirâmide = ⅓ · área da base · altura. A altura (h), a metade do lado da base (m) e a apótema lateral (g) formam um triângulo retângulo: g² = h² + m².',
+f:['V = ⅓ · Aᵦ · h','Base quadrada de lado l = 2m','g² = h² + m²','Área lateral = 4 · (l·g/2) = 2·l·g','Área total = l² + 2·l·g'],
+an:['Volume','Apótema lateral','Áreas'],
+ctx:[{nm:'Display de balcão',in:'O display do balcão tem forma de pirâmide de base quadrada.'},{nm:'Peso de papel',in:'O peso de papel de brinde é uma pirâmide de vidro.'},{nm:'Telhado da guarita',in:'O telhado da guarita é uma pirâmide.'},{nm:'Embalagem de chá',in:'A embalagem de chá é uma pirâmide de base quadrada.'},{nm:'Pilha de areia',in:'A pilha de areia da obra tem forma de pirâmide.'}],
+gen:[()=>{const t=mix(PT).slice(0,3);return t.map(([m,h,g])=>V(`Pirâmide de base quadrada de lado ${2*m} cm e altura ${h} cm. Qual é o volume?`,4*m*m*h/3,[4*m*m*h,m*m*h/3,2*m*h],`V = ⅓·(${2*m})²·${h} = ${4*m*m*h/3} cm³.`,' cm³',{h:'V = ⅓·base·altura.'}))},
+()=>{const t=mix(PT).slice(0,3);return t.map(([m,h,g])=>V(`Pirâmide de base quadrada de lado ${2*m} cm e altura ${h} cm. Qual é a apótema lateral g?`,g,[m+h,h+1,g+2],`g² = ${h}² + ${m}² = ${g*g}; g = ${g} cm.`,' cm',{h:'g² = h² + m², com m a metade do lado.'}))},
+()=>{const t=mix(PT).slice(0,3);const[a,b,c]=t;return[
+V(`Base quadrada de lado ${2*a[0]} cm e apótema lateral ${a[2]} cm. Qual é a área lateral?`,4*a[0]*a[2],[2*a[0]*a[2],a[0]*a[2],4*a[0]*a[0]],`4 triângulos de base ${2*a[0]} e altura ${a[2]}: 2·${2*a[0]}·${a[2]} = ${4*a[0]*a[2]} cm².`,' cm²',{h:'São 4 triângulos iguais.'}),
+V(`Base quadrada de lado ${2*b[0]} cm e apótema lateral ${b[2]} cm. Qual é a área total?`,4*b[0]*b[0]+4*b[0]*b[2],[4*b[0]*b[2],2*b[0]*b[0]+4*b[0]*b[2],4*b[0]*b[0]],`Base ${4*b[0]*b[0]} + lateral ${4*b[0]*b[2]} = ${4*b[0]*b[0]+4*b[0]*b[2]} cm².`,' cm²',{h:'Base + laterais.'}),
+V(`Uma pirâmide de lado da base ${2*c[0]} cm e altura ${c[1]} cm. Qual é a área da base?`,4*c[0]*c[0],[2*c[0],c[0]*c[0],4*c[0]],`(${2*c[0]})² = ${4*c[0]*c[0]} cm².`,' cm²',{h:'Base quadrada: lado ao quadrado.'})]}]});
+
+/* --- esfera --- */
+CT.push({id:'es',ano:3,ic:'⚽',nm:'Esfera',tt:'Quanto vale o volume da bola promocional?',
+idea:'Esfera de raio r: volume V = 4πr³/3 e superfície A = 4πr². Bolas, globos e cúpulas são esferas. Se o raio dobra, o volume fica 8 vezes maior.',
+f:['V = 4πr³/3','A = 4πr²','Hemisfério: V = 2πr³/3','Raio dobra: V × 8; A × 4','Com π = 3: V = 4r³; A = 12r²'],
+an:['Volume e área','Hemisfério','Com número (π = 3)'],
+ctx:[{nm:'Bola promocional',in:'A bola promocional da loja tem raio conhecido.'},{nm:'Globo da vitrine',in:'O globo terrestre da vitrine é uma esfera.'},{nm:'Lâmpada esférica',in:'A lâmpada esférica do salão tem raio conhecido.'},{nm:'Bola de Natal',in:'A bola de Natal da decoração é uma esfera.'},{nm:'Cúpula do balcão',in:'A cúpula de vidro do balcão é um hemisfério.'}],
+gen:[()=>{const r=pick([3,6,9]),r2=R(2,9);return[
+K(`Esfera de raio ${r} cm. Qual é o volume?`,pi(4*r**3/3)+' cm³',[pi(4*r*r)+' cm³',pi(r**3)+' cm³',pi(4*r**3)+' cm³'],`V = 4π·${r}³/3 = ${pi(4*r**3/3)}.`,{h:'V = 4πr³/3.'}),
+K(`Esfera de raio ${r2} cm. Qual é a área da superfície?`,pi(4*r2*r2)+' cm²',[pi(4*r2**3/3)+' cm²',pi(2*r2*r2)+' cm²',pi(r2*r2)+' cm²'],`A = 4π·${r2}² = ${pi(4*r2*r2)}.`,{h:'A = 4πr².'}),
+K(`Esfera de diâmetro ${2*r} cm. Qual é o volume?`,pi(4*r**3/3)+' cm³',[pi(4*(2*r)**3/3)+' cm³',pi(4*r*r)+' cm³',pi(r**3)+' cm³'],`Diâmetro ${2*r} ⇒ raio ${r}. V = ${pi(4*r**3/3)}.`,{h:'O raio é metade do diâmetro.'})]},
+()=>{const r=pick([3,6,9]);return[
+K(`Hemisfério de raio ${r} cm. Qual é o volume?`,pi(2*r**3/3)+' cm³',[pi(4*r**3/3)+' cm³',pi(r**3)+' cm³',pi(2*r*r)+' cm³'],`Metade de 4πr³/3: ${pi(2*r**3/3)}.`,{h:'Metade da esfera.'}),
+K(`Esfera de raio ${r} cm: qual é o volume do hemisfério e da esfera inteira, respectivamente?`,`${pi(2*r**3/3)} e ${pi(4*r**3/3)}`,[`${pi(4*r**3/3)} e ${pi(2*r**3/3)}`,`${pi(2*r**3/3)} e ${pi(2*r**3)}`],`O hemisfério é metade da esfera.`,{h:'A esfera é o dobro do hemisfério.'}),
+V(`Quantas vezes cabe o hemisfério de raio ${r} cm na esfera de raio ${r} cm?`,2,[3,4],`A esfera tem o dobro do volume do hemisfério.`,' vezes',{h:'Hemisfério é metade.'})]},
+()=>{const r=R(2,9);return[
+V(`Usando π = 3, qual é o volume (cm³) de uma esfera de raio ${r} cm?`,4*r**3,[12*r*r,4*r*r,3*r**3],`V = 4·3·r³/3 = 4r³ = ${4*r**3}.`,' cm³',{h:'V = 4π r³/3 com π = 3.'}),
+V(`Usando π = 3, qual é a área (cm²) de uma esfera de raio ${r} cm?`,12*r*r,[4*r**3,12*r,3*r*r],`A = 4·3·r² = ${12*r*r}.`,' cm²',{h:'A = 4πr² com π = 3.'}),
+K(`Se o raio de uma esfera dobra, o volume fica…`,'8 vezes maior',['2 vezes maior','4 vezes maior'],`V depende de r³: 2³ = 8.`,{h:'O raio está elevado ao cubo.'})]}]});
+
+/* --- cilindros --- */
+CT.push({id:'cl',ano:3,ic:'🛢️',nm:'Cilindros',tt:'Quanto cabe numa lata ou num tambor?',
+idea:'Cilindro: V = π·r²·h. A superfície lateral, se desenrolada, é um retângulo 2πr por h. A área total soma duas bases. Latas, tambores e bobinas são cilindros.',
+f:['V = π·r²·h','Lateral: Aₗ = 2π·r·h','Total: A = 2π·r(r + h)','Com π = 3: V = 3r²h'],
+an:['Volume','Área lateral e total','Com número (π = 3)'],
+ctx:[{nm:'A lata do produto',in:'A lata do produto é um cilindro: o volume e a embalagem importam.'},{nm:'O tambor de estoque',in:'O tambor de estoque tem raio e altura conhecidos.'},{nm:'A bobina de papel',in:'A bobina de papel da impressora é um cilindro.'},{nm:'O tubo de PVC',in:'O tubo de PVC da obra é um cilindro longo.'},{nm:'O copo de café',in:'O copo de café da equipe é um cilindro.'}],
+gen:[()=>{const r=R(2,8),h=R(3,12);return[
+K(`Cilindro de raio ${r} cm e altura ${h} cm. Qual é o volume?`,pi(r*r*h)+' cm³',[pi(2*r*h)+' cm³',pi(r*h)+' cm³',pi(r*r)+' cm³'],`V = π·${r}²·${h} = ${pi(r*r*h)}.`,{h:'V = πr²h.'}),
+K(`Cilindro de raio ${r} cm e altura ${h} cm. Qual é a área da base?`,pi(r*r)+' cm²',[pi(2*r)+' cm²',pi(r*h)+' cm²',pi(r*r*h)+' cm²'],`πr² = ${pi(r*r)}.`,{h:'A base é um círculo.'}),
+K(`Cilindro de diâmetro ${2*r} cm e altura ${h} cm. Qual é o volume?`,pi(r*r*h)+' cm³',[pi(4*r*r*h)+' cm³',pi(2*r*h)+' cm³',pi(r*h)+' cm³'],`Raio = ${r}; V = ${pi(r*r*h)}.`,{h:'Raio é metade do diâmetro.'})]},
+()=>{const r=R(2,8),h=R(3,12);return[
+K(`Cilindro de raio ${r} cm e altura ${h} cm. Qual é a área lateral?`,pi(2*r*h)+' cm²',[pi(r*r*h)+' cm²',pi(r*h)+' cm²',pi(2*r*r)+' cm²'],`Aₗ = 2π·${r}·${h} = ${pi(2*r*h)}.`,{h:'Desenrolada, é um retângulo 2πr por h.'}),
+K(`Cilindro de raio ${r} cm e altura ${h} cm. Qual é a área total?`,pi(2*r*(r+h))+' cm²',[pi(2*r*h)+' cm²',pi(2*r*r)+' cm²',pi(r*(r+h))+' cm²'],`Lateral ${pi(2*r*h)} + 2 bases ${pi(2*r*r)} = ${pi(2*r*(r+h))}.`,{h:'Lateral + duas bases.'}),
+K(`Qual é o comprimento do retângulo da superfície lateral desenrolada (raio ${r} cm)?`,pi(2*r)+' cm',[pi(r)+' cm',pi(r*r)+' cm',(2*r)+' cm'],`É o contorno da base: 2πr = ${pi(2*r)}.`,{h:'O comprimento é a circunferência da base.'})]},
+()=>{const r=R(2,8),h=R(3,12);return[
+V(`Usando π = 3, qual é o volume de um cilindro de raio ${r} cm e altura ${h} cm?`,3*r*r*h,[6*r*h,3*r*h,3*r*r],`V = 3·${r}²·${h} = ${3*r*r*h} cm³.`,' cm³',{h:'V = π r² h com π = 3.'}),
+V(`Usando π = 3, qual é a área lateral de um cilindro de raio ${r} cm e altura ${h} cm?`,6*r*h,[3*r*r*h,3*r*h,6*r*r],`2·3·${r}·${h} = ${6*r*h} cm².`,' cm²',{h:'2πrh com π = 3.'}),
+K(`Se a altura de um cilindro dobra (o raio fica igual), o volume fica…`,'2 vezes maior',['4 vezes maior','8 vezes maior'],`V é proporcional à altura.`,{h:'V = πr²h: o h aparece uma vez.'})]}]});
+
+/* --- cones --- */
+CT.push({id:'cn',ano:3,ic:'📢',nm:'Cones',tt:'Quanto cabe num funil ou numa casquinha?',
+idea:'Cone de raio r, altura h e geratriz g (g² = r² + h²). Volume = ⅓πr²h. Área lateral = π·r·g. Área total = π·r(r + g).',
+f:['g² = r² + h²','V = ⅓·π·r²·h','Aₗ = π·r·g','A = π·r·(r + g)'],
+an:['Volume','Geratriz','Áreas'],
+ctx:[{nm:'Cone de sinalização',in:'O cone de sinalização do estacionamento.'},{nm:'Funil do estoque',in:'Um funil é um cone: o volume diz quanto cabe.'},{nm:'Luminária',in:'A luminária de mesa tem cúpula em forma de cone.'},{nm:'Casquinha de sorvete',in:'A casquinha de sorvete da lanchonete é um cone.'},{nm:'Chapéu de festa',in:'O chapéu de festa do aniversário da empresa é um cone.'}],
+gen:[()=>{const t=mix(PT).slice(0,3);return t.map(([r,h,g])=>K(`Cone de raio ${r} cm e altura ${h} cm. Qual é o volume?`,pi(r*r*h/3)+' cm³',[pi(r*r*h)+' cm³',pi(r*h/3)+' cm³',pi(r*r*g/3)+' cm³'].filter(x=>x!==pi(r*r*h/3)+' cm³'),`V = ⅓·π·${r}²·${h} = ${pi(r*r*h/3)}.`,{h:'V = ⅓πr²h.'}))},
+()=>{const t=mix(PT).slice(0,3);return t.map(([r,h,g])=>V(`Cone de raio ${r} cm e altura ${h} cm. Qual é a geratriz?`,g,[r+h,g+1,g-1],`g² = ${r}² + ${h}² = ${g*g}; g = ${g} cm.`,' cm',{h:'g² = r² + h².'}))},
+()=>{const t=mix(PT).slice(0,3);const[a,b,c]=t;return[
+K(`Cone de raio ${a[0]} cm e geratriz ${a[2]} cm. Qual é a área lateral?`,pi(a[0]*a[2])+' cm²',[pi(a[0]*a[1])+' cm²',pi(a[0]*a[0])+' cm²',pi(a[0]*(a[0]+a[2]))+' cm²'],`Aₗ = π·r·g = π·${a[0]}·${a[2]} = ${pi(a[0]*a[2])}.`,{h:'Aₗ = π r g.'}),
+K(`Cone de raio ${b[0]} cm e geratriz ${b[2]} cm. Qual é a área total?`,pi(b[0]*(b[0]+b[2]))+' cm²',[pi(b[0]*b[2])+' cm²',pi(b[0]*b[0])+' cm²',pi(b[0]*(b[0]+b[1]))+' cm²'],`π·r·(r + g) = ${pi(b[0]*(b[0]+b[2]))}.`,{h:'Lateral + base.'}),
+K(`Um cone tem a mesma base e a mesma altura que um cilindro. Quantos cones enchem o cilindro?`,'3',['2','4'],`V cone = ⅓ V cilindro.`,{h:'V cone = ⅓πr²h.'})]}]});
+/* --- troncos --- */
+CT.push({id:'tc',ano:3,ic:'🔭',nm:'Troncos de pirâmide e de cone',tt:'Qual é o volume do copo descartável?',
+idea:'Tronco é o que sobra quando cortamos o topo de uma pirâmide ou de um cone com um plano paralelo à base. Copos, baldes e vasos são troncos de cone. Sólidos semelhantes: se a razão das alturas é k, a razão dos volumes é k³.',
+f:['Tronco de pirâmide: V = h/3 · (B + √(B·b) + b)','Bases quadradas: V = h/3 · (L² + L·l + l²)','Tronco de cone: V = πh/3 · (R² + R·r + r²)','Semelhança: razão de volumes = (razão de alturas)³'],
+an:['Tronco de pirâmide','Tronco de cone','Semelhança'],
+ctx:[{nm:'Copo descartável',in:'O copo descartável do café é um tronco de cone.'},{nm:'Balde de limpeza',in:'O balde de limpeza é um tronco de cone.'},{nm:'Caixa acústica',in:'A caixa acústica do salão tem forma de tronco de pirâmide.'},{nm:'Abajur',in:'A cúpula do abajur é um tronco de cone.'},{nm:'Vaso de planta',in:'O vaso de planta da recepção é um tronco de cone.'}],
+gen:[()=>{const mk=()=>{const h=3*R(1,4),L=R(4,10),l=R(1,L-1);return[h,L,l,h*(L*L+L*l+l*l)/3]};const[a,b,c]=[mk(),mk(),mk()];return[
+V(`Tronco de pirâmide de bases quadradas de lados ${a[1]} cm e ${a[2]} cm e altura ${a[0]} cm. Qual é o volume?`,a[3],[a[0]*(a[1]*a[1]+a[2]*a[2])/3,a[0]*(a[1]+a[2])/3,a[3]+a[0]],`V = ${a[0]}/3·(${a[1]}² + ${a[1]}·${a[2]} + ${a[2]}²) = ${a[3]} cm³.`,' cm³',{h:'V = h/3·(L² + L·l + l²).'}),
+V(`Tronco de pirâmide de bases quadradas de lados ${b[1]} cm e ${b[2]} cm e altura ${b[0]} cm. Qual é o volume?`,b[3],[b[0]*(b[1]*b[1]+b[2]*b[2])/3,b[0]*b[1]*b[1]/3,b[3]+b[0]],`V = ${b[0]}/3·(${b[1]*b[1]} + ${b[1]*b[2]} + ${b[2]*b[2]}) = ${b[3]}.`,' cm³',{h:'Some os três termos.'}),
+V(`Um tronco de pirâmide com bases de lados ${c[1]} e ${c[2]} cm tem volume ${c[3]} cm³. Qual é a altura?`,c[0],[c[3]/(c[1]*c[1]),c[0]+3,c[0]*3],`h = 3V/(L² + L·l + l²) = ${3*c[3]}/${c[1]*c[1]+c[1]*c[2]+c[2]*c[2]} = ${c[0]}.`,' cm',{h:'Isole h na fórmula.'})]},
+()=>{const mk=()=>{const h=3*R(1,4),Rr=R(4,9),r=R(1,Rr-1);return[h,Rr,r,h/3*(Rr*Rr+Rr*r+r*r)]};const[a,b,c]=[mk(),mk(),mk()];return[
+K(`Tronco de cone com raios ${a[1]} cm e ${a[2]} cm e altura ${a[0]} cm. Qual é o volume?`,pi(a[3])+' cm³',[pi(a[0]*(a[1]*a[1]+a[2]*a[2])/3)+' cm³',pi(a[0]*a[1]*a[1]/3)+' cm³',pi(a[3]+a[0])+' cm³'],`V = π·${a[0]}/3·(${a[1]*a[1]} + ${a[1]*a[2]} + ${a[2]*a[2]}) = ${pi(a[3])}.`,{h:'V = πh/3·(R² + Rr + r²).'}),
+K(`Tronco de cone com raios ${b[1]} cm e ${b[2]} cm e altura ${b[0]} cm. Qual é o volume?`,pi(b[3])+' cm³',[pi(b[0]*(b[1]*b[1]+b[2]*b[2])/3)+' cm³',pi(b[0]*b[1]*b[1]/3)+' cm³',pi(b[3]+b[0])+' cm³'],`V = ${pi(b[3])}.`,{h:'Some os três termos.'}),
+V(`Usando π = 3, o volume do tronco de cone de raios ${c[1]} cm e ${c[2]} cm e altura ${c[0]} cm vale quanto?`,3*c[3],[c[3],3*c[0]*(c[1]*c[1]+c[2]*c[2])/3,3*c[3]+c[0]],`3·${c[3]} = ${3*c[3]} cm³.`,' cm³',{h:'Troque π por 3.'})]},
+()=>{const k=pick([2,3]),m=R(2,6),V0=m*k**3;return[
+V(`Uma pirâmide de volume ${V0} cm³ é cortada por um plano paralelo à base, de modo que a pirâmide pequena do topo tem 1/${k} da altura total. Qual é o volume da pirâmide pequena do topo?`,m,[V0/k,V0/(k*k),V0-m],`Razão de alturas 1/${k} ⇒ razão de volumes 1/${k**3}. ${V0}/${k**3} = ${m}.`,' cm³',{h:'Volumes ficam na razão do cubo.'}),
+V(`Na mesma pirâmide (${V0} cm³), qual é o volume do tronco que sobra?`,V0-m,[m,V0/k,V0+m],`${V0} − ${m} = ${V0-m} cm³.`,' cm³',{h:'Tronco = total − topo.'}),
+K(`Duas pirâmides semelhantes têm alturas na razão 1:${k}. A razão entre os volumes é…`,`1:${k**3}`,[`1:${k}`,`1:${k*k}`],`Alturas ×${k} ⇒ volumes ×${k}³ = ${k**3}.`,{h:'Volume depende de três dimensões.'})]}]});
+
+/* --- sólidos inscritos --- */
+CT.push({id:'in',ano:3,ic:'🎲',nm:'Sólidos inscritos',tt:'Que esfera cabe dentro da caixa?',
+idea:'Numa embalagem, uma bola pode caber justa dentro de uma caixa cúbica. A esfera inscrita no cubo de aresta a tem raio a/2; a circunscrita tem raio a√3/2 (metade da diagonal).',
+f:['Esfera inscrita no cubo: r = a/2','Esfera circunscrita ao cubo: R = a√3/2','Cilindro inscrito no cubo: r = a/2, h = a','Esfera inscrita / cubo = π/6'],
+an:['Esfera e cubo','Cilindro no cubo','O que sobra'],
+ctx:[{nm:'Bola na caixa',in:'Uma bola de vidro cabe justa numa caixa cúbica de embalagem.'},{nm:'Lata no cubo',in:'Uma lata cilíndrica cabe justa dentro da caixa cúbica.'},{nm:'Globo na caixa',in:'O globo da vitrine vem numa caixa cúbica.'},{nm:'Esfera no cubo',in:'A esfera decorativa cabe dentro do cubo de acrílico.'},{nm:'Caixa que envolve',in:'A caixa de transporte envolve o objeto inteiro.'}],
+gen:[()=>{const k=R(2,8);return[
+K(`Cubo de aresta ${2*k} cm. Qual é o raio da esfera inscrita (que toca o meio das faces)?`,k+' cm',[rd(k,3)+' cm',(2*k)+' cm',rd(k,2)+' cm'],`r = a/2 = ${k}.`,{h:'O diâmetro é igual à aresta.'}),
+K(`Cubo de aresta ${2*k} cm. Qual é o raio da esfera circunscrita (que passa pelos vértices)?`,rd(k,3)+' cm',[k+' cm',rd(2*k,3)+' cm',rd(k,2)+' cm'],`R = a√3/2 = ${2*k}·√3/2 = ${rd(k,3)}.`,{h:'O diâmetro é a diagonal do cubo.'}),
+K(`Cubo de aresta ${2*k} cm. Qual é a diagonal do cubo?`,rd(2*k,3)+' cm',[rd(k,3)+' cm',rd(2*k,2)+' cm',(2*k)+' cm'],`d = a√3 = ${rd(2*k,3)}.`,{h:'d = a√3.'})]},
+()=>{const k=R(2,8);return[
+K(`Cilindro inscrito num cubo de aresta ${2*k} cm. Qual é o raio da base do cilindro?`,k+' cm',[(2*k)+' cm',rd(k,2)+' cm',rd(k,3)+' cm'],`O diâmetro da base é igual à aresta: r = ${k}.`,{h:'O cilindro toca as quatro laterais.'}),
+K(`Cilindro inscrito num cubo de aresta ${2*k} cm. Qual é a altura do cilindro?`,(2*k)+' cm',[k+' cm',rd(2*k,2)+' cm',(4*k)+' cm'],`A altura é igual à aresta.`,{h:'O cilindro vai do chão ao teto do cubo.'}),
+K(`Cilindro inscrito num cubo de aresta ${2*k} cm. Qual é o volume do cilindro?`,pi(2*k**3)+' cm³',[pi(k**3)+' cm³',pi(4*k**3)+' cm³',pi(8*k**3)+' cm³'],`V = π·${k}²·${2*k} = ${pi(2*k**3)}.`,{h:'V = πr²h com r = k e h = 2k.'})]},
+()=>{const k=pick([3,6]);return[
+K(`Que fração do volume do cubo é ocupada pela esfera inscrita?`,'π/6',['π/4','π/3'],`Esfera 4πk³/3 dividida pelo cubo 8k³ = π/6.`,{h:'Compare 4πr³/3 com (2r)³.'}),
+K(`Cubo de aresta ${2*k} cm com uma esfera inscrita. Quanto sobra de volume (cubo − esfera)?`,`${8*k**3} − ${pi(4*k**3/3)}`,[`${8*k**3} − ${pi(4*k**3)}`,`${8*k**3} + ${pi(4*k**3/3)}`,`${k**3} − ${pi(4*k**3/3)}`],`Cubo: ${8*k**3}. Esfera: 4π·${k}³/3 = ${pi(4*k**3/3)}.`,{h:'Subtraia os dois volumes.'}),
+K(`Qual é maior: a esfera circunscrita ou a inscrita num mesmo cubo?`,'A circunscrita',['A inscrita','São iguais'],`R = a√3/2 é maior que r = a/2.`,{h:'Uma passa pelos vértices; a outra, pelo meio das faces.'})]}]});
+
+/* --- ponto e reta --- */
+const eq=(m,n)=>`y = ${m===1?'':m===-1?'−':m}x${n===0?'':n>0?' + '+n:' − '+(-n)}`.replace('y = x','y = x');
+CT.push({id:'ra',ano:3,ic:'📍',nm:'Geometria analítica: ponto e reta',tt:'Onde fica a entrega no mapa e qual é a rota?',
+idea:'Cada ponto do mapa tem coordenadas (x, y). A distância entre dois pontos vem de Pitágoras. A reta tem equação y = m·x + n: m (inclinação) diz o quanto sobe por passo e n é onde corta o eixo y.',
+f:['d = √[(x₂−x₁)² + (y₂−y₁)²]','Ponto médio: ((x₁+x₂)/2 , (y₁+y₂)/2)','Inclinação: m = (y₂−y₁)/(x₂−x₁)','Reta: y = m·x + n'],
+an:['Distância e ponto médio','A reta','Áreas e cortes'],
+ctx:[{nm:'Mapa de entregas',in:'No mapa, a loja está num ponto (x, y). Quão longe está o cliente?'},{nm:'Rota do caminhão',in:'O caminhão segue em linha reta entre dois pontos do mapa.'},{nm:'Filiais no mapa',in:'Cada filial é um ponto no mapa da cidade.'},{nm:'Percurso do entregador',in:'O entregador vai em linha reta do ponto A ao ponto B.'},{nm:'Planta do escritório',in:'Na planta do escritório, cada mesa é um ponto e as paredes são retas.'}],
+gen:[()=>{const[dx,dy,d]=pick([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[12,5,13]]),x1=R(0,6),y1=R(0,6),k=R(2,6),a=R(1,5),b=R(1,5);return[
+V(`Distância entre A(${x1}, ${y1}) e B(${x1+dx}, ${y1+dy})?`,d,[dx+dy,d+1,d-1],`d = √(${dx}² + ${dy}²) = √${d*d} = ${d}.`,' km',{h:'Pitágoras com os catetos dx e dy.'}),
+K(`Distância entre A(${x1}, ${y1}) e B(${x1+k}, ${y1+k})?`,rd(k,2)+' km',[(2*k)+' km',rd(k,3)+' km',k+' km'],`d = √(${k}² + ${k}²) = √${2*k*k} = ${rd(k,2)}.`,{h:'dx e dy iguais: a diagonal do quadrado.'}),
+K(`Qual é o ponto médio entre A(${2*a}, ${2*b}) e B(${2*a+2*k}, ${2*b+4})?`,`(${2*a+k}, ${2*b+2})`,[`(${2*a+2*k}, ${2*b+4})`,`(${a+k}, ${b+2})`,`(${2*a+k+1}, ${2*b+2})`],`Média das coordenadas: x = (${2*a} + ${2*a+2*k})/2 = ${2*a+k}; y = ${2*b+2}.`,{h:'Média das abscissas e das ordenadas.'})]},
+()=>{const m=pick([-3,-2,-1,1,2,3]),n=R(-5,6),x1=R(0,3),x2=x1+R(1,4);const y1=m*x1+n,y2=m*x2+n;return[
+V(`A reta passa por (${x1}, ${y1}) e (${x2}, ${y2}). Qual é a inclinação m?`,m,[-m,(y2-y1),(x2-x1)],`m = (${y2} − ${y1})/(${x2} − ${x1}) = ${m}.`,'',{neg:1,h:'m = Δy/Δx.'}),
+K(`A reta passa por (${x1}, ${y1}) e (${x2}, ${y2}). Qual é a equação?`,eq(m,n),[eq(-m,n),eq(m,-n),eq(m,n+m)],`m = ${m}; n = ${y1} − ${m}·${x1} = ${n}.`,{h:'Ache m e depois n com um ponto.'}),
+V(`Na reta ${eq(m,n)}, onde ela corta o eixo y?`,n,[m,-n,m+n],`Em x = 0: y = ${n}.`,'',{neg:1,h:'Faça x = 0.'})]},
+()=>{const dd=pick([5,10,13]),want=R(0,1),r1=R(2,dd-3),sm=want?dd+R(0,2):dd-R(1,2),r2=Math.max(1,sm-r1),m=pick([1,2,3]),k=R(1,4);const col=r1+r2>=dd;return[
+K(`Duas filiais têm áreas de atendimento circulares de raios ${r1} e ${r2} km, com sedes a ${dd} km de distância. As áreas se sobrepõem?`,col?'Sim, se sobrepõem':'Não, não se sobrepõem',[col?'Não, não se sobrepõem':'Sim, se sobrepõem','Só se uma filial se mudar'],`Se sobrepõem quando a distância é menor ou igual à soma dos raios: ${dd} ${col?'≤':'>'} ${r1+r2}.`,{h:'Compare a distância com r₁ + r₂.'}),
+V(`A reta y = ${m}x − ${m*k} corta o eixo x em qual valor de x?`,k,[m*k,-k,m],`0 = ${m}x − ${m*k} ⇒ x = ${k}.`,'',{neg:1,h:'Faça y = 0.'}),
+(()=>{const on=R(0,1),py=on?m:m+R(1,3);return K(`O ponto (${k+1}, ${py}) está sobre a reta y = ${m}x − ${m*k}?`,on?'Sim':'Não',[on?'Não':'Sim','Só se x for positivo'],`Com x = ${k+1}: y = ${m*(k+1)-m*k}. O ponto tem y = ${py}.`,{h:'Troque x na equação e compare com y.'})})()]}]});
+
+/* --- circunferência --- */
+const sq=(v,x)=>v===0?x+'²':v>0?`(${x} − ${v})²`:`(${x} + ${-v})²`;
+CT.push({id:'cf',ano:3,ic:'⭕',nm:'Geometria analítica: circunferência',tt:'Quem está dentro da área de entrega grátis?',
+idea:'A circunferência de centro (a, b) e raio r tem equação (x − a)² + (y − b)² = r². Um ponto está dentro se a distância dele ao centro é menor que r. É assim que se sabe se um cliente está dentro da área de entrega grátis.',
+f:['(x − a)² + (y − b)² = r²','Dentro: (x−a)² + (y−b)² < r²','Sobre: = r²; Fora: > r²'],
+an:['Leia a equação','Escreva a equação','Dentro, sobre ou fora'],
+ctx:[{nm:'Área de entrega',in:'A loja entrega grátis dentro de um círculo ao redor dela; é preciso saber se o cliente está dentro.'},{nm:'Cobertura da filial',in:'A filial atende os clientes de um círculo ao redor dela.'},{nm:'Alcance do rádio',in:'A propaganda de rádio alcança um círculo ao redor da antena.'},{nm:'Raio de frete grátis',in:'O frete é grátis até certa distância da loja.'},{nm:'Mesa redonda',in:'A mesa redonda da reunião, vista na planta, é uma circunferência.'}],
+gen:[()=>{const nz=()=>pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);const t=()=>[nz(),nz(),R(2,9)];const[a,b,r]=t(),[c,d,s]=t();const eqs=(a,b,r)=>`${sq(a,'x')} + ${sq(b,'y')} = ${r*r}`;return[
+K(`${eqs(a,b,r)}. Qual é o centro?`,`(${a}, ${b})`,[`(${-a}, ${-b})`,`(${b}, ${a})`,`(${a}, ${-b})`],`Os sinais dentro dos parênteses são trocados: x − ${a} ⇒ ${a}.`,{h:'(x − a): o centro tem x = a.'}),
+V(`${eqs(c,d,s)}. Qual é o raio?`,s,[s*s,s+1,s*2],`r² = ${s*s} ⇒ r = ${s}.`,' km',{h:'O lado direito é r².'}),
+K(`${eqs(a,b,r)}. Qual é a área de entrega (círculo)?`,pi(r*r),[pi(r),pi(2*r),pi(r*r*2)],`π·r² = π·${r*r}.`,{h:'A = πr².'})]},
+()=>{const nz=()=>pick([-5,-4,-3,-2,-1,1,2,3,4,5,6]);const t=()=>[nz(),nz(),R(2,8)];const eqs=(a,b,r)=>`${sq(a,'x')} + ${sq(b,'y')} = ${r*r}`;const[a,b,r]=t(),[c,d,s]=t(),[e,f2,u]=t();return[
+K(`Centro (${a}, ${b}) e raio ${r}. Qual é a equação?`,eqs(a,b,r),[eqs(-a,-b,r),eqs(a,b,r*r).replace(/= \d+/,'= '+r),eqs(b,a,r)],`(x − ${a})² + (y − ${b})² = ${r}² = ${r*r}.`.replace('− -','+ '),{h:'Troque o sinal das coordenadas do centro e eleve r ao quadrado.'}),
+K(`Centro (${c}, ${d}) e raio ${s}. Qual é a equação?`,eqs(c,d,s),[eqs(-c,-d,s),eqs(c,d,s).replace(/= \d+/,'= '+s),eqs(d,c,s)],`r² = ${s*s}.`,{h:'O lado direito é r².'}),
+K(`Centro na origem e raio ${u}. Qual é a equação?`,`x² + y² = ${u*u}`,[`x² + y² = ${u}`,`x + y = ${u*u}`],`Com centro (0, 0): x² + y² = r².`,{h:'Sem deslocamento de centro.'})]},
+()=>{const T=pick([[3,4,5],[6,8,10],[5,12,13]]),[dx,dy,r]=T,a=pick([-4,-3,-2,-1,1,2,3,4]),b=pick([-4,-3,-2,-1,1,2,3,4]);const f3=(x,y)=>(x-a)**2+(y-b)**2;
+ const pts=mix([['sobre',a+dx,b+dy],['dentro',a+1,b],['fora',a+r+1,b+1]]);const lab=(s)=>s==='sobre'?'Sobre a circunferência':s==='dentro'?'Dentro do círculo':'Fora do círculo';
+ const mk=([s,x,y])=>K(`Círculo ${sq(a,'x')} + ${sq(b,'y')} = ${r*r}. Onde está o cliente (${x}, ${y})?`,lab(s),['Sobre a circunferência','Dentro do círculo','Fora do círculo'].filter(z=>z!==lab(s)),`(${x} − ${a})² + (${y} − ${b})² = ${f3(x,y)}; comparando com ${r*r}: ${s==='sobre'?'igual':s==='dentro'?'menor':'maior'}.`.replace(/− -/g,'+ '),{h:'Calcule (x−a)² + (y−b)² e compare com r².'});return pts.map(mk)}]});
+
+/* --- complexos --- */
+const mn=a=>a<0?'−'+(-a):String(a);
+const cs=(a,b)=>b===0?mn(a):a===0?(b===1?'i':b===-1?'−i':mn(b)+'i'):`${mn(a)} ${b<0?'−':'+'} ${Math.abs(b)===1?'':Math.abs(b)}i`;
+CT.push({id:'cx',ano:3,ic:'🌀',nm:'Números complexos',tt:'Como se desenha uma estampa fractal?',
+idea:'Número complexo z = a + bi, com i² = −1. A parte real é a, a imaginária é b. Estampas fractais, como o conjunto de Mandelbrot, repetem z → z² + c. Em sinais e imagens, ele guarda tamanho e ângulo juntos.',
+f:['i² = −1; i³ = −i; i⁴ = 1','(a+bi) + (c+di) = (a+c) + (b+d)i','(a+bi)(c+di) = (ac − bd) + (ad + bc)i','Conjugado: a − bi','Módulo: |a + bi| = √(a² + b²)'],
+an:['Soma, conjugado e módulo','Produto e potências de i','Iterando z² + c'],
+ctx:[{nm:'Estampa fractal',in:'A estampa fractal da embalagem: cada ponto é um número complexo c.'},{nm:'Sinal de rádio',in:'Em processamento de sinais, cada frequência vira um complexo.'},{nm:'Filtro de foto',in:'Filtros de foto do catálogo usam números complexos para girar e escalar.'},{nm:'Rotação do logo',in:'Multiplicar por i gira um ponto 90° no plano.'},{nm:'Plano complexo',in:'Cada número complexo é um ponto do plano: a é o x e b é o y.'}],
+gen:[()=>{const a=R(1,9),b=R(1,9),c=R(1,9),d=R(1,9),T=pick([[3,4,5],[6,8,10],[5,12,13]]);return[
+K(`z = ${cs(a,b)} e w = ${cs(c,d)}. Quanto vale z + w?`,cs(a+c,b+d),[cs(a+c,b-d),cs(a*c,b*d),cs(a+c,b+d+1)],`Some partes reais e partes imaginárias: ${cs(a+c,b+d)}.`,{h:'Real com real, imaginário com imaginário.'}),
+K(`Qual é o conjugado de ${cs(a,b)}?`,cs(a,-b),[cs(-a,b),cs(-a,-b),cs(b,a)],`O conjugado troca o sinal da parte imaginária.`,{h:'Só muda o sinal da parte com i.'}),
+V(`Qual é o módulo de ${cs(T[0],T[1])}?`,T[2],[T[0]+T[1],T[2]+1,T[0]*T[1]],`|z| = √(${T[0]}² + ${T[1]}²) = √${T[2]**2} = ${T[2]}.`,'',{h:'Pitágoras com a e b.'})]},
+()=>{const a=R(1,5),b=R(1,5),c=R(1,5),d=R(1,5),n=R(5,30);const ip=['1','i','−1','−i'][n%4];return[
+K(`(${cs(a,b)})·(${cs(c,d)}) = ?`,cs(a*c-b*d,a*d+b*c),[cs(a*c+b*d,a*d+b*c),cs(a*c-b*d,a*d-b*c),cs(a*c,b*d)],`Parte real: ${a}·${c} − ${b}·${d} = ${a*c-b*d}. Imaginária: ${a}·${d} + ${b}·${c} = ${a*d+b*c}.`,{h:'Lembre que i² = −1.'}),
+K(`Quanto vale i^${n}?`,ip,['1','i','−1','−i'].filter(x=>x!==ip).slice(0,2),`As potências repetem de 4 em 4. ${n} dividido por 4 deixa resto ${n%4}.`,{h:'Resto da divisão do expoente por 4.'}),
+K(`Quanto vale (${cs(a,b)})·i?`,cs(-b,a),[cs(b,a),cs(a,-b),cs(-a,b)],`a·i + b·i² = ai − b = ${cs(-b,a)}. Girou 90°.`,{h:'i² = −1.'})]},
+()=>{const a=R(0,2),b=R(1,2),c=pick([1,-1,2,-2]),d=R(0,1);return[
+K(`z = ${cs(a,b)}. Quanto vale z² ?`,cs(a*a-b*b,2*a*b),[cs(a*a+b*b,2*a*b),cs(a*a-b*b,a*b),cs(a*a,b*b),cs(a*a-b*b+1,2*a*b)],`(a + bi)² = a² − b² + 2abi = ${cs(a*a-b*b,2*a*b)}.`,{h:'Multiplique z por ele mesmo.'}),
+K(`Uma iteração do fractal: z = ${cs(a,b)} e c = ${cs(c,d)}. Quanto vale z² + c?`,cs(a*a-b*b+c,2*a*b+d),[cs(a*a+b*b+c,2*a*b+d),cs(a*a-b*b+c,2*a*b),cs(a*a-b*b-c,2*a*b+d),cs(a*a-b*b+c+1,2*a*b+d),cs(a*a-b*b+c,2*a*b+d+1)],`z² = ${cs(a*a-b*b,2*a*b)}; somando c: ${cs(a*a-b*b+c,2*a*b+d)}.`,{h:'Primeiro eleve ao quadrado, depois some c.'}),
+K(`Começando com z = 0 e c = ${cs(c,d)}, quanto vale z₁ = z² + c?`,cs(c,d),[cs(0,0),cs(-c,-d),cs(d,c)],`0² + c = c.`,{h:'0 ao quadrado é 0.'})]}]});
+
+/* --- polinômios --- */
+const pS=(cf)=>{const n=cf.length-1;let s='';cf.forEach((c,i)=>{const e=n-i;if(c===0)return;const a=Math.abs(c),sg=c<0?'−':'+';const co=(a===1&&e>0)?'':a;const xx=e===0?'':e===1?'x':'x'+sup(e);s+=(s===''?(c<0?'−':''):' '+sg+' ')+co+xx});return s||'0'};
+const pV=(cf,x)=>cf.reduce((a,c)=>a*x+c,0);
+CT.push({id:'pl',ano:3,ic:'📊',nm:'Polinômios',tt:'Como custo, receita e lucro são polinômios?',
+idea:'Polinômio é uma soma de termos aₙxⁿ. Valor numérico: troque x por um número. Raiz: valor que zera o polinômio. Teorema do resto: o resto de P(x) por (x − a) é P(a). Custo, receita e lucro de uma empresa são polinômios na quantidade vendida.',
+f:['P(a) = valor numérico','P(0) = termo independente','P(1) = soma dos coeficientes','Raiz: P(a) = 0','Resto de P(x) ÷ (x − a) é P(a)','Divisível por (x − a) ⇔ P(a) = 0'],
+an:['Valor numérico','Raízes','Resto e divisão'],
+ctx:[{nm:'Custo da produção',in:'O custo total é um polinômio na quantidade produzida.'},{nm:'Receita de vendas',in:'A receita é preço vezes quantidade: um polinômio na quantidade.'},{nm:'Lucro da empresa',in:'Lucro = receita − custo: também é um polinômio.'},{nm:'Curva de demanda',in:'A demanda de um produto pode ser ajustada por um polinômio.'},{nm:'Reajuste composto',in:'Um valor reajustado várias vezes forma um polinômio na taxa.'}],
+gen:[()=>{const cf=[R(1,3),R(-4,4),R(-5,5),R(-6,6)],x=R(-2,3);return[
+V(`P(x) = ${pS(cf)}. Quanto vale P(${x})?`,pV(cf,x),[pV(cf,x)+cf[1],pV(cf,x)-cf[3],pV(cf,-x)],`Troque x por ${x} e calcule: P(${x}) = ${pV(cf,x)}.`,'',{neg:1,h:'Substitua x e efetue.'}),
+V(`P(x) = ${pS(cf)}. Quanto vale P(0)?`,cf[3],[cf[2],cf[0],-cf[3]],`P(0) é o termo independente: ${cf[3]}.`,'',{neg:1,h:'Com x = 0 só sobra o termo sem x.'}),
+V(`P(x) = ${pS(cf)}. Quanto vale P(1)?`,cf[0]+cf[1]+cf[2]+cf[3],[cf[0]*cf[1]*cf[2]*cf[3],cf[0]+cf[1]+cf[2],cf[3]],`P(1) é a soma dos coeficientes: ${cf[0]+cf[1]+cf[2]+cf[3]}.`,'',{neg:1,h:'1 elevado a qualquer expoente é 1.'})]},
+()=>{const r=mix([1,2,3,-1,-2,-3,4]).slice(0,3);const cf=[1,-(r[0]+r[1]+r[2]),r[0]*r[1]+r[0]*r[2]+r[1]*r[2],-r[0]*r[1]*r[2]];const nr=[...new Set([r[0]+5,r[1]+7,-r[2]-9].filter(x=>!r.includes(x)))];return[
+K(`P(x) = ${pS(cf)}. Qual destes valores é raiz de P?`,String(r[0]).replace('-','−'),[String(nr[0]??11).replace('-','−'),String(nr[1]??-11).replace('-','−')],`P(${r[0]}) = 0.`.replace(/\(-/,'(−'),{h:'Teste cada valor: raiz zera o polinômio.'}),
+K(`P(x) = ${pS(cf)} tem grau…`,'3',['2','4'],'O maior expoente de x é 3.',{h:'Olhe o maior expoente.'}),
+V(`P(x) = (x − ${r[0]<0?'('+r[0]+')':r[0]})(x − ${r[1]<0?'('+r[1]+')':r[1]})(x − ${r[2]<0?'('+r[2]+')':r[2]}). Quanto vale P(${r[1]})?`,0,[r[1],r[0]*r[2],-r[1]],`Um dos fatores zera: ${r[1]} é raiz.`,'',{neg:1,h:'Um fator vale zero.'})]},
+()=>{const a=R(-3,3),cf=[R(1,3),R(-5,5),R(-5,5),R(-6,6)];const rest=pV(cf,a);const rr=mix([1,2,3]).slice(0,3),g=[1,-(rr[0]+rr[1]+rr[2]),rr[0]*rr[1]+rr[0]*rr[2]+rr[1]*rr[2],-rr[0]*rr[1]*rr[2]];return[
+V(`Qual é o resto da divisão de P(x) = ${pS(cf)} por (x − ${a<0?'('+a+')':a})?`,rest,[pV(cf,-a),rest+a,cf[3]],`Pelo teorema do resto, resto = P(${a}) = ${rest}.`,'',{neg:1,h:'Teorema do resto: calcule P(a).'}),
+K(`P(x) = ${pS(g)} é divisível por (x − ${rr[1]})?`,'Sim, porque P('+rr[1]+') = 0',['Não, porque P('+rr[1]+') ≠ 0','Só se o grau for par'],`P(${rr[1]}) = 0, então o resto é zero.`,{h:'Divisível quando o resto é zero.'}),
+K(`P(x) = ${pS(g)} é divisível por (x − ${rr[2]+4})?`,'Não, porque P('+(rr[2]+4)+') ≠ 0',['Sim, porque P('+(rr[2]+4)+') = 0','Sim, porque o grau é 3'],`${rr[2]+4} não é raiz, então o resto não é zero.`,{h:'Veja se o número é raiz.'})]}]});
+/* ===== "Não entendi" ===== */
+const NE={
+cj:['Cada círculo é um grupo. O meio é quem está nos dois grupos; fora dos círculos é quem não está em nenhum.|Exemplo: 3 só em A, 2 nos dois, 4 só em B. Quem está em A? 3 + 2 = 5 (o meio entra). Quem está em A ou B? 3 + 2 + 4 = 9.',
+ 'Quando o enunciado dá os totais de cada grupo, ache primeiro o meio. Quem tem A ou B é o total menos quem não tem nenhum.|Exemplo: total 10, A = 6, B = 5, nenhum = 1. Têm A ou B: 10 − 1 = 9. Como 6 + 5 = 11 passa de 9 em 2, o meio vale 2.',
+ 'Somar os dois grupos conta o meio duas vezes. Por isso se subtrai o meio uma vez.|Exemplo: A = 6, B = 5, meio = 2. A ∪ B = 6 + 5 − 2 = 9.'],
+nu:['Pergunte em ordem: é de contar (ℕ)? tem sinal negativo (ℤ)? vira fração (ℚ)? Se nada disso, é irracional.|Exemplo: 0,5 = 1/2, logo ℚ. √9 = 3, logo ℕ. √2 não vira fração, logo irracional.',
+ 'Verdadeiro ou falso: lembre que cada conjunto cabe dentro do próximo (ℕ dentro de ℤ dentro de ℚ).|Exemplo: “todo natural é inteiro” é verdade porque 5 = +5.',
+ 'Divida o numerador pelo denominador. Se o denominador só tem fatores 2 e 5, o decimal acaba; senão, vira dízima.|Exemplo: 3/4 = 0,75 (acaba). 1/3 = 0,333… (dízima). Para voltar: 0,75 = 75/100 = 3/4.'],
+iv:['Colchete virado para dentro [ ] inclui o número da ponta; virado para fora ] [ não inclui.|Exemplo: [2, 5[ inclui o 2 e vai até quase 5, sem o 5: 2, 3, 4.',
+ 'Conte quais pontas entram. Duas pontas fora: tire 1 do b − a. Duas dentro: some 1.|Exemplo: [2, 5] tem 2, 3, 4, 5 = 4 números (5 − 2 + 1). ]2, 5[ tem 3, 4 = 2 números.',
+ 'Interseção é o que está nos dois intervalos ao mesmo tempo; união é tudo que está em pelo menos um.|Exemplo: [1, 5] e [3, 8]. Interseção: [3, 5]. União: [1, 8].'],
+ju:['1% é o valor dividido por 100. Para achar p%, multiplique por p/100.|Exemplo: 10% de 50 = 50 · 0,10 = 5. Para achar quantos %, divida a mudança pelo valor antigo: de 50 para 55, 5/50 = 10%.',
+ 'Aumentar 20% é multiplicar por 1,20. Descontar 20% é multiplicar por 0,80.|Exemplo: R$ 100 com +10% = 110. Depois −10% sobre 110 = 99 (não volta a 100, porque os 10% são de valores diferentes).',
+ 'Simples: o juro de cada mês é sempre sobre o valor inicial. Composto: cada mês o juro é sobre o valor do mês anterior.|Exemplo: R$ 100 a 10% em 2 meses. Simples: 100 + 10 + 10 = 120. Composto: 100 → 110 → 121.'],
+fn:['Função é uma regra: você entra com x e sai um único y.|Exemplo: f(x) = 2x + 1. Entrou 3, sai 2·3 + 1 = 7.',
+ 'Domínio é o que pode entrar; imagem é o que sai.|Exemplo: f(x) = x + 1 com entradas {1, 2, 3}. Saem {2, 3, 4}.',
+ 'Não é função se a mesma entrada der duas saídas diferentes.|Exemplo: (1 → 5) e (1 → 7) não é função. (1 → 5) e (2 → 5) é função (saídas iguais não atrapalham).'],
+af:['A regra f(x) = a·x + b tem uma parte que só aparece uma vez (b) e outra que se repete a cada passo (a).|Exemplo: custo = 2x + 3. Em x = 0, custo 3; em x = 1, 5; em x = 2, 7. Cada ponto sobe 2.',
+ 'O coeficiente a é quanto o valor sobe a cada passo; o b é o valor com x = 0.|Exemplo: pontos (1, 5) e (3, 9). Subiu 4 em 2 passos: a = 2. Então b = 5 − 2·1 = 3.',
+ 'Dois planos custam o mesmo quando as duas regras valem igual: iguale e resolva.|Exemplo: A = 2x + 10 e B = 4x + 4. 2x + 10 = 4x + 4 → 6 = 2x → x = 3. Os dois custam 16.'],
+qd:['A parábola é simétrica: o ponto mais alto (ou mais baixo) fica no meio das raízes.|Exemplo: x² − 4x + 3 tem raízes 1 e 3 (soma 4, produto 3). O vértice está em x = 2.',
+ 'xv = −b/(2a). Depois troque x por xv para achar yv.|Exemplo: x² − 4x + 3. xv = 4/2 = 2. yv = 4 − 8 + 3 = −1.',
+ 'Lucro que abre para baixo tem máximo no vértice. O lucro é zero nas raízes.|Exemplo: L = −x² + 4x − 3. Raízes 1 e 3. Vértice em x = 2, lucro máximo L(2) = 1.'],
+ex:['Na exponencial, o valor é multiplicado pelo mesmo número a cada passo (não somado).|Exemplo: começa em 1 e dobra: 1, 2, 4, 8, 16. Em 3 passos vale 1·2³ = 8.',
+ 'Valor final = inicial · base^passos.|Exemplo: 3 · 2⁴ = 3 · 16 = 48. Cair pela metade: 48 → 24 → 12 → 6.',
+ 'Para achar o tempo, pergunte: quantas vezes preciso multiplicar para chegar lá?|Exemplo: de 5 até 40 dobrando: 5 → 10 → 20 → 40. São 3 dobras.'],
+lg:['Logaritmo é a pergunta: elevado a quanto dá isso? log₂ 8 pergunta: 2 elevado a quanto dá 8?|Exemplo: 2³ = 8, então log₂ 8 = 3.',
+ 'log_b x = y quer dizer bʸ = x. O log de um produto é a soma dos logs.|Exemplo: log₂ 32 = 5 porque 2⁵ = 32. log₂ (4·8) = 2 + 3 = 5.',
+ 'Dobrar várias vezes e dividir ao meio várias vezes usam o mesmo log₂: conte quantas vezes multiplica ou divide por 2.|Exemplo: 8 vezes maior = 3 dobras (2³). Uma equipe de 8 se divide ao meio 3 vezes: 8 → 4 → 2 → 1.'],
+pa:['Na PA, cada termo é o anterior mais o mesmo valor (a razão).|Exemplo: 5, 8, 11, 14… razão 3. O 4º termo: 5 + 3·3 = 14. Do 1º ao 4º há 3 saltos.',
+ 'Soma de uma PA: junte o primeiro com o último, multiplique por n e divida por 2.|Exemplo: 2, 4, 6, 8. (2 + 8)·4/2 = 20. Confirme: 2 + 4 + 6 + 8 = 20.',
+ 'Para achar a razão, divida a diferença dos termos pelo número de saltos.|Exemplo: a₁ = 5 e a₄ = 14. 14 − 5 = 9 em 3 saltos: razão 3.'],
+pg:['Na PG, cada termo é o anterior vezes o mesmo número (a razão).|Exemplo: 2, 6, 18, 54… razão 3. O 4º termo é 2·3³ = 54.',
+ 'Razão = um termo ÷ o anterior.|Exemplo: 5, 10, 20. 10 ÷ 5 = 2 e 20 ÷ 10 = 2.',
+ 'Numa corrente de indicações, cada rodada dobra o número de clientes. Para somar as rodadas, use a fórmula da soma.|Exemplo: rodada 3 = 2³ = 8 clientes. Soma de PG: 1 + 2 + 4 + 8 = 15 = 1·(2⁴ − 1)/(2 − 1).'],
+euc:['Decore a tabela: 30°, 45° e 60°. Em 30°, sen = 1/2; em 60°, sen = √3/2 e cos = 1/2.|Exemplo: o seno cresce com o ângulo (1/2 → √2/2 → √3/2) e o cosseno diminui.',
+ 'Oposto = hipotenusa · sen; adjacente = hipotenusa · cos. O oposto fica de frente para o ângulo.|Exemplo: hipotenusa 10 e ângulo 30°. Oposto = 10 · 1/2 = 5. Adjacente = 10 · √3/2 = 5√3.',
+ 'Com um cateto, use a tangente: oposto = adjacente · tg. Para a hipotenusa, divida pelo cosseno.|Exemplo: adjacente 6 e 45°. tg 45° = 1, logo o oposto é 6. Hipotenusa = 6 ÷ (√2/2) = 6√2.'],
+lc:['Lei dos cossenos: a² = b² + c² − 2bc·cos A. É um Pitágoras corrigido pelo ângulo.|Exemplo: b = 3, c = 8, A = 60°. a² = 9 + 64 − 2·3·8·(1/2) = 49. a = 7.',
+ 'Lei dos senos: cada lado dividido pelo seno do ângulo oposto dá sempre o mesmo número.|Exemplo: a = 4 oposto a 30°: 4 ÷ 1/2 = 8. O lado oposto a 90° seria 8 · 1 = 8.',
+ 'Dois lados e o ângulo entre eles: cossenos. Dois ângulos e um lado: senos. Ângulo reto: Pitágoras.|Exemplo: ângulos 30° e 60° e um lado dado: já sabe um par ângulo/lado, use senos.'],
+ci:['180° é meia volta e vale π rad. Para converter, multiplique os graus por π/180.|Exemplo: 90° = 90π/180 = π/2. 60° = π/3.',
+ 'Reduza ao 1º quadrante (ângulo de referência) e depois ponha o sinal. Seno é positivo em cima do eixo x; cosseno, à direita do eixo y.|Exemplo: sen 150°. Referência 30°, sen 30° = 1/2. No 2º quadrante o seno é positivo: 1/2.',
+ 'O ponto no círculo tem x = r·cos e y = r·sen.|Exemplo: r = 10 e 30°: x = 10·√3/2 = 5√3 e y = 10·1/2 = 5.'],
+ac:['Cada opção da 1ª etapa combina com todas as da 2ª. Para contar as combinações, multiplique.|Exemplo: 3 letras e 2 símbolos: cada letra combina com 2 símbolos. São 3 × 2 = 6 combinações.',
+ 'Em fila, o 1º lugar tem todas as opções, e cada lugar seguinte tem uma a menos. Se há poucos lugares, pare de multiplicar quando eles acabarem.|Exemplo: 4 arquivos em fila: 4 × 3 × 2 × 1 = 24. Só 2 lugares: 4 × 3 = 12.',
+ 'Ana-Beto e Beto-Ana são a mesma dupla. Conte com ordem e divida pelas repetições (2 em duplas, 6 em trios).|Exemplo: 5 pessoas, duplas: 5 × 4 = 20 com ordem, e 20 ÷ 2 = 10 duplas.'],
+bn:['Cada número do triângulo é a soma dos dois que estão acima dele. A posição k da linha n conta as maneiras de ter k escolhidos entre n.|Exemplo: linha 3: 1, 3, 3, 1. Na linha 4, o número do meio é 3 + 3 = 6.',
+ 'O binômio (x + y) elevado a n tem n + 1 termos. O coeficiente do termo com yᵏ é C(n,k). Se y é um número, ele entra elevado a k.|Exemplo: (x + 2)³, termo com x: C(3,2) × 2² = 3 × 4 = 12.',
+ 'Trocando x e y por 1, cada termo vira só o coeficiente. A soma é (1 + 1) elevado a n.|Exemplo: linha 3: 1 + 3 + 3 + 1 = 8, e 2³ = 8. Pelo menos um: 8 − 1 = 7.'],
+pb:['Chance = casos favoráveis ÷ casos possíveis. Em %, multiplique por 100. O contrário completa 100%.|Exemplo: 8 bons em 20: 8 ÷ 20 = 0,4, ou 40%. De não ser bom: 100 − 40 = 60%.',
+ 'O "ou" soma as chances (se nunca juntos). O "e" multiplica (se independentes); em %, divida por 100 no fim.|Exemplo: 50% e 40%: ou = 90% (nunca juntos); e = 50 × 40 ÷ 100 = 20%.',
+ 'Com tentativas de 2 resultados iguais, há 2 elevado a n sequências, e C(n,k) delas têm k sucessos. A chance é C(n,k) ÷ 2ⁿ.|Exemplo: 3 clientes, 2 compram: 3 sequências em 8: 3 ÷ 8 × 100 = 37,5%.'],
+pv:['Área é quanto cobre; perímetro é quanto contorna.|Exemplo: retângulo 3 por 2. Área 3·2 = 6. Perímetro 3 + 2 + 3 + 2 = 10.',
+ 'Setor é uma fatia: fração θ/360 do círculo.|Exemplo: setor de 90° e raio 2: (90/360)·π·4 = π.',
+ 'Figura composta: calcule as partes e some (ou subtraia o que foi recortado).|Exemplo: quadrado de lado 4 com recorte circular de raio 1: 16 − π.'],
+ic:['Circunscrita passa pelos vértices; inscrita encosta no meio dos lados.|Exemplo: quadrado de lado 2. Inscrita r = 1 (metade do lado). Circunscrita R = √2 (metade da diagonal).',
+ 'O raio inscrito é sempre menor que o circunscrito.|Exemplo: hexágono de lado 2: R = 2 (igual ao lado) e r = √3.',
+ 'Ache R ou r pelo lado e depois use πR² ou πr².|Exemplo: quadrado de lado 2 num círculo: R² = 2, área π·2 = 2π.'],
+po:['Poliedro tem faces, vértices e arestas. Prisma tem duas bases; pirâmide tem uma.|Exemplo: prisma triangular: 5 faces, 6 vértices, 9 arestas. Pirâmide triangular: 4 faces, 4 vértices, 6 arestas.',
+ 'Euler: V − A + F = 2.|Exemplo: cubo com V = 8, A = 12, F = 6. 8 − 12 + 6 = 2.',
+ 'Cada aresta pertence a duas faces, então (soma dos lados de todas as faces) ÷ 2 dá as arestas.|Exemplo: 2 triângulos e 3 quadrados: (3·2 + 4·3)/2 = 9.'],
+pm:['Volume é o que cabe; área é o que reveste. No paralelepípedo, V = a·b·c.|Exemplo: caixa 2 × 3 × 4. V = 24. Área = 2(6 + 8 + 12) = 52.',
+ 'A diagonal da caixa é Pitágoras em 3D: √(a² + b² + c²).|Exemplo: 1 × 2 × 2: √(1 + 4 + 4) = 3. Cubo de aresta 1: √3.',
+ 'Prisma qualquer: volume = área da base × altura.|Exemplo: base de área 6 e altura 5: V = 30.'],
+pi:['Pirâmide: V = ⅓ · área da base · altura. É um terço do prisma de mesma base e altura.|Exemplo: base 4 × 4 e altura 3: V = 16·3/3 = 16.',
+ 'A apótema g é a altura da face lateral: g² = h² + m², com m metade do lado da base.|Exemplo: h = 4 e m = 3: g = 5.',
+ 'Área lateral: quatro triângulos de base l e altura g.|Exemplo: l = 6 e g = 5: cada triângulo 6·5/2 = 15; lateral = 60.'],
+es:['Esfera: V = 4πr³/3 e A = 4πr². O raio é metade do diâmetro.|Exemplo: r = 3: V = 4π·27/3 = 36π. A = 4π·9 = 36π.',
+ 'O hemisfério é metade da esfera.|Exemplo: r = 3: hemisfério = 18π.',
+ 'Com π = 3 fica V = 4r³ e A = 12r². Dobrar o raio multiplica o volume por 8.|Exemplo: r = 2: V = 32. r = 4: V = 256 = 8 · 32.'],
+cl:['Cilindro: base é círculo (πr²) vezes a altura.|Exemplo: r = 2 e h = 5: V = π·4·5 = 20π.',
+ 'Lateral desenrolada é um retângulo de comprimento 2πr e altura h.|Exemplo: r = 1, h = 3: lateral = 2π·3 = 6π. Total = 6π + 2π = 8π.',
+ 'Com π = 3 fica V = 3r²h.|Exemplo: r = 2 e h = 5: V = 3·4·5 = 60.'],
+cn:['Cone: V = ⅓ · πr² · h. Um cone enche ⅓ do cilindro de mesma base e altura.|Exemplo: r = 3, h = 4: V = π·9·4/3 = 12π.',
+ 'A geratriz g é a “parede” inclinada: g² = r² + h².|Exemplo: r = 3 e h = 4: g = 5.',
+ 'Lateral = π·r·g; total soma a base.|Exemplo: r = 3 e g = 5: lateral 15π; total 15π + 9π = 24π.'],
+tc:['Tronco é o que sobra depois de cortar a ponta. V = h/3·(L² + L·l + l²) para bases quadradas.|Exemplo: h = 3, L = 2, l = 1: V = 1·(4 + 2 + 1) = 7.',
+ 'No tronco de cone: V = πh/3·(R² + R·r + r²).|Exemplo: h = 3, R = 2, r = 1: V = π·(4 + 2 + 1) = 7π.',
+ 'Se o topo tem 1/k da altura, o volume dele é 1/k³ do total.|Exemplo: k = 2: topo é 1/8. Pirâmide de 80 cm³ tem topo de 10 cm³ e tronco de 70.'],
+in:['Esfera inscrita no cubo toca o meio das faces: r = a/2. Circunscrita passa pelos vértices: R = metade da diagonal.|Exemplo: cubo de aresta 2: r = 1; diagonal 2√3; R = √3.',
+ 'O cilindro inscrito no cubo tem diâmetro e altura iguais à aresta.|Exemplo: aresta 4: r = 2, h = 4, V = π·4·4 = 16π.',
+ 'Esfera inscrita ocupa π/6 do cubo.|Exemplo: aresta 2: cubo 8; esfera 4π/3; razão (4π/3)/8 = π/6.'],
+ra:['Distância entre pontos: Pitágoras com a diferença dos x e a diferença dos y.|Exemplo: (0, 0) e (3, 4): √(9 + 16) = 5. Ponto médio: (1,5; 2).',
+ 'A inclinação é Δy ÷ Δx; n é o y quando x = 0.|Exemplo: (1, 3) e (2, 5): m = 2. n = 3 − 2·1 = 1. Reta y = 2x + 1.',
+ 'Duas áreas circulares se sobrepõem se a distância entre os centros ≤ soma dos raios. Cortar o eixo x é fazer y = 0.|Exemplo: raios 2 e 3, distância 5: encostam (5 ≤ 5). y = 2x − 6 corta o eixo x em x = 3.'],
+cf:['(x − a)² + (y − b)² = r²: o centro é (a, b) e o lado direito é o raio ao quadrado.|Exemplo: (x − 1)² + (y + 2)² = 9 → centro (1, −2) e raio 3.',
+ 'Ao escrever a equação, troque o sinal das coordenadas do centro e eleve o raio ao quadrado.|Exemplo: centro (2, −1) e raio 3: (x − 2)² + (y + 1)² = 9.',
+ 'Calcule (x − a)² + (y − b)² e compare com r²: menor = dentro, igual = sobre, maior = fora.|Exemplo: círculo x² + y² = 25. (3, 4): 9 + 16 = 25, sobre. (1, 1): 2, dentro.'],
+cx:['z = a + bi. A soma junta reais com reais e imaginários com imaginários. Módulo é Pitágoras.|Exemplo: (1 + 2i) + (3 + 4i) = 4 + 6i. |3 + 4i| = 5.',
+ 'Multiplique como binômios e troque i² por −1.|Exemplo: (1 + i)(1 + i) = 1 + 2i + i² = 2i. i⁵: 5 dividido por 4 deixa resto 1, então i⁵ = i.',
+ 'Fractal: eleve z ao quadrado e some c, de novo e de novo.|Exemplo: z = 1 + i e c = 1: z² = 2i; z² + c = 1 + 2i.'],
+pl:['Valor numérico: troque x pelo número. P(0) é o termo sem x; P(1) é a soma dos coeficientes.|Exemplo: P(x) = x² + 2x + 3. P(2) = 4 + 4 + 3 = 11. P(1) = 6.',
+ 'Raiz é o x que dá P(x) = 0. Se P é um produto de fatores (x − r), as raízes são os r.|Exemplo: (x − 1)(x − 2): raízes 1 e 2.',
+ 'Teorema do resto: o resto da divisão por (x − a) é P(a). Resto zero = divisível.|Exemplo: P(x) = x² − 4 por (x − 2): P(2) = 0, divisível.']};
+/* ===== interface (layout igual ao do Agro) ===== */
+let MSP=null;try{MSP=parent!==window&&parent.AGX}catch(e){}
+const EMB=!!(MSP&&MSP.eu&&MSP.eu()),ME0=EMB?MSP.eu():null;
+const KEY=EMB?'ms_adm_'+ME0.id:'adm_v1';let D={nm:'',av:'',pts:0,best:{},med:{},ck:{},yk:{},up:0};try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(EMB){D.id=ME0.id;D.nm=ME0.nm;D.cl=ME0.cl||''}D.yk=D.yk||{};
+const sumB=o=>Object.values(o).reduce((t,x)=>t+(+x||0),0);D.pts=sumB(D.best);
+const save=n=>{if(!n)D.up=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}if(EMB&&!n)logo()};
+const fx=s=>String(s).replace(/(^|[\s(,=;:])-(?=\d)/g,'$1−');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const R0=document.getElementById('app');
+const AVA=['💼','📊','🧾','💰','🏪','📦','📈','🧮','🗂️','🤝','🏦','📋','🪙','🛒','📇','🦉'];
+const ARN=[[0,'Caixa','🪙'],[300,'Balcão','🛒'],[1000,'Supervisão','📋'],[2500,'Gerência','📊'],[5000,'Diretoria','🏦'],[10000,'Presidência','🏆']];
+const arN=p=>{let a=0;ARN.forEach((x,i)=>{if(p>=x[0])a=i});return a};
+const GR={pv:'Geometria plana',ic:'Geometria plana',po:'Geometria espacial: poliedros',pm:'Geometria espacial: poliedros',pi:'Geometria espacial: poliedros',es:'Geometria espacial: corpos redondos',cl:'Geometria espacial: corpos redondos',cn:'Geometria espacial: corpos redondos',tc:'Geometria espacial: troncos e inscritos',in:'Geometria espacial: troncos e inscritos',ra:'Geometria analítica',cf:'Geometria analítica',cx:'Números complexos e polinômios',pl:'Números complexos e polinômios'};
+const OUT={cj:'Pergunte a 20 colegas quem compra em loja física e quem compra online. Desenhe o diagrama e conte quem usa os dois.',nu:'Anote 5 números do seu dia (troco, saldo, preço, quantidade, medida) e diga a que conjunto cada um pertence.',iv:'Descubra a faixa de idade ou de prazo de uma promoção de verdade e escreva em notação de intervalo.',ju:'Compare o preço à vista e parcelado de um produto na loja e calcule o juro embutido.',fn:'Anote o valor do frete para 3 distâncias diferentes e monte a tabela.',af:'Compare dois serviços de verdade (frete, aluguel ou consultoria) e ache a quantidade em que eles custam o mesmo.',qd:'Pesquise 3 preços de um produto e quanto se vende em cada um. Em qual preço a receita é maior?',ex:'Calcule quanto uma dívida de R$ 100 com 10% de juros ao mês vira em 6 meses, mês a mês.',lg:'Quantas vezes um capital precisa dobrar para virar 100 vezes maior? Teste com a calculadora.',pa:'Anote a meta de vendas de 6 meses de uma loja que cresce o mesmo valor por mês e confira se forma uma PA.',pg:'Imagine uma indicação em cadeia: cada cliente indica 2. Quantos clientes há na rodada 6? Quem é a PG aí?',euc:'Meça sua sombra e a de um poste na mesma hora e ache a altura do poste.',lc:'Escolha dois pontos do pátio separados por um obstáculo e calcule a distância pelos lados e pelo ângulo.',ci:'Desenhe um gráfico de pizza com 4 fatias e anote o ângulo e o valor em radianos de cada uma.',ac:'Conte quantos códigos de produto existem se cada um tem 2 letras e 1 algarismo. Depois crie a regra do seu cadeado e calcule o total.',bn:'Jogue uma moeda 4 vezes e anote quantas caras saem. Repita 16 vezes e compare com a linha 4 do triângulo de Pascal.',pb:'Jogue um dado 30 vezes e anote quantas vezes sai o 6. Compare com 1 chance em 6.',pv:'Meça o piso de uma sala em metros e calcule a área e o rodapé. Faça o mesmo para uma mesa redonda.',ic:'Desenhe no caderno um quadrado dentro de um círculo e meça os raios.',po:'Conte faces, vértices e arestas de uma caixa de produto e de um dado e confira Euler.',pm:'Meça uma caixa de papelão e calcule o volume e a diagonal.',pi:'Monte uma pirâmide de papel e meça a altura e a apótema.',es:'Meça o diâmetro de uma bola e calcule o volume com π = 3.',cl:'Meça uma lata e calcule o volume. Confira pelo rótulo.',cn:'Faça um cone de papel e calcule a geratriz e o volume.',tc:'Meça um copo descartável (tronco de cone) e calcule o volume com π = 3.',in:'Veja se uma bola cabe numa caixa cúbica e calcule quanto sobra de espaço.',ra:'Marque dois pontos num mapa quadriculado da cidade e calcule a distância em km.',cf:'Num mapa, desenhe o círculo de entrega grátis de uma loja e escreva a equação.',cx:'Procure um gerador de Mandelbrot e observe o que acontece ao mudar o valor de c.',pl:'Escreva o custo de uma barraca (custo fixo + custo por unidade) e calcule o custo de 10 unidades.'};
+const TRN={cj:'Pulo Matemático e Sequências e padrões',nu:'Frações e Notação científica',iv:'Plano cartesiano e Funções',ju:'Porcentagem e Juros simples',fn:'a tabuada, Plano cartesiano e Funções',af:'Equações do 1º grau e Funções',qd:'Equações do 2º grau e as potências do jogo Bolhas',ex:'as potências do jogo Bolhas e Notação científica',lg:'Notação científica e as potências do jogo Bolhas',pa:'Sequências e padrões e a tabuada',pg:'Porcentagem e as potências do jogo Bolhas',euc:'Razão, proporção e regra de três e também Plano cartesiano e Pitágoras',lc:'Plano cartesiano e Pitágoras e Geometria',ci:'Frações, Geometria e Plano cartesiano',ac:'Sequências e padrões e a tabuada',bn:'as potências do jogo Bolhas e Notação científica',pb:'Porcentagem e as potências do jogo Bolhas',pv:'Geometria e Unidades e medidas',ic:'Geometria e Plano cartesiano e Pitágoras',po:'Geometria',pm:'Geometria, Volume de sólidos e Unidades e medidas',pi:'Geometria, Volume de sólidos e Unidades e medidas',es:'Geometria, Volume de sólidos e Unidades e medidas',cl:'Geometria, Volume de sólidos e Unidades e medidas',cn:'Geometria, Volume de sólidos e Unidades e medidas',tc:'Geometria, Volume de sólidos e Unidades e medidas',in:'Geometria e Plano cartesiano e Pitágoras',ra:'Plano cartesiano e Pitágoras',cf:'Plano cartesiano e Pitágoras',cx:'Plano cartesiano e Pitágoras e Geometria',pl:'Equações do 2º grau e Funções'};
+const HERO={1:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#0e5a86"/><g font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#7fd9ff" opacity=".3">${['%','R$','+','÷','×','−','%','R$','=','%','+','R$'].map((t,i)=>`<text x="${(i*61+10)%370}" y="${40+(i*43)%250}">${t}</text>`).join('')}</g><rect x="215" y="120" width="170" height="130" rx="12" fill="#0a2a44" stroke="#7fd9ff" stroke-width="4"/><g fill="#ffc928">${[40,65,52,90,110].map((h,i)=>`<rect x="${232+i*29}" y="${238-h}" width="20" height="${h}" rx="3"/>`).join('')}</g><circle cx="350" cy="92" r="26" fill="#ffc928" stroke="#fff" stroke-width="4"/><text x="350" y="102" text-anchor="middle" font-size="28" font-weight="900" fill="#7a4a00">$</text></svg>`,
+2:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#065f46"/><g font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#bdf5de" opacity=".3">${['R$','%','n!','π','sen','2ⁿ','R$','cos'].map((t,i)=>`<text x="${(i*67+12)%360}" y="${40+(i*53)%240}">${t}</text>`).join('')}</g><g fill="#7ff0c0" stroke="#0b3b2e" stroke-width="3">${[0,1,2,3,4].map(i=>`<rect x="${210+i*34}" y="${210-i*28}" width="30" height="${28+i*28}" rx="4"/>`).join('')}</g><path d="M205 150 C250 140 290 110 335 55 L365 40" stroke="#ffc928" stroke-width="5" fill="none"/><circle cx="365" cy="40" r="14" fill="#ffc928" stroke="#fff" stroke-width="3"/></svg>`,
+3:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#5b1d9a"/><g fill="none" stroke="#f5d0fe" stroke-width="4" stroke-linejoin="round"><path d="M250 110l60-30 60 30v70l-60 30-60-30z"/><path d="M250 110l60 30 60-30M310 140v70"/></g><circle cx="90" cy="220" r="40" fill="none" stroke="#ffc928" stroke-width="5"/><path d="M50 90l40-30 40 30-40 30z" fill="none" stroke="#f5d0fe" stroke-width="4"/></svg>`};
+const COVER=(c,e)=>{const col={1:'#0e5a86',2:'#065f46',3:'#5b1d9a'}[c.ano];const pat=c.ano===1?['%','R$','+','÷','×','=','%','R$','−','+'].map((t,i)=>`<text x="${(i*47+e*13)%380}" y="${28+(i*31)%170}" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff" opacity=".18">${t}</text>`).join(''):c.ano===2?`<g stroke="#fff" opacity=".15">${[...Array(9)].map((_,i)=>`<path d="M${i*50} 0V200M0 ${i*25}H400"/>`).join('')}</g>`:`<g fill="none" stroke="#fff" opacity=".2" stroke-width="3">${[...Array(4)].map((_,i)=>`<path d="M${40+i*100+e*7} 30l25-12 25 12v28l-25 12-25-12z"/>`).join('')}</g>`;
+ return`<svg viewBox="0 0 400 200" role="img" aria-label="Ilustração"><rect width="400" height="200" fill="${col}"/>${pat}<text x="200" y="125" font-size="86" text-anchor="middle">${c.ic}</text></svg>`};
+let VW={v:'home',ano:+(localStorage.getItem('adm_ano')||1),c:null,e:0},S=null;
+const KS=['A','B','C','D'],bst=(c,e,k)=>D.best[c.id+'-'+e+'-'+k];
+const actsDone=c=>c.ctx.reduce((t,_,e)=>t+KS.filter(k=>bst(c,e,k)!==undefined).length,0),exDone=(c,e)=>KS.every(k=>bst(c,e,k)!==undefined);
+const nAct=()=>Object.keys(D.best).length,nDz=()=>Object.keys(D.best).filter(k=>k.endsWith('-D')).length,nEx=()=>CT.reduce((t,c)=>t+c.ctx.filter((_,e)=>exDone(c,e)).length,0),nCont=()=>CT.filter(c=>actsDone(c)===20).length;
+const yr=a=>CT.filter(c=>c.ano===a&&actsDone(c)===20).length;
+const MTD=[['b1','🔌','Primeiro lançamento','Conclua a primeira atividade',1,nAct],['a10','⚡','Aquecendo','Conclua 10 atividades',10,nAct],['a50','🚀','Em órbita','Conclua 50 atividades',50,nAct],['a200','🌐','Fechamento do mês','Conclua 200 atividades',200,nAct],['d1','🔥','Primeiro desafio','Conclua um desafio',1,nDz],['d10','🪲','Auditor de contas','Conclua 10 desafios',10,nDz],['e1','🏆','Exercício completo','Conclua as 4 atividades de um exercício',1,nEx],['e25','🥇','25 exercícios completos','Complete 25 exercícios',25,nEx],['c1','⭐','Conteúdo completo','Conclua os 5 exercícios de um conteúdo',1,nCont],['c5','🌟','5 conteúdos','Complete 5 conteúdos',5,nCont],['y1','1️⃣','Fim do 1º ano','Complete os 9 conteúdos do 1º ano',9,()=>yr(1)],['y2','2️⃣','Fim do 2º ano','Complete os 8 conteúdos do 2º ano',8,()=>yr(2)],['y3','3️⃣','Fim do 3º ano','Complete os 14 conteúdos do 3º ano',14,()=>yr(3)],['p500','✨','500 troféus','Some 500 troféus',500,()=>D.pts],['p2500','💎','2.500 troféus','Some 2.500 troféus',2500,()=>D.pts]];
+const novasM=()=>{const n=[];MTD.forEach(m=>{if(!D.med[m[0]]&&m[5]()>=m[4]){D.med[m[0]]=Date.now();n.push(m)}});return n};
+const anoB=()=>new Date(Date.now()-108e5).getUTCFullYear(),cyc=()=>Math.floor((Date.now()-Date.UTC(2026,11,14,3))/(14*864e5));
+const f2=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+function go(v,o){Object.assign(VW,{v},o||{});render();scrollTo(0,0)}
+function render(){if((EMB?!D.av:!D.nm)&&VW.v!=='quem')VW.v='quem';R0.innerHTML=({home,rank,med,cont,proj,run,res,quem})[VW.v]();bind()}
+const nav=i=>`<nav class="nv" aria-label="Seções"><div>${[['home','📖','Estudar'],['rank','🏆','Ranking'],['med','🏅','Medalhas']].map((x,j)=>`<button data-go="${x[0]}" ${i===j?'aria-current="page"':''}><span aria-hidden="true">${x[1]}</span>${x[2]}</button>`).join('')}</div></nav>`;
+const topb=(back,t,r)=>`<div class="top"><div><button data-go="${back}">← Voltar</button><span>${t}</span><span>${r||'🏆 '+f2(D.pts)}</span></div></div>`;
+function cartaoP(){const a=arN(D.pts),n=ARN[a+1];return`<div class="pf"><i aria-hidden="true">${D.av}</i><div><h2>${esc(D.nm)}</h2><p class="mut"><button class="tx" data-go="quem">${EMB?'Trocar avatar':'Trocar nome e avatar'}</button></p></div><b class="tr">🏆 ${f2(D.pts)}</b><div class="pb"><p><b><span aria-hidden="true">${ARN[a][2]}</span> Arena ${ARN[a][1]}</b></p><div class="br"><i style="width:${n?Math.max(3,(D.pts-ARN[a][0])/(n[0]-ARN[a][0])*100):100}%"></i></div><p class="mut">${n?`Faltam ${f2(n[0]-D.pts)} troféus para a arena ${n[1]}.`:'Você chegou à arena mais alta.'}</p></div></div>`}
+function nextEx(){const l=CT.filter(c=>c.ano===VW.ano);for(const c of l){for(let e=0;e<5;e++){const k=KS.find(k=>bst(c,e,k)===undefined);if(k&&KS.some(z=>bst(c,e,z)!==undefined))return[c,e,k]}}for(const c of l){for(let e=0;e<5;e++){const k=KS.find(k=>bst(c,e,k)===undefined);if(k)return[c,e,k]}}return[l[0],0,'A']}
+function home(){const a=VW.ano,l=CT.filter(c=>c.ano===a),n=nAct(),tot=CT.length*20;const[nc,ne,nk]=nextEx();const done=KS.filter(k=>bst(nc,ne,k)!==undefined).length;
+ return`<header class="hero hy${a}">${HERO[a]()}<div>${EMB?'<button data-sair2 class="vm">← MathSoni</button>':''}<h1>Adm</h1><p>Matemática para o curso técnico em Administração</p></div></header>
+<section class="w cn">${cartaoP()}<p class="mut" style="margin-top:-8px">${n} de ${tot} atividades concluídas.</p>
+<div class="tabs" role="group" aria-label="Série">${[1,2,3].map(i=>`<button data-ano="${i}" aria-pressed="${i===a}">${i}º ano</button>`).join('')}</div><p id="soon" class="mut" hidden>O 3º ano do Adm entra na próxima etapa.</p>
+<div class="open"><h2>${esc(nc.ctx[ne].nm)}</h2><p><b>${esc(nc.nm)}.</b> ${esc(nc.tt)}</p><button data-run="${nc.id}|${ne}|${nk}">${done?`Continuar (${done} de 4 atividades)`:'Começar exercício'}</button></div>
+<div style="display:grid;gap:10px"><h3>Conteúdos do ${a}º ano</h3>${l.map((c,i)=>{const d=actsDone(c);return`${GR[c.id]&&GR[c.id]!==GR[(l[i-1]||{}).id]?`<h3 style="margin-top:10px;color:var(--ac)">${GR[c.id]}</h3>`:''}<button class="deg ${d===20?'ok':''}" data-c="${c.id}"><i style="font-size:13px;letter-spacing:-.5px">${d}/20</i><span>${esc(c.nm)}</span><small>5 exercícios, com 3 atividades e 1 desafio cada</small></button>`}).join('')}</div>
+${!EMB||MSP.eu().staff?'<div class="row"><button data-wipe>Recomeçar do zero</button></div>':''}</section>${nav(0)}`}
+function cont(){const c=CT.find(x=>x.id===VW.c),d=actsDone(c);
+ return topb('home',esc(c.nm))+`<section class="w"><div><h2>${esc(c.nm)}</h2><p style="margin-top:6px">5 exercícios, cada um com 3 atividades e 1 desafio. Você já concluiu ${d} de 20.</p></div>
+<div class="idea"><h3>💡 A ideia</h3><p style="margin-top:4px">${esc(c.idea)}</p></div><button data-fml="${c.id}">📐 Tabela de fórmulas</button>
+${c.ctx.map((x,i)=>{const dd=KS.filter(k=>bst(c,i,k)!==undefined).length;return`<button class="deg ${dd===4?'ok':''}" data-p="${i}"><i>${i+1}</i><span>${esc(x.nm)}</span><small>${dd===4?'Concluído':dd?dd+' de 4 atividades':'Ainda não começou'}</small></button>`}).join('')}
+<p class="mut">Pode escolher qualquer um. Os números mudam a cada tentativa.</p></section>`}
+function proj(){const c=CT.find(x=>x.id===VW.c),x=c.ctx[VW.e];
+ return topb('c',esc(c.nm))+`<div class="scene">${COVER(c,VW.e)}</div><section class="w"><div><h2>${esc(x.nm)}</h2><p style="margin-top:8px">${esc(x.in)}</p></div>
+${[['A',c.an[0],0],['B',c.an[1],1],['C',c.an[2],2]].map(([k,t])=>{const b=bst(c,VW.e,k);return`<button class="deg ${b!==undefined?'ok':''}" data-k="${k}"><i>${k}</i><span>${esc(t)}</span><small>${b!==undefined?`Concluída. Melhor resultado: ${b} de 30`:'3 perguntas'}</small></button>`}).join('')}
+${(()=>{const b=bst(c,VW.e,'D');return`<button class="deg dsf ${b!==undefined?'ok':''}" data-k="D"><i>★</i><span>Desafio</span><small>${b!==undefined?`Resolvido. Melhor resultado: ${b} de 45`:'O problema inteiro, sem dica: você decide as contas'}</small></button>`})()}
+<div><h3>Fora da tela</h3><p>${esc(OUT[c.id])}</p></div>
+<p class="mut">Cada atividade vale até 30 troféus, e o desafio, 45. Se refizer e for melhor, você ganha a diferença. Já entendeu o assunto? Vá direto ao desafio.</p>
+<div class="msg"><h3>Travou na conta?</h3><p style="margin:4px 0 12px">No MathSoni, treine ${TRN[c.id]}. Depois volte: o exercício continua de onde parou.</p><button data-mathsoni>Voltar ao MathSoni</button></div></section>`}
+function startRun(c,e,k){const x=c.ctx[e];let qs;if(k==='D')qs=mix([...c.gen[1](x),...c.gen[2](x)]).slice(0,3).map(q=>({...q,t:x.in+' '+q.t,h:null,dz:1}));else qs=c.gen['ABC'.indexOf(k)](x);
+ S={c,e,k,qs,i:0,tries:0,ans:false,fb:null,bad:new Set(),score:0,sel:{},ne:false,gain:0};go('run',{c:c.id,e})}
+function run(){const c=S.c,q=S.qs[S.i];if(!q.plot&&!q.opts)q.opts=mix([q.r,...q.w]);
+ const body=q.plot?plotHTML(q):`<div class="opts">${q.opts.map((o,k)=>`<button data-o="${k}" class="${S.ans&&o===q.r?'ok':S.bad.has(o)?'no':''}" ${S.ans||S.bad.has(o)?'disabled':''}>${esc(fx(o))}</button>`).join('')}</div>`;
+ const t=NE[c.id][Math.min('ABC'.indexOf(S.k)<0?2:'ABC'.indexOf(S.k),2)].split('|');
+ return`<div class="top"><div><button data-sair>✕ Sair</button><span>${S.k==='D'?'Desafio':'Atividade '+S.k}: ${esc(c.ctx[S.e].nm)}</span><span>${S.i+1}/3</span></div></div>
+<section class="w"><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.i||(i===S.i&&S.ans)?'on':''}"></i>`).join('')}</div>
+<div><h3 style="font-size:20px">${fx(q.t)}</h3></div>${q.html||''}${body}
+<div class="row"><button data-nei>🤔 Não entendi</button><button data-fml="${c.id}">📐 Fórmulas</button></div>
+${S.ne?`<div class="ne"><h3>Em outras palavras</h3><p>${esc(t[0])}</p><h3>Com números pequenos</h3><p>${esc(t[1])}</p></div>`:''}
+${S.fb?`<div class="fb ${S.ans?'ok':'no'}"><i>${S.ans?'✓':'!'}</i><div><h3>${S.ans?'Isso!':'Ainda não'}</h3><p>${esc(fx(S.fb))}</p></div></div>`:''}
+${S.ans?`<button class="go" data-nx>${S.i===2?'Ver resultado':'Continuar'}</button>`:''}</section>`}
+function pickO(k){const q=S.qs[S.i],o=q.opts[k];if(o===q.r){S.ans=true;S.fb=q.why;S.score+=q.dz?(S.tries===0?15:8):(S.tries===0?10:5)}else{S.tries++;S.bad.add(o);S.fb=q.dz?'No desafio não há dica. Monte a conta no caderno e tente de novo. Se travar, toque em “Não entendi”.':'Dica: '+(q.h||'Releia o enunciado e confira a tabela de fórmulas.')}render()}
+function nx(){if(S.i<2){S.i++;Object.assign(S,{tries:0,ans:false,fb:null,bad:new Set(),sel:{},ne:false,wrong:null});render();scrollTo(0,0)}else fin()}
+function fin(){const key=S.c.id+'-'+S.e+'-'+S.k,old=D.best[key];const mx=S.k==='D'?45:30;const sc=Math.min(S.score,mx);const g=Math.max(0,sc-(old||0));if(old===undefined||sc>old)D.best[key]=sc;D.pts+=g;const cy=cyc(),ya=anoB();D.ck[cy]=(D.ck[cy]||0)+g;D.yk[ya]=(D.yk[ya]||0)+g;S.gain=g;S.sc=sc;S.mx=mx;S.nm=novasM();save();go('res')}
+function res(){const c=S.c,nk=KS.find(k=>bst(c,S.e,k)===undefined);return topb('p',esc(c.nm))+`<section class="w"><div><h2>${S.k==='D'?'Desafio':'Atividade '+S.k} concluída</h2><p class="mut" style="margin-top:6px">${esc(c.ctx[S.e].nm)}</p></div><div class="msg" style="text-align:center"><p class="big">${S.sc}<span style="font-size:.4em;color:var(--mut)"> de ${S.mx}</span></p><p style="margin-top:8px">${S.gain?`+${S.gain} troféus`:'Sem troféus novos: tente superar o melhor resultado.'}</p></div>
+${S.nm.length?`<div class="msg"><h3>Medalha nova!</h3>${S.nm.map(m=>`<p>${m[1]} <b>${m[2]}</b>. ${m[3]}.</p>`).join('')}</div>`:''}
+${nk?`<button class="go" data-k="${nk}">Próxima: ${nk==='D'?'Desafio':'Atividade '+nk}</button>`:`<div class="msg"><h3>🏆 Exercício completo!</h3><p>As 4 atividades estão feitas.</p></div>${VW.e<4?`<button class="go" data-p="${VW.e+1}">Próximo exercício</button>`:''}`}
+<button data-k="${S.k}">Refazer com números novos</button><button data-go="proj">Voltar ao exercício</button></section>`}
+function quem(){const av=D.av||pick(AVA);const first=EMB?!D.av:!D.nm;return`<div class="top"><div>${first?(EMB?'<button data-sair2>← MathSoni</button>':''):'<button data-go="home">Voltar</button>'}<span>Perfil</span></div></div><section class="w"><div><h1>${first?(EMB?'Olá, '+esc(D.nm)+'!':'Olá!'):'Seu perfil'}</h1><p style="margin-top:8px">${EMB?(first?'Aqui a matemática é da informática. Escolha o seu avatar para o Info. O do MathSoni não muda.':'Este avatar aparece só no Info.'):first?'Aqui a matemática é da informática. Diga seu primeiro nome e escolha um avatar.':'Nome e avatar aparecem só neste aparelho.'}</p></div>${EMB?'':`<label style="display:grid;gap:4px;font-weight:700">Primeiro nome ou apelido<input type="text" id="nm" maxlength="16" value="${esc(D.nm)}" autocomplete="off"></label>`}<div class="avs" role="group" aria-label="Avatar">${AVA.map(a=>`<button type="button" data-av="${a}" aria-pressed="${a===av}">${a}</button>`).join('')}</div><div><button class="go" data-avok>${first?'Começar':'Guardar'}</button></div>${EMB?'<p class="mut">Os troféus, as medalhas e o ranking do Info são separados dos do MathSoni.</p>':'<p class="mut">Use só o primeiro nome ou um apelido.</p>'}</section>`}
+let rkV='c',rkT='',L9=[],L9t=0,L9e=0;
+function rank(){if(EMB&&Date.now()-L9t>3e5&&!rank.on){rank.on=1;listaR().then(()=>{rank.on=0;if(VW.v==='rank'){const y=scrollY;render();scrollTo(0,y)}})}
+ const k=cyc(),fim=Date.UTC(2026,11,14,3)+(k+1)*14*864e5,dl=Math.max(0,Math.floor((fim-Date.now())/864e5)),a=arN(D.pts),ya=anoB();
+ const dB=t=>new Date(t-108e5).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'UTC'});
+ const ks=[];for(let j=Math.max(0,k-5);j<=k;j++)ks.push([j,D.ck[j]||0]);const mx=Math.max(1,...ks.map(x=>x[1]));
+ const eu=EMB?{id:D.id,nm:D.nm,cl:D.cl,av:D.av,st:MSP.eu().staff?1:0,pts:D.pts,c:D.ck[k]||0,y:D.yk[ya]||0}:null;
+ let lista='';
+ if(EMB){const todos=[...(D.av?[eu]:[]),...L9.filter(p=>p.id!==D.id)];const cls=[...new Set(todos.filter(p=>!p.st).map(p=>p.cl).filter(Boolean))].sort();
+  const l=todos.filter(p=>!rkT||p.cl===rkT).map(p=>({p,v:rkV==='c'?p.c:p.y})).filter(x=>x.v>0).sort((x,y)=>y.v-x.v||x.p.nm.localeCompare(y.p.nm));const i=l.findIndex(x=>x.p.id===D.id),POS=['🥇','🥈','🥉'];
+  const chips=MSP.eu().staff?cls:(D.cl?[D.cl]:[]);
+  lista=`<div class="tabs" style="grid-template-columns:repeat(2,minmax(0,1fr))" role="group">${[['c','Ciclo'],['y','Anual']].map(([v,t])=>`<button data-rk="${v}" aria-pressed="${v===rkV}">${t}</button>`).join('')}</div>
+  <div class="row">${[['','Todas as turmas'],...chips.map(t=>[t,MSP.eu().staff?t:'Turma '+t])].map(([v,t])=>`<button data-rt="${esc(v)}" aria-pressed="${v===rkT}" class="ch">${esc(t)}</button>`).join('')}</div>
+  ${L9e?'<div class="msg"><p>Não deu para carregar o ranking agora. Seus troféus estão guardados e entram assim que a conexão voltar.</p></div>':!L9t?'<p class="mut">Carregando o ranking…</p>':''}
+  ${i>=0?`<div class="msg"><p><b>Você está em ${i+1}º lugar${l.length>1?' de '+l.length:''}, com ${pl(l[i].v,'troféu','troféus')}.</b>${i>0?` Faltam ${f2(l[i-1].v-l[i].v+1)} para passar ${esc(l[i-1].p.nm)}.`:''}</p></div>`:'<div class="msg"><p>Você ainda não tem troféus aqui. Conclua uma atividade para entrar.</p></div>'}
+  <ol class="rk">${l.slice(0,30).map((x,j)=>`<li class="${x.p.id===D.id?'eu':''}"><b class="ps">${POS[j]||j+1+'º'}</b><i aria-hidden="true">${esc(x.p.av||'💻')}</i><div><b>${esc(x.p.nm)}</b><span>${x.p.st?'Professor':x.p.cl?'Turma '+esc(x.p.cl):''}. ${ARN[arN(x.p.pts)][1]}</span></div><b>${f2(x.v)}</b></li>`).join('')}</ol>`}
+ else lista=`<div class="msg"><p>Neste protótipo o ranking é só seu. Quando o Adm for ligado ao MathSoni, ele passa a mostrar a turma.</p></div><ol class="rk"><li class="eu"><b class="ps">1º</b><i>${D.av}</i><div><b>${esc(D.nm)} (você)</b><span>${ARN[a][2]} Arena ${ARN[a][1]}</span></div><b>${f2(D.ck[k]||0)}</b></li></ol>`;
+ return`<section class="w cn"><h1>Ranking</h1><p><b>${EMB&&rkV==='y'?'Ano de '+ya:'Ciclo de 14 dias'}.</b> ${EMB&&rkV==='y'?'Zera em 31/12, à meia-noite de Brasília.':dl?`Termina em ${pl(dl,'dia','dias')}.`:'Termina hoje.'}</p>${lista}
+<div><h3>Minha evolução</h3><div class="ev">${ks.map(([j,v])=>`<div><b>${f2(v)}</b><i style="height:${Math.max(3,v/mx*90)}px"></i><span>${dB(Date.UTC(2026,11,14,3)+j*14*864e5)}</span></div>`).join('')}</div><p class="mut">Troféus ganhos em cada ciclo, pela data em que ele começou.</p></div></section>${nav(1)}`}
+function med(){const n=MTD.filter(m=>D.med[m[0]]).length;return`<section class="w cn"><div><h1>Medalhas</h1><p style="margin-top:8px">Você tem ${n} de ${MTD.length}. Medalha ganha não se perde.</p></div><ul class="md">${MTD.map(m=>{const ok=D.med[m[0]],v=Math.min(m[5](),m[4]);return`<li class="${ok?'ok':''}"><i aria-hidden="true">${m[1]}</i><div><b>${m[2]}</b><span>${m[3]}</span>${ok?`<span>Conquistada em ${new Date(ok).toLocaleDateString('pt-BR')}</span>`:m[4]>1?`<div class="br" style="margin-top:6px"><i style="width:${v/m[4]*100}%"></i></div><span>${f2(v)} de ${f2(m[4])}</span>`:''}</div></li>`}).join('')}</ul></section>${nav(2)}`}
+function fml(id){const c=CT.find(x=>x.id===id);const d=document.createElement('dialog');d.innerHTML=`<div class="dh"><h3>📐 ${esc(c.nm)}</h3><button data-x>Fechar</button></div><div class="db">${c.f.map(x=>`<div class="fl">${esc(x)}</div>`).join('')}<p class="mut">Quando precisar de número: π = 3; √2 = 1,4; √3 = 1,7.</p></div>`;d.onclick=e=>{if(e.target===d||e.target.hasAttribute('data-x')){d.close();d.remove()}};R0.appendChild(d);d.showModal()}
+function bind(){R0.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ R0.querySelectorAll('[data-ano]').forEach(b=>b.onclick=()=>{if(!CT.some(c=>c.ano===+b.dataset.ano)){const m=document.getElementById('soon');if(m)m.hidden=false;return}localStorage.setItem('adm_ano',b.dataset.ano);go('home',{ano:+b.dataset.ano})});
+ R0.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go('cont',{c:b.dataset.c}));
+ R0.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go('proj',{e:+b.dataset.p}));
+ R0.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>startRun(S&&VW.v==='res'?S.c:CT.find(x=>x.id===VW.c),VW.e,b.dataset.k));
+ R0.querySelectorAll('[data-run]').forEach(b=>{b.onclick=()=>{const[i,e,k]=b.dataset.run.split('|');VW.c=i;VW.e=+e;startRun(CT.find(x=>x.id===i),+e,k)}});
+ R0.querySelectorAll('[data-fml]').forEach(b=>b.onclick=()=>fml(b.dataset.fml));
+ R0.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pickO(+b.dataset.o));
+ const q=(s,f)=>{const b=R0.querySelector(s);if(b)b.onclick=f};
+ q('[data-sair2]',()=>MSP.fecha());q('[data-mathsoni]',()=>{if(EMB){MSP.fecha();return}alert('No protótipo o Adm ainda não está dentro do MathSoni. Quando estiver, este botão leva direto para lá.')});q('[data-nx]',nx);R0.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{rkV=b.dataset.rk;render()});R0.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{rkT=b.dataset.rt;render()});q('[data-nei]',()=>{S.ne=!S.ne;render()});q('[data-sair]',()=>{if(confirm('Sair da atividade? O progresso dela se perde.'))go('proj')});
+ q('[data-wipe]',()=>{if(confirm('Apagar todos os troféus, medalhas e atividades?')){D={...D,pts:0,best:{},med:{},ck:{},yk:{}};save();render()}});
+ R0.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{R0.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ q('[data-avok]',()=>{const n=EMB?D.nm:(R0.querySelector('#nm').value||'').trim();if(!n){R0.querySelector('#nm').focus();return}const a=R0.querySelector('[data-av][aria-pressed=true]');D.nm=n;D.av=a?a.dataset.av:AVA[0];save();go('home')});
+ if(VW.v==='run'){R0.querySelectorAll('.pt2').forEach(c=>c.onclick=()=>plotTap(+c.dataset.i,+c.dataset.j));q('#chk',plotChk)}}
+/* gráfico ponto a ponto */
+function plotHTML(q){const P=q.plot,W=330,pl_=46,pr=14,pt=14,pb=40,H=Math.min(340,pt+pb+P.ys.length*18+10);const gx=i=>pl_+i*(W-pl_-pr)/(P.xs.length-1),gy=j=>H-pb-j*(H-pt-pb)/(P.ys.length-1);
+ let s=`<svg viewBox="0 0 ${W} ${H}" class="fig"><rect x="1" y="1" width="${W-2}" height="${H-2}" rx="10" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/>`;
+ P.ys.forEach((y,j)=>{s+=`<line x1="${pl_}" x2="${W-pr}" y1="${gy(j)}" y2="${gy(j)}" stroke="currentColor" stroke-opacity=".15"/>`;if(P.ys.length<=12||j%2===0)s+=`<text x="${pl_-6}" y="${gy(j)+4}" font-size="11" fill="currentColor" text-anchor="end">${y}</text>`});
+ P.xs.forEach((x,i)=>{s+=`<line y1="${pt}" y2="${H-pb}" x1="${gx(i)}" x2="${gx(i)}" stroke="currentColor" stroke-opacity=".15"/><text x="${gx(i)}" y="${H-pb+16}" font-size="12" fill="currentColor" text-anchor="middle">${x}</text>`});
+ s+=`<text x="${(W+pl_)/2}" y="${H-6}" font-size="12" fill="currentColor" text-anchor="middle">${esc(P.xl)}</text><text x="12" y="${H/2}" font-size="12" fill="currentColor" transform="rotate(-90 12 ${H/2})" text-anchor="middle">${esc(P.yl)}</text>`;
+ const ok=S.ans;P.xs.forEach((x,i)=>{if(S.sel[i]!==undefined)s+=`<circle cx="${gx(i)}" cy="${gy(S.sel[i])}" r="7" fill="${ok?'#14a05a':S.wrong&&S.wrong.includes(i)?'#e11d48':'#ffc928'}" stroke="currentColor" stroke-width="2"/>`});
+ if(!ok)P.xs.forEach((x,i)=>P.ys.forEach((y,j)=>s+=`<circle class="pt2" data-i="${i}" data-j="${j}" cx="${gx(i)}" cy="${gy(j)}" r="${Math.max(7,Math.min(13,(H-pt-pb)/P.ys.length/2))}" fill="#0b5fa8" fill-opacity=".12" style="cursor:pointer"/>`));
+ s+='</svg>';return s+(ok?'':`<p class="mut">Toque no ponto certo de cada coluna. Tocar de novo muda o ponto.</p><button class="go" id="chk">Conferir pontos</button>`)}
+function plotTap(i,j){S.sel[i]=S.sel[i]===j?undefined:j;S.wrong=null;S.fb=null;render()}
+function plotChk(){const q=S.qs[S.i],P=q.plot;const wrong=[];P.xs.forEach((x,i)=>{if(S.sel[i]===undefined||P.ys[S.sel[i]]!==P.T[x])wrong.push(i)});
+ if(!wrong.length){S.ans=true;S.fb=q.why;S.score+=S.tries===0?10:5}else{S.tries++;S.wrong=wrong;S.fb='Faltam pontos ou estão errados nas colunas: '+wrong.map(i=>P.xs[i]).join(', ')+'. Confira a tabela e tente de novo.'}render()}
+
+/* ===== Info dentro do MathSoni: quem é o aluno vem de lá; progresso e ranking são só do Info ===== */
+const tm=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('tempo')),ms||8000))]),nn=x=>+x>0?Math.floor(+x):0;
+let empT=null,empU=0;
+function junta(a,b){const r={...a};r.best={...(b.best||{})};for(const k in a.best)r.best[k]=Math.max(nn(a.best[k]),nn(r.best[k]));r.pts=sumB(r.best);r.med={...(b.med||{}),...a.med};
+ for(const m of['ck','yk']){r[m]={...(b[m]||{})};for(const k in a[m]||{})r[m][k]=Math.max(nn(a[m][k]),nn(r[m][k]))}r.av=a.av||b.av;r.up=Math.max(nn(a.up),nn(b.up));return r}
+async function puxa(){const B=EMB&&MSP.db();if(!B)return false;try{const s=await tm(B.doc('admp/'+D.id).get(),6000);let o=null;if(s&&s.exists)try{o=JSON.parse(s.data().d)}catch(e){}
+ if(o&&nn(o.up)!==empU){const q=junta(D,o);const ch=q.pts!==D.pts||JSON.stringify(q.best)!==JSON.stringify(D.best);D=Object.assign(D,q);if(!ch)empU=nn(o.up);else D.up=Date.now();save(1)}return true}catch(e){return false}}
+const resumo=()=>{const k=cyc(),ck={};for(let j=Math.max(0,k-6);j<=k;j++)if(D.ck[j])ck[j]=[D.ck[j]];const y=anoB();return{n:D.nm,cl:D.cl||'',a:D.av,st:MSP.eu().staff?1:0,p:D.pts,k,t:D.ck[k]||0,y,yt:D.yk[y]||0,ck,na:Object.keys(D.best).length,u:Date.now()}};
+async function manda(){clearTimeout(empT);const B=EMB&&MSP.db();if(!B||!D.id||!D.av)return false;if(!await puxa())return false;const u=D.up||0;if(u===empU)return true;
+ try{await tm(B.doc('admp/'+D.id).set({n:D.nm,u,d:JSON.stringify(D)}));if(D.pts>0)await tm(B.doc('adm/'+D.id).set(resumo()));empU=u;return true}catch(e){return false}}
+const logo=()=>{clearTimeout(empT);empT=setTimeout(manda,2500)};
+async function listaR(){const B=EMB&&MSP.db();if(!B){L9e=1;return}try{const s=await tm(B.collection('adm').limit(500).get()),k=cyc(),y=anoB();
+ L9=s.docs.map(d=>{const x=d.data()||{};return{id:d.id,nm:String(x.n||'').slice(0,20),cl:String(x.cl||'').slice(0,12),av:AVA.includes(x.a)?x.a:'💻',st:x.st?1:0,pts:nn(x.p),c:x.k===k?nn(x.t):0,y:x.y===y?nn(x.yt):0}}).filter(p=>p.nm&&!MSP.blk(p.id));L9t=Date.now();L9e=0}catch(e){L9e=1}}
+if(EMB){window.AGRO={sai:()=>manda()};puxa().then(()=>{if(VW.v!=='run')render()})}
+render();
+</script></body></html>
