@@ -182,10 +182,10 @@ K(`O valor a pagar é f(x) = ${a}x + ${b} para {1, 2, 3, 4} unidades. Quantos va
  K(`Uma loja cobra dois preços diferentes, ao mesmo tempo, pelo mesmo produto e para o mesmo cliente. O preço é função do produto?`,'Não, a mesma entrada dá duas saídas',['Sim, porque sempre há preço','Sim, desde que seja barato'],'Função exige uma única saída para cada entrada.',{h:'Mesma entrada, saídas diferentes.'})]}]});
 
 /* --- função afim --- */
-CT.push({id:'af',ano:1,ic:'📈',nm:'Função afim',tt:'Qual plano de serviço sai mais barato?',
-idea:'f(x) = a·x + b. O b é o valor fixo (taxa inicial) e o a é quanto cresce a cada passo. O gráfico é uma reta. Duas retas se encontram onde as duas funções valem o mesmo.',
-f:['f(x) = a·x + b','b: onde corta o eixo y (valor para x = 0)','Raiz: x = −b/a','Igualar planos: a₁x + b₁ = a₂x + b₂'],
-an:['Marque os pontos do gráfico','Leia a regra','Qual plano compensa'],
+CT.push({id:'af',ano:1,ic:'📈',nm:'Função afim',tt:'Onde a oferta encontra a demanda?',
+idea:'f(x) = a·x + b. O b é o valor fixo (taxa inicial) e o a é quanto cresce a cada passo. O gráfico é uma reta. Duas retas se encontram onde as duas funções valem o mesmo: no mercado, a oferta (sobe com o preço) e a demanda (cai com o preço) se encontram no preço de equilíbrio.',
+f:['f(x) = a·x + b','b: onde corta o eixo y (valor para x = 0)','Raiz: x = −b/a','Equilíbrio: oferta = demanda (D(p) = O(p))','Demanda: cai quando o preço sobe (inclinação negativa)','Oferta: sobe quando o preço sobe (inclinação positiva)'],
+an:['Marque os pontos do gráfico','Leia a regra','Oferta e demanda'],
 ctx:[{nm:'Frete por quilômetro',u:'km',m:'R$',in:'A transportadora cobra uma taxa de saída e mais um valor por quilômetro rodado.'},{nm:'Aluguel de máquina',u:'dias',m:'R$',in:'A locadora cobra uma taxa de entrega e um valor por dia de aluguel.'},{nm:'Consultoria',u:'horas',m:'R$',in:'O consultor cobra uma taxa inicial e um valor por hora.'},{nm:'Gráfica',u:'cópias',m:'R$',in:'A gráfica cobra a arte e mais um valor por cópia impressa.'},{nm:'Salão de festas',u:'convidados',m:'R$',in:'O salão cobra uma taxa fixa e mais um valor por convidado.'}],
 gen:[(c)=>{const a=R(2,5),b=R(2,8),xs=[0,1,2,3,4],T={};xs.forEach(x=>T[x]=a*x+b);const ys=[];for(let y=0;y<=a*4+b+2;y++)ys.push(y);
  return[PLOT(xs,ys,T,c.u,'custo ('+c.m+')',`f(x) = ${a}x + ${b}: a reta sobe ${a} a cada passo, partindo de ${b}.`,`Marque no gráfico o custo de cada valor de ${c.u}: custo = ${a}·${c.u} + ${b}.`),
@@ -195,10 +195,10 @@ gen:[(c)=>{const a=R(2,5),b=R(2,8),xs=[0,1,2,3,4],T={};xs.forEach(x=>T[x]=a*x+b)
 V(`${tab([c.u,'custo'],[[x1,a*x1+b],[x2,a*x2+b]])}Qual é o valor cobrado a cada ${c.u.replace(/s$/,'')} a mais (coeficiente a)?`,a,[b,a+b,a*x2],`(${a*x2+b} − ${a*x1+b}) ÷ (${x2} − ${x1}) = ${a}.`,'',{h:'Variação do custo ÷ variação de x.'}),
 V(`${tab([c.u,'custo'],[[x1,a*x1+b],[x2,a*x2+b]])}Qual é a taxa fixa (b)?`,b,[a*x1,a,b+a],`${a*x1+b} − ${a}·${x1} = ${b}.`,'',{h:'Tire do custo a parte que depende de x.'}),
 V(`Custo = ${a}x + ${b}. Para qual x o custo é ${a*x2+b}?`,x2,[x1,x2+1,a*x2],`(${a*x2+b} − ${b}) ÷ ${a} = ${x2}.`,'',{h:'Desfaça a soma e depois a multiplicação.'})]},
-(c)=>{const x0=R(3,10),a1=R(2,4),a2=a1+R(1,3),b2=R(2,6),b1=b2+(a2-a1)*x0;return[
-V(`Plano A: ${a1}x + ${b1}. Plano B: ${a2}x + ${b2}. Em qual x os dois custam o mesmo?`,x0,[x0+1,x0-1,b1-b2],`${a1}x + ${b1} = ${a2}x + ${b2} → ${b1-b2} = ${a2-a1}x → x = ${x0}.`,'',{h:'Iguale as duas regras e junte os x de um lado.'}),
-K(`Plano A: ${a1}x + ${b1}. Plano B: ${a2}x + ${b2}. Para x = ${x0+3}, qual plano é mais barato?`,'Plano A',['Plano B','Os dois custam igual'],`A = ${a1*(x0+3)+b1} e B = ${a2*(x0+3)+b2}. Depois do encontro, o plano que cresce mais depressa (B) fica mais caro.`,{h:'Calcule os dois custos.'}),
-V(`Plano A: ${a1}x + ${b1}. Plano B: ${a2}x + ${b2}. Quanto custa o ponto de encontro?`,a1*x0+b1,[a2*x0+b2+1,a1*x0,b1],`No encontro, A e B valem o mesmo: ${a1}·${x0} + ${b1} = ${a1*x0+b1}.`,'',{h:'Troque x pelo valor do encontro.'})]}]});
+(c)=>{const pr=pick(['camisetas','marmitas','ingressos','cadernos','pães']),m=R(1,4),n=R(1,4),p0=R(3,8),o0=R(2,10),d0=o0+(m+n)*p0,q0=o0+n*p0,hi=p0+R(1,3);return[
+V(`No mercado de ${pr}, a demanda é D(p) = ${d0} − ${m}p e a oferta é O(p) = ${o0} + ${n}p, com p o preço em R$. Em que preço a oferta é igual à demanda (equilíbrio)?`,p0,[p0+1,p0-1,d0-o0],`${d0} − ${m}p = ${o0} + ${n}p → ${d0-o0} = ${m+n}p → p = ${p0}.`,'',{h:'Iguale D(p) e O(p) e junte os p de um lado.'}),
+V(`Com D(p) = ${d0} − ${m}p e O(p) = ${o0} + ${n}p, quantas unidades são vendidas no preço de equilíbrio?`,q0,[o0,d0,q0+m],`No equilíbrio p = ${p0}: O(${p0}) = ${o0} + ${n}·${p0} = ${q0} (e D(${p0}) também vale ${q0}).`,'',{h:'Troque p pelo preço de equilíbrio em D ou em O.'}),
+K(`Com D(p) = ${d0} − ${m}p e O(p) = ${o0} + ${n}p, o preço sobe para R$ ${p0+hi-p0}, acima do equilíbrio (R$ ${p0}). O que acontece?`,'A oferta passa a ser maior que a demanda (sobra produto)',['A demanda passa a ser maior que a oferta (falta produto)','Oferta e demanda continuam iguais'],`Em p = ${hi}: O = ${o0+n*hi} e D = ${d0-m*hi}. Com o preço mais alto, a demanda cai e a oferta sobe.`,{h:'A demanda cai e a oferta sobe quando o preço aumenta.'})]}]});
 /* --- função quadrática --- */
 const sameP=()=>{for(;;){const r1=R(1,9),r2=R(1,9);if(r1<r2&&(r1+r2)%2===0)return[r1,r2]}};
 CT.push({id:'qd',ano:1,ic:'🎯',nm:'Função quadrática',tt:'Qual preço dá o maior lucro?',
@@ -700,7 +700,7 @@ fn:['Função é uma regra: você entra com x e sai um único y.|Exemplo: f(x) =
  'Não é função se a mesma entrada der duas saídas diferentes.|Exemplo: (1 → 5) e (1 → 7) não é função. (1 → 5) e (2 → 5) é função (saídas iguais não atrapalham).'],
 af:['A regra f(x) = a·x + b tem uma parte que só aparece uma vez (b) e outra que se repete a cada passo (a).|Exemplo: custo = 2x + 3. Em x = 0, custo 3; em x = 1, 5; em x = 2, 7. Cada ponto sobe 2.',
  'O coeficiente a é quanto o valor sobe a cada passo; o b é o valor com x = 0.|Exemplo: pontos (1, 5) e (3, 9). Subiu 4 em 2 passos: a = 2. Então b = 5 − 2·1 = 3.',
- 'Dois planos custam o mesmo quando as duas regras valem igual: iguale e resolva.|Exemplo: A = 2x + 10 e B = 4x + 4. 2x + 10 = 4x + 4 → 6 = 2x → x = 3. Os dois custam 16.'],
+ 'No mercado, a demanda cai e a oferta sobe quando o preço aumenta. O equilíbrio é o preço em que as duas valem o mesmo: iguale e resolva.|Exemplo: D(p) = 20 − 2p e O(p) = 2 + p. 20 − 2p = 2 + p → 18 = 3p → p = 6. Nesse preço, oferta e demanda valem 8.'],
 qd:['A parábola é simétrica: o ponto mais alto (ou mais baixo) fica no meio das raízes.|Exemplo: x² − 4x + 3 tem raízes 1 e 3 (soma 4, produto 3). O vértice está em x = 2.',
  'xv = −b/(2a). Depois troque x por xv para achar yv.|Exemplo: x² − 4x + 3. xv = 4/2 = 2. yv = 4 − 8 + 3 = −1.',
  'Lucro que abre para baixo tem máximo no vértice. O lucro é zero nas raízes.|Exemplo: L = −x² + 4x − 3. Raízes 1 e 3. Vértice em x = 2, lucro máximo L(2) = 1.'],
