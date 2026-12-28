@@ -2046,6 +2046,177 @@ const NEX=[
 return{AC,BN,PB,FOR,quadroCB,EXP,D9x,NEX}})();
 /* ====== 2º ano: matrizes, determinantes e sistemas lineares ====== */
 const CBM=(()=>{
+/* ===== biblioteca de cenas ilustradas (400×300) ===== */
+const SCN=(()=>{
+const O='stroke="#16261c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const G=(x,y,s,i)=>`<g transform="translate(${x} ${y}) scale(${s||1})">${i}</g>`;
+const R=(x,y,w,h,f,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||0}" fill="${f}" ${O}/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${O}/>`;
+const E=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${O}/>`;
+const P=(d,f,sw)=>`<path d="${d}" fill="${f||'none'}" ${sw===0?'':O}/>`;
+const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c||'#16261c'}" stroke-width="${w||3}" stroke-linecap="round"/>`;
+const T=(x,y,t,fs,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs||16}" font-weight="900" fill="${c||'#16261c'}">${t}</text>`;
+/* fundos */
+const out=(sk,gr)=>`<rect width="400" height="300" fill="${sk||'#cfe8ff'}"/><circle cx="345" cy="52" r="26" fill="#ffd34d"/><g fill="#fff" opacity=".9"><ellipse cx="80" cy="50" rx="34" ry="12"/><ellipse cx="108" cy="42" rx="22" ry="10"/><ellipse cx="250" cy="72" rx="30" ry="10"/></g><rect y="200" width="400" height="100" fill="${gr||'#9bcf6a'}"/><path d="M0 200H400" stroke="#16261c" stroke-width="3"/>`;
+const inn=(wl,fl,win)=>`<rect width="400" height="300" fill="${wl||'#e7eef7'}"/><rect y="205" width="400" height="95" fill="${fl||'#c9b79c'}"/><path d="M0 205H400" stroke="#16261c" stroke-width="3"/>${win===false?'':`<rect x="300" y="40" width="70" height="80" rx="6" fill="#bfe3ff" ${O}/><path d="M335 40V120M300 80H370" stroke="#16261c" stroke-width="3"/>`}`;
+const lab=(wl)=>inn(wl||'#e3f1ec','#d8d4c8');
+/* campo */
+const silo=(x,y,s)=>G(x,y,s,R(-22,-90,44,90,'#cfd6dc')+P('M-22 -90a22 22 0 0 1 44 0z','#a9b6c1')+L('M-22 -60H22M-22 -30H22','#16261c',2)+R(-7,-26,14,26,'#8a97a3',2));
+const sack=(x,y,s,c)=>G(x,y,s,P('M-15 0q-6-24-1-34l6-6h20l6 6q5 10-1 34z',c||'#e8d5a8')+L('M-9 -40l-2-6h22l-2 6','#16261c',3));
+const sackPile=(x,y,s,c)=>sack(x-34*s,y,s,c)+sack(x,y,s,c)+sack(x+34*s,y,s,c)+sack(x-17*s,y-32*s,s,c)+sack(x+17*s,y-32*s,s,c)+sack(x,y-64*s,s,c);
+const barn=(x,y,s)=>G(x,y,s,R(-42,-52,84,52,'#c0392b')+P('M-50 -52L0 -96L50 -52z','#8e2b20')+R(-15,-34,30,34,'#f3e9d2')+L('M-15 -34L15 0M15 -34L-15 0','#16261c',2));
+const cow=(x,y,s)=>G(x,y,s,R(-18,-16,8,16,'#fff',2)+R(10,-16,8,16,'#fff',2)+E(0,-28,28,16,'#fff')+E(-8,-30,7,5,'#2d2d2d')+E(12,-24,8,6,'#2d2d2d')+E(-32,-38,11,10,'#fff')+E(-38,-34,5,4,'#f4b6b6')+P('M-34 -48l-6-8M-28 -48l4-8')+L('M28 -32q10 4 8 22')+E(-4,-12,7,5,'#f4b6b6'));
+const tank=(x,y,s)=>G(x,y,s,L('M-26 0V-10M26 0V-10','#16261c',4)+R(-38,-46,76,38,'#cdd5dc',18)+R(-8,-56,16,10,'#8a97a3',3)+L('M-18 -38q-4 10 0 20','#fff',4)+C(30,-24,3,'#16261c'));
+const fence=(a,b,y)=>{let g=L(`M${a} ${y-22}H${b}M${a} ${y-8}H${b}`,'#6f4a28',5);for(let i=a;i<=b;i+=30)g+=R(i-3,y-32,7,34,'#8a5a2b',1);return g};
+const tree=(x,y,s)=>G(x,y,s,R(-5,-30,10,30,'#8a5a2b')+C(0,-48,24,'#4c9f50')+C(-16,-38,16,'#5aae5e')+C(16,-38,16,'#5aae5e'));
+const pivot=(x,y,s)=>G(x,y,s,L('M-80 -56H80','#16261c',5)+L('M-80 -56L-60 -8M-60 -56L-60 -8M-60 -56L-80 -8','#16261c',2)+C(-60,-6,6,'#555')+C(40,-6,6,'#555')+L('M-30 -56L-30 -8M20 -56L20 -8M40 -56L40 -8M-6 -56l-24 48M-6 -56l24 48','#16261c',2)+[-70,-40,-10,20,50,76].map(i=>L(`M${i} -52q-4 20 -2 40`,'#4aa3e6',3)).join(''));
+const crate=(x,y,s,c)=>G(x,y,s,R(-20,-24,40,24,'#c7924f',3)+L('M-20 -12H20','#16261c',2)+[-10,0,10].map(i=>C(i,-28,6,c||'#e24b3b')).join(''));
+const stall=(x,y,s,c)=>G(x,y,s,R(-50,-30,100,30,'#a8743a',3)+P('M-58 -78H58L50 -52H-50z','#fff')+[-58,-35,-12,12,35].map((i,k)=>`<path d="M${i} -78h${k===4?23:23}l-4 26h-19z" fill="${k%2?'#fff':(c||'#d9433a')}" ${O}/>`).join('')+crate(-26,-30,.8)+crate(0,-30,.8,'#f2b632')+crate(26,-30,.8,'#5aae5e'));
+const tractor=(x,y,s)=>G(x,y,s,R(-44,-44,56,28,'#d9433a',5)+R(0,-72,34,34,'#e9eef3',4)+R(-44,-52,20,10,'#a53027',2)+L('M-36 -52V-70','#16261c',5)+C(-18,-20,22,'#333')+C(-18,-20,9,'#aaa')+C(32,-12,13,'#333')+C(32,-12,5,'#aaa'));
+const sprinkler=(x,y,s)=>G(x,y,s,L('M0 0V-30','#16261c',5)+R(-7,-38,14,10,'#6b7b88',2)+[-50,-28,0,28,50].map(a=>L(`M0 -38q${a*.5} -34 ${a} 0`,'#4aa3e6',3)).join(''));
+const scale=(x,y,s)=>G(x,y,s,R(-44,-14,88,14,'#9aa7b3',4)+R(-12,-52,24,38,'#cdd5dc',3)+P('M-24 -52a24 24 0 0 1 48 0z','#fff')+L('M0 -52L10 -66','#d9433a',3)+R(-30,-26,60,12,'#6b7b88',3));
+const bottle=(x,y,s,c)=>G(x,y,s,R(-10,-34,20,34,c||'#5aae5e',4)+R(-5,-46,10,12,'#e9eef3',2)+R(-6,-50,12,5,'#16261c',1)+R(-7,-22,14,10,'#fff',2));
+const shelf=(x,y,w,rows)=>{let g='';for(let i=0;i<=rows;i++)g+=R(x,y-i*52,w,7,'#8a5a2b',1);return g+R(x,y-rows*52,7,rows*52+7,'#8a5a2b',1)+R(x+w-7,y-rows*52,7,rows*52+7,'#8a5a2b',1)};
+const field=(x,y,w,h,c)=>`<path d="M${x} ${y}L${x+w} ${y}L${x+w+30} ${y+h}L${x-30} ${y+h}z" fill="${c||'#8a5a2b'}" ${O}/>`+[1,2,3,4,5].map(i=>L(`M${x+w*i/6} ${y}L${x+(w+60)*i/6-30} ${y+h}`,'#5b3a1b',2)).join('');
+const patch=(x,y,w,h,c)=>R(x,y,w,h,c,6)+[1,2,3].map(i=>L(`M${x+w*i/4} ${y+4}V${y+h-4}`,'rgba(0,0,0,.25)',2)).join('');
+const trough=(x,y,s)=>G(x,y,s,P('M-40 -26H40L32 0H-32z','#8d99a4')+L('M-34 -26q34 -14 68 0','#e8d5a8',6)+L('M-30 0V8M30 0V8','#16261c',4));
+const mixer=(x,y,s)=>G(x,y,s,P('M-30 -86H30L18 -40H-18z','#cdd5dc')+R(-20,-40,40,34,'#d9433a',4)+R(-8,-6,16,10,'#6b7b88',2)+L('M0 -86V-110','#16261c',4)+R(-12,-30,24,12,'#e9eef3',2));
+const stake=(x,y,s,c)=>G(x,y,s,R(-4,-40,8,40,'#8a5a2b',1)+P('M-9 -40h18l-9 -12z',c||'#d9433a'));
+const mapSheet=(x,y,w,h)=>R(x,y,w,h,'#f6ecd0',6)+L(`M${x+10} ${y+h*.4}q${w*.2} -${h*.3} ${w*.4} 0t${w*.45} 0`,'#7aa8d8',3);
+/* info */
+const monitor=(x,y,s,c)=>G(x,y,s,R(-34,-56,68,44,'#2b3a4a',5)+R(-28,-50,56,32,c||'#6fd3ff',2)+R(-6,-12,12,10,'#8a97a3',1)+R(-20,-4,40,6,'#8a97a3',3));
+const rack=(x,y,s)=>G(x,y,s,R(-28,-96,56,96,'#3a4654',4)+[0,1,2,3].map(i=>R(-22,-90+i*22,44,16,'#5a6878',2)+C(14,-82+i*22,3,i%2?'#4ee06a':'#ffd34d')).join(''));
+const router=(x,y,s)=>G(x,y,s,L('M-22 -14L-30 -44M22 -14L30 -44','#16261c',4)+R(-38,-18,76,18,'#e9eef3',5)+[-20,-8,4].map(i=>C(i,-9,3,'#4ee06a')).join(''));
+const keyboard=(x,y,s)=>G(x,y,s,R(-44,-18,88,18,'#3a4654',4)+[...Array(3)].map((_,r)=>[...Array(8)].map((_,k)=>`<rect x="${-40+k*10}" y="${-16+r*5}" width="8" height="3" fill="#cdd5dc"/>`).join('')).join(''));
+const mouse=(x,y,s)=>G(x,y,s,E(0,-14,10,14,'#e9eef3')+L('M0 -28V-16','#16261c',2));
+const wifi=(x,y,s)=>G(x,y,s,L('M0 0L-16 -70M0 0L16 -70M-12 -30H12M-8 -52H8','#16261c',4)+C(0,-76,5,'#d9433a')+[16,28,40].map(r=>L(`M${-r*.8} ${-76-r*.6}a${r} ${r} 0 0 1 ${r*1.6} 0`,'#4aa3e6',3)).join(''));
+const nodes=(x,y,s)=>G(x,y,s,L('M0 -40L-40 0M0 -40L40 0M-40 0H40M0 -40V-80','#16261c',3)+[[0,-40],[-40,0],[40,0],[0,-80]].map(p=>C(p[0],p[1],10,'#6fd3ff')).join(''));
+const pix=(x,y,s,n)=>{n=n||5;let g='';const col=['#16261c','#5a6878','#9aa7b3','#e9eef3','#4aa3e6'];for(let i=0;i<n;i++)for(let j=0;j<n;j++)g+=`<rect x="${j*14}" y="${i*14}" width="14" height="14" fill="${col[(i*3+j*2+(i*j))%5]}" stroke="#16261c" stroke-width="1"/>`;return G(x,y,s,g)};
+const pad=(x,y,s)=>G(x,y,s,E(0,-14,34,15,'#4a5ad9')+L('M-20 -14H-8M-14 -20V-8','#fff',4)+C(14,-18,3,'#ffd34d')+C(22,-12,3,'#4ee06a')+C(14,-10,3,'#d9433a'));
+const headset=(x,y,s)=>G(x,y,s,L('M-26 -20a26 26 0 0 1 52 0','#16261c',6)+R(-34,-26,14,26,'#d9433a',5)+R(20,-26,14,26,'#d9433a',5));
+const trophy=(x,y,s)=>G(x,y,s,P('M-20 -64h40v22q0 22 -20 22t-20 -22z','#ffd34d')+L('M-20 -58q-16 0 -14 14t18 14M20 -58q16 0 14 14t-18 14','#16261c',3)+R(-5,-20,10,14,'#e0a800',1)+R(-18,-8,36,8,'#8a5a2b',2));
+const chip=(x,y,s)=>G(x,y,s,R(-20,-40,40,40,'#2b3a4a',4)+[-12,0,12].map(i=>L(`M${i} -40v-8M${i} 0v8M-20 ${i-20}h-8M20 ${i-20}h8`,'#9aa7b3',3)).join('')+C(0,-20,6,'#6fd3ff'));
+const pend=(x,y,s)=>G(x,y,s,R(-16,-26,32,26,'#d9433a',4)+R(-10,-42,20,16,'#cdd5dc',2)+C(0,-8,3,'#fff'));
+const phone=(x,y,s)=>G(x,y,s,R(-18,-60,36,60,'#2b3a4a',6)+R(-14,-54,28,44,'#6fd3ff',2)+C(0,-5,2,'#fff'));
+const folder=(x,y,s,c)=>G(x,y,s,P('M-34 -36h24l6 -8h38v44h-68z','#e0a800')+R(-34,-34,68,34,c||'#ffd34d',4));
+/* adm */
+const shop=(x,y,s)=>G(x,y,s,R(-50,-60,100,60,'#f3e9d2',3)+[-50,-25,0,25].map((i,k)=>`<path d="M${i} -84h25v22h-25z" fill="${k%2?'#fff':'#2d6bd9'}" ${O}/>`).join('')+R(-30,-40,26,40,'#8ec5f0',2)+R(10,-44,28,22,'#fff',2));
+const box=(x,y,s,c)=>G(x,y,s,R(-24,-30,48,30,c||'#c7924f',3)+L('M-24 -30l12 -12h24l12 12M0 -30V0','#16261c',2));
+const calc=(x,y,s)=>G(x,y,s,R(-20,-44,40,44,'#3a4654',5)+R(-15,-39,30,12,'#bfe8c9',2)+[0,1,2].map(r=>[0,1,2].map(k=>C(-9+k*9,-20+r*8,2.5,'#cdd5dc')).join('')).join(''));
+const bars=(x,y,s)=>G(x,y,s,L('M-30 0H34M-30 0V-60','#16261c',4)+R(-22,-24,12,24,'#2d6bd9',1)+R(-4,-40,12,40,'#2fae6a',1)+R(14,-56,12,56,'#f2b632',1));
+const coins=(x,y,s)=>G(x,y,s,[0,1,2].map(i=>E(0,-6-i*9,18,6,'#ffd34d')).join('')+T(0,-30,'$',14,'#8a5a2b'));
+const desk=(x,y,s)=>G(x,y,s,R(-50,-30,100,8,'#8a5a2b',2)+L('M-44 -22V0M44 -22V0','#16261c',5)+R(-30,-60,28,30,'#e9eef3',2)+monitor(26,-30,.7));
+const truck=(x,y,s)=>G(x,y,s,R(-52,-56,70,46,'#e9eef3',4)+R(18,-44,34,34,'#2d6bd9',4)+C(-30,-8,12,'#333')+C(34,-8,12,'#333')+R(-44,-48,54,8,'#f2b632',2));
+const pin=(x,y,s,c)=>G(x,y,s,P('M0 0C-20 -26 -20 -50 0 -50S20 -26 0 0z',c||'#d9433a')+C(0,-36,6,'#fff'));
+const bag=(x,y,s,c)=>G(x,y,s,R(-20,-34,40,34,c||'#d9433a',4)+L('M-10 -34q0 -14 10 -14t10 14','#16261c',3));
+const clock=(x,y,s)=>G(x,y,s,C(0,-26,26,'#fff')+L('M0 -26V-44M0 -26L14 -20','#16261c',4));
+const bill=(x,y,s)=>G(x,y,s,R(-30,-36,60,32,'#7ccf8b',3)+C(0,-20,9,'#bff0c8')+T(0,-15,'$',13));
+const board=(x,y,s)=>G(x,y,s,R(-44,-64,88,56,'#fff',4)+L('M-36 -24l16 -12 14 8 18 -20 26 -2','#2d6bd9',4)+L('M-44 -2V6M44 -2V6','#16261c',4));
+/* quím */
+const flask=(x,y,s,c)=>G(x,y,s,P('M-8 -58h16v22l22 36h-60l22 -36z','#e9f6ff')+P('M-22 -12h44l8 12h-60z',c||'#7ed6a8',0)+P('M-8 -58h16v22l22 36h-60l22 -36z')+R(-11,-64,22,6,'#cdd5dc',2));
+const beaker=(x,y,s,c)=>G(x,y,s,R(-20,-50,40,50,'#e9f6ff',3)+R(-18,-26,36,24,c||'#6fd3ff',2)+L('M-12 -40h8M-12 -32h8','#16261c',2));
+const tubes=(x,y,s)=>G(x,y,s,R(-34,-22,68,8,'#8a5a2b',2)+[-24,-8,8,24].map((i,k)=>R(i-6,-60,12,40,'#e9f6ff',5)+R(i-5,-34-k*3,10,14+k*3,['#d9433a','#2fae6a','#f2b632','#6fd3ff'][k],3)).join('')+R(-34,-14,68,14,'#a8743a',2));
+const balance=(x,y,s)=>G(x,y,s,R(-34,-12,68,12,'#9aa7b3',4)+R(-24,-24,48,12,'#cdd5dc',3)+R(-18,-28,36,4,'#16261c',1)+R(26,-22,12,6,'#bfe8c9',2));
+const burner=(x,y,s)=>G(x,y,s,R(-16,-8,32,8,'#6b7b88',3)+R(-5,-40,10,32,'#9aa7b3',2)+P('M0 -66q-12 14 0 24q12 -10 0 -24z','#f28c28')+P('M0 -58q-5 6 0 12q5 -6 0 -12z','#ffd34d',0));
+const molec=(x,y,s)=>G(x,y,s,L('M0 -30L-30 -10M0 -30L30 -10M0 -30V-62','#16261c',5)+C(0,-30,14,'#d9433a')+C(-30,-10,10,'#6fd3ff')+C(30,-10,10,'#6fd3ff')+C(0,-62,10,'#6fd3ff'));
+const gascyl=(x,y,s,c)=>G(x,y,s,R(-14,-80,28,80,c||'#2d6bd9',10)+R(-6,-92,12,12,'#8a97a3',2)+R(-14,-58,28,10,'#fff',0));
+const reactor=(x,y,s)=>G(x,y,s,R(-26,-70,52,70,'#cdd5dc',12)+R(-6,-88,12,18,'#8a97a3',2)+L('M-26 -40H26','#16261c',2)+C(0,-52,6,'#6fd3ff')+L('M26 -20h24v-30','#16261c',4));
+const graph=(x,y,s)=>G(x,y,s,R(-50,-70,100,70,'#fff',3)+[1,2,3,4].map(i=>L(`M${-50+i*20} -70V0M-50 ${-70+i*14}H50`,'#cfe3d0',1)).join('')+L('M-40 -8L-10 -30L10 -26L40 -62','#d9433a',4));
+const goggles=(x,y,s)=>G(x,y,s,R(-30,-22,26,18,'#bfe8ff',8)+R(4,-22,26,18,'#bfe8ff',8)+L('M-4 -14h8M-30 -14h-8M30 -14h8','#16261c',3));
+return{O,G,R,C,E,P,L,T,out,inn,lab,silo,sack,sackPile,barn,cow,tank,fence,tree,pivot,crate,stall,tractor,sprinkler,scale,bottle,shelf,field,patch,trough,mixer,stake,mapSheet,monitor,rack,router,keyboard,mouse,wifi,nodes,pix,pad,headset,trophy,chip,pend,phone,folder,shop,box,calc,bars,coins,desk,truck,pin,bag,clock,bill,board,flask,beaker,tubes,balance,burner,molec,gascyl,reactor,graph,goggles}})();
+
+/* ===== cenas por curso, conteúdo e exercício (0 a 4) ===== */
+const SCNS=(()=>{const{O,G,R,C,E,P,L,T,out,inn,lab,silo,sack,sackPile,barn,cow,tank,fence,tree,pivot,crate,stall,tractor,sprinkler,scale,bottle,shelf,field,patch,trough,mixer,stake,mapSheet,monitor,rack,router,keyboard,mouse,wifi,nodes,pix,pad,headset,trophy,chip,pend,phone,folder,shop,box,calc,bars,coins,desk,truck,pin,bag,clock,bill,board,flask,beaker,tubes,balance,burner,molec,gascyl,reactor,graph,goggles}=SCN;
+const table=(y)=>R(-10,y,420,16,'#a8743a',3)+L(`M30 ${y+16}V${y+50}M370 ${y+16}V${y+50}`,'#16261c',6);
+const bench=(y)=>R(-10,y,420,14,'#9aa7b3',3)+R(-10,y+14,420,40,'#6b7b88',0);
+const items=(y,a)=>a.map(([f,x,s,c])=>f(x,y,s,c)).join('');
+const feira=(c1,c2)=>out()+stall(62,262,1,c1)+stall(338,262,1,c2)+crate(200,285,1)+crate(160,290,.8,'#f2b632')+crate(240,290,.8,'#5aae5e');
+const prat=(rows,fn)=>inn('#f1e3c8','#c9b79c')+shelf(16,246,110,rows)+shelf(274,246,110,rows)+fn;
+const AG={
+mt:[
+ m=>out()+silo(40,226,1.1)+silo(88,226,.95)+barn(350,226,.95)+sackPile(290,274,.75)+sack(140,276,.9)+m,
+ m=>out('#cfe8ff','#b5dc8a')+patch(8,208,84,44,'#e8c85a')+patch(100,208,70,44,'#7bbf5a')+patch(230,208,70,44,'#d9a441')+patch(308,208,84,44,'#8fcf6a')+patch(8,258,100,36,'#8fcf6a')+patch(292,258,100,36,'#e8c85a')+tree(200,206,.9)+m,
+ m=>out()+barn(348,224,.9)+tank(286,282,.85)+cow(48,270,1.1)+cow(120,288,.9)+fence(0,400,226)+m,
+ m=>out()+field(60,206,280,70,'#7bbf5a')+pivot(70,262,.85)+pivot(332,262,.85)+tree(200,212,.8)+m,
+ m=>feira('#d9433a','#2d9d5a')+m],
+dt:[
+ m=>out()+field(30,206,340,74,'#9a6a3a')+stake(36,284,1.2)+stake(366,284,1.2)+stake(200,222,1.2)+tree(380,206,.8)+m,
+ m=>out()+mixer(50,262,1)+sackPile(346,270,.75)+trough(250,286,.9)+tree(150,206,.7)+m,
+ m=>out('#cfe8ff','#a9d48a')+tree(40,226,1.1)+tree(364,226,1.1)+stake(80,280,1.1,'#2d6bd9')+stake(330,284,1.1,'#d9433a')+stake(200,236,1.1,'#f2b632')+fence(0,400,206)+m,
+ m=>out()+field(10,206,380,90,'#9a6a3a')+tractor(78,284,.95)+tree(370,206,.8)+m,
+ m=>out('#cfe8ff','#8fcf6a')+sprinkler(40,276,1)+sprinkler(360,276,1)+sprinkler(200,296,.8)+tree(120,206,.7)+tree(290,206,.7)+m],
+sl:[
+ m=>prat(3,items(246,[[sack,50,.6],[sack,90,.6],[sack,300,.6,'#cdd5dc'],[sack,340,.6]])+items(194,[[sack,60,.55],[bottle,310,.8],[bottle,345,.8,'#d9433a']])+sackPile(200,284,.7)+m),
+ m=>out('#e8f3fb')+scale(64,282,1.3)+sackPile(336,282,.8)+sack(150,284,.9)+m,
+ m=>feira('#e0a800','#2d6bd9')+m,
+ m=>inn('#f1e3c8','#c9b79c')+shelf(16,246,110,3)+shelf(274,246,110,3)+items(246,[[bottle,40,1,'#5aae5e'],[bottle,70,1,'#d9433a'],[bottle,100,1,'#2d6bd9'],[bottle,300,1,'#d9433a'],[bottle,330,1,'#f2b632'],[sack,364,.6]])+items(194,[[bottle,45,.9,'#f2b632'],[bottle,85,.9,'#5aae5e'],[bottle,310,.9,'#2d6bd9']])+cow(200,286,.7)+m,
+ m=>out()+sackPile(56,284,1)+sackPile(344,284,1)+trough(200,290,.8)+m]};
+const IN={
+mt:[
+ m=>lab()+table(236)+monitor(46,236,1.2)+monitor(110,236,1)+monitor(354,236,1.2)+keyboard(300,236,.9)+mouse(250,236,1)+m,
+ m=>inn('#e8e4f7','#cfc8e8',false)+pix(18,170,1.6,5)+pix(300,170,1.6,5)+monitor(200,262,1.3)+m,
+ m=>inn('#dde6f2','#c4ccd8',false)+rack(46,262,1.2)+rack(100,262,1.2)+router(350,262,1)+wifi(300,262,.8)+m,
+ m=>inn('#e6e2f4','#cfc8e8',false)+trophy(50,262,1.2)+pad(340,262,1)+headset(110,262,1)+monitor(260,262,1)+m,
+ m=>inn('#e3f1ec','#d8d4c8')+shelf(16,246,110,3)+shelf(274,246,110,3)+items(246,[[box,40,.7],[box,86,.7,'#2d6bd9'],[box,310,.7],[box,356,.7,'#2d6bd9']])+items(194,[[phone,50,.9],[phone,90,.9],[monitor,330,.7]])+m],
+dt:[
+ m=>inn('#e6e2f4','#cfc8e8',false)+monitor(60,262,1.3)+pix(290,160,2,5)+m,
+ m=>inn('#dfe9f7','#c9d4e8',false)+pix(30,160,2.2,5)+pad(330,262,1.1)+m,
+ m=>inn('#dde6f2','#c4ccd8',false)+nodes(60,262,1)+nodes(340,262,1)+router(200,290,.9)+m,
+ m=>inn('#e6eef5','#cfd8e0',false)+folder(60,262,1.3)+chip(340,262,1.2)+pend(200,290,1)+m,
+ m=>out('#d8ecff')+wifi(60,262,1.2)+wifi(340,262,1.2)+wifi(200,206,.7)+m],
+sl:[
+ m=>lab()+table(236)+keyboard(70,236,1.1)+mouse(160,236,1.1)+monitor(330,236,1.1)+m,
+ m=>inn('#e6eef5','#cfd8e0',false)+table(236)+chip(60,236,1.2)+pend(130,236,1.2)+pend(300,236,1.2,'#2d6bd9')+chip(350,236,1.1)+m,
+ m=>inn('#dde6f2','#c4ccd8',false)+router(60,262,1.1)+rack(340,262,1.1)+nodes(200,290,.7)+m,
+ m=>inn('#e6e2f4','#cfc8e8',false)+table(236)+headset(70,236,1.2)+pad(340,236,1.1)+trophy(200,236,.9)+m,
+ m=>lab()+table(236)+monitor(70,236,1.2)+keyboard(330,236,1)+pend(220,236,1)+m]};
+const AD={
+mt:[
+ m=>inn('#e6eef5','#cfd0c4',false)+shop(70,270,1)+shop(330,270,1)+bars(200,286,.8)+m,
+ m=>inn('#f1e3c8','#c9b79c')+shelf(16,246,110,3)+shelf(274,246,110,3)+items(246,[[box,40,.7],[box,86,.7,'#2d6bd9'],[box,310,.7],[box,356,.7,'#2d6bd9']])+items(194,[[box,50,.6],[box,320,.6,'#2d9d5a']])+truck(200,290,.6)+m,
+ m=>inn('#eef0f5','#d6d3c8')+desk(70,272,1)+clock(340,262,1.1)+calc(200,290,.9)+m,
+ m=>inn('#e6eef5','#cfd0c4',false)+bars(60,270,1.4)+coins(340,274,1.3)+calc(200,290,.9)+m,
+ m=>inn('#eef0f5','#d6d3c8')+desk(70,272,1)+phone(330,266,1.2)+headset(200,288,.9)+m],
+dt:[
+ m=>inn('#e6eef5','#cfd0c4',false)+bars(60,270,1.4)+calc(340,274,1.3)+folder(200,290,1)+m,
+ m=>inn('#eef4e8','#d6d3c8',false)+coins(60,274,1.3)+bill(340,274,1.2)+calc(200,290,.9)+m,
+ m=>inn('#e6eef5','#cfd0c4',false)+box(60,274,1.2)+box(340,274,1.2,'#2d6bd9')+bars(200,290,.8)+m,
+ m=>out('#d8ecff','#c9d6a6')+shop(60,282,1.1)+shop(340,282,1.1)+tree(200,206,.8)+m,
+ m=>out('#d8ecff','#c9d6a6')+truck(76,284,.95)+pin(340,276,1.3)+pin(300,290,1)+m],
+sl:[
+ m=>inn('#eef0f5','#d6d3c8')+desk(70,272,1)+folder(330,270,1.1)+box(200,290,.8)+m,
+ m=>inn('#f3e9d2','#d9c9a8')+table(236)+shop(70,236,.8)+bag(250,236,1)+bag(300,236,1,'#2d6bd9')+bill(350,236,.9)+m,
+ m=>inn('#f3ecff','#dcd2f0',false)+box(60,274,1.2,'#d9433a')+bag(340,274,1.3,'#2d9d5a')+coins(200,290,.9)+m,
+ m=>inn('#eef0f5','#d6d3c8',false)+bag(56,274,1.3,'#2d6bd9')+bag(340,274,1.3,'#f2b632')+bill(200,288,.9)+m,
+ m=>inn('#e6eef5','#cfd0c4',false)+bag(56,274,1.2)+box(340,274,1.2)+calc(200,290,.9)+m]};
+const QU={
+mt:[
+ m=>lab()+bench(236)+items(236,[[flask,50,1.1],[beaker,110,1.1],[flask,350,1.1,'#f2b632'],[beaker,300,1.1,'#d9433a']])+m,
+ m=>lab()+bench(236)+items(236,[[tubes,70,1.2],[flask,340,1.1,'#d9433a'],[beaker,200,.9,'#2fae6a']])+m,
+ m=>lab()+bench(236)+items(236,[[reactor,60,1.1],[reactor,340,1.1],[gascyl,380,1,'#d9433a']])+m,
+ m=>lab()+bench(236)+items(236,[[molec,60,1.2],[molec,340,1.2],[flask,200,.9,'#6fd3ff']])+m,
+ m=>lab('#e3ecf5')+shelf(16,246,110,3)+shelf(274,246,110,3)+items(246,[[beaker,40,.7],[flask,86,.7,'#d9433a'],[beaker,310,.7,'#2fae6a'],[flask,356,.7]])+items(194,[[beaker,50,.6],[flask,330,.6,'#f2b632']])+m],
+dt:[
+ m=>lab()+bench(236)+items(236,[[flask,60,1.2,'#f2b632'],[burner,340,1.2],[goggles,200,1]])+m,
+ m=>lab()+bench(236)+items(236,[[graph,60,1.1],[balance,340,1.2],[beaker,200,.8]])+m,
+ m=>lab()+bench(236)+items(236,[[beaker,60,1.2,'#6fd3ff'],[beaker,110,1.2,'#d9433a'],[flask,340,1.2,'#2fae6a']])+m,
+ m=>lab()+bench(236)+items(236,[[graph,60,1.2],[graph,340,1.2],[tubes,200,.8]])+m,
+ m=>lab()+bench(236)+items(236,[[molec,60,1.2],[graph,340,1.1],[flask,200,.8]])+m],
+sl:[
+ m=>lab()+bench(236)+items(236,[[balance,66,1.3],[beaker,340,1.2],[flask,300,1.1,'#f2b632']])+m,
+ m=>lab()+bench(236)+items(236,[[bottle,60,1.6,'#d9433a'],[bottle,100,1.6,'#2d6bd9'],[bottle,340,1.6,'#2fae6a']])+m,
+ m=>lab()+bench(236)+items(236,[[gascyl,60,1.1,'#2d6bd9'],[gascyl,110,1.1,'#2fae6a'],[gascyl,340,1.1,'#d9433a']])+m,
+ m=>lab()+bench(236)+items(236,[[flask,60,1.2,'#7ed6a8'],[flask,110,1.2,'#6fd3ff'],[flask,340,1.2,'#f2b632']])+m,
+ m=>lab('#e3ecf5')+bench(236)+items(236,[[goggles,60,1.4],[bag,340,1.4,'#2d6bd9'],[beaker,200,.9]])+m]};
+return{agro:AG}})();
+/* motivo central (só nos cursos sem desenho por cima) */
+const MOT=k=>{const w='<rect x="100" y="22" width="200" height="124" rx="18" fill="#fff" fill-opacity=".88" stroke="#16261c" stroke-width="3"/>';
+const t=(x,y,s,fs)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs||26}" font-weight="900" fill="#16261c">${s}</text>`;
+if(k==='mt')return w+`<path d="M138 44h-12v80h12M262 44h12v80h-12" fill="none" stroke="#16261c" stroke-width="4"/>`+[['a₁₁',166,76],['a₁₂',234,76],['a₂₁',166,116],['a₂₂',234,116]].map(([a,x,y])=>t(x,y,a,26)).join('');
+if(k==='dt')return w+t(200,68,'|a b|',30)+t(200,102,'|c d|',30)+t(200,134,'ad − bc',22);
+return w+t(200,64,'x + y = S',26)+t(200,96,'2x + y = T',26)+t(200,128,'x = ?   y = ?',22)};
+
+let BK=null;
 const fbs=(a,l)=>{const s=new Set([a]),o=[];for(const[x,t]of l){if(isFinite(x)&&!s.has(x)){s.add(x);o.push([x,t])}}return o.length?o:null};
 const sbs=n=>'₀₁₂₃₄₅₆₇₈₉'[n],plz=s=>s.replace(/^(\S+)/,w=>/(r|ch|x|z)$/.test(w)?w+'es':w+'s');
 const sh=s=>s.replace(/^\S+ de /,'');
@@ -2054,21 +2225,22 @@ const lj=l=>l.length<2?l[0]:l.slice(0,-1).join(', ')+' e '+l[l.length-1];
 const rx=M=>lj(M.map(r=>'('+r.join(', ')+')'));
 const rM=(n,m,a,b)=>Array.from({length:n},()=>Array.from({length:m},()=>rnd(a,b)));
 const d2=M=>M[0][0]*M[1][1]-M[0][1]*M[1][0];
-const bg=()=>'<rect width="400" height="300" fill="#dcecc8"/>';
+const bg=()=>BK?BK(''):'<rect width="400" height="300" fill="#dcecc8"/>';
+const pn=(x,y,w,h)=>BK?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#fff" fill-opacity=".82" stroke="#16261c" stroke-width="3"/>`:'';
 const mxs=(M,cx,y,cw,ch,fs,hl,row)=>{const n=M.length,m=M[0].length,w=m*cw,x0=cx-w/2,h=n*ch;let g=`<path d="M${x0-2} ${y}h-12v${h}h12M${x0+w+2} ${y}h12v${h}h-12" fill="none" stroke="#16261c" stroke-width="4"/>`;
 if(row!=null)g+=`<rect x="${x0}" y="${y+row*ch+2}" width="${w}" height="${ch-4}" rx="8" fill="#bcd9f0"/>`;
 M.forEach((r,i)=>r.forEach((v,j)=>{const on=hl&&hl.some(([a,b])=>a===i&&b===j);if(on)g+=`<rect x="${x0+j*cw+3}" y="${y+i*ch+3}" width="${cw-6}" height="${ch-6}" rx="8" fill="#ffc928"/>`;g+=`<text x="${x0+(j+.5)*cw}" y="${y+(i+.5)*ch+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#16261c">${v}</text>`}));return g};
 const tx=(x,y,t,fs,col)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs||30}" font-weight="900" fill="${col||'#16261c'}"${col?' stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"':''}>${t}</text>`;
 const res=(t,s)=>tx(200,s?250:238,t,t.length>20?24:30,'#14603a');
-const sM=(t,M,hl,row,e,s)=>bg()+lab(200,28,t)+mxs(M,200,56,M[0].length>2?64:78,M.length>2?52:64,M.length>2?28:32,hl,row)+res(e,s)+(s?lab(200,206,s):'');
-const s2=(t,A,B,op,e,s,hl)=>bg()+lab(200,28,t)+mxs(A,108,70,56,54,26,hl)+tx(200,112,op,34)+mxs(B,292,70,56,54,26)+res(e,s)+(s?lab(200,206,s):'');
-const eqs=(t,L,e)=>bg()+lab(200,28,t)+L.map((x,i)=>tx(200,78+i*46,x,x.length>26?20:26)).join('')+res(e);
-const tri=(P,e,t)=>{const xs=[0,...P.map(p=>p[0])],ys=[0,...P.map(p=>p[1])],mx=Math.max(...xs,1),my=Math.max(...ys,1),sx=270/mx,sy=150/my,sc=Math.min(sx,sy),X=v=>60+v*sc,Y=v=>200-v*sc,Q=[[0,0],...P];let g=bg()+lab(200,26,t)+`<path d="M50 200H370M60 40V210" stroke="#16261c" stroke-width="3"/>`+`<polygon points="${Q.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="#ffe9a8" fill-opacity=".8" stroke="#14603a" stroke-width="4"/>`;Q.forEach((p,i)=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="#14603a"/>`+tx(X(p[0])+(i?14:-4),Y(p[1])-10,`(${p[0]}, ${p[1]})`,15)});return g+res(e)};
+const sM=(t,M,hl,row,e,s)=>bg()+lab(200,28,t)+pn(200-(M[0].length*(M[0].length>2?64:78))/2-26,42,M[0].length*(M[0].length>2?64:78)+52,M.length*(M.length>2?52:64)+(s?64:28))+mxs(M,200,56,M[0].length>2?64:78,M.length>2?52:64,M.length>2?28:32,hl,row)+res(e,s)+(s?lab(200,206,s):'');
+const s2=(t,A,B,op,e,s,hl)=>bg()+lab(200,28,t)+pn(34,44,332,s?176:150)+mxs(A,108,70,56,54,26,hl)+tx(200,112,op,34)+mxs(B,292,70,56,54,26)+res(e,s)+(s?lab(200,206,s):'');
+const eqs=(t,L,e)=>bg()+lab(200,28,t)+pn(40,46,320,30+L.length*46)+L.map((x,i)=>tx(200,78+i*46,x,x.length>26?20:26)).join('')+res(e);
+const tri=(P,e,t)=>{const xs=[0,...P.map(p=>p[0])],ys=[0,...P.map(p=>p[1])],mx=Math.max(...xs,1),my=Math.max(...ys,1),sx=270/mx,sy=150/my,sc=Math.min(sx,sy),X=v=>60+v*sc,Y=v=>200-v*sc,Q=[[0,0],...P];let g=bg()+lab(200,26,t)+pn(36,36,328,186)+`<path d="M50 200H370M60 40V210" stroke="#16261c" stroke-width="3"/>`+`<polygon points="${Q.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="#ffe9a8" fill-opacity=".8" stroke="#14603a" stroke-width="4"/>`;Q.forEach((p,i)=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="#14603a"/>`+tx(X(p[0])+(i?14:-4),Y(p[1])-10,`(${p[0]}, ${p[1]})`,15)});return g+res(e)};
 const mk3=(M,a,b,c0)=>M[a[0]][0]*M[a[1]][1]*M[a[2]][2];
 
 /* ---------- matrizes ---------- */
-function mkMT(c){return base(c,{tr:'Plano cartesiano e Funções',deg:{A:['Leia a matriz','Linha e coluna'],B:['Opere com matrizes','Soma, número e transposta'],C:['Multiplique matrizes','Linha vezes coluna']},
-say:k=>({A:'O elemento aᵢⱼ está na linha i e na coluna j: primeiro a linha.',B:'Soma e número vezes matriz agem elemento a elemento.',C:'Linha de A vezes coluna de B: multiplique par a par e some.'})[k],cover:()=>bg()+lab(200,28,c.nm)+mxs([[3,5,2],[4,1,6],[2,7,3]],200,56,64,52,28)+tx(200,250,'3 linhas × 3 colunas',26,'#14603a')},
+function mkMT(c){const K='mt';return base(c,{tr:'Plano cartesiano e Funções',deg:{A:['Leia a matriz','Linha e coluna'],B:['Opere com matrizes','Soma, número e transposta'],C:['Multiplique matrizes','Linha vezes coluna']},
+say:k=>({A:'O elemento aᵢⱼ está na linha i e na coluna j: primeiro a linha.',B:'Soma e número vezes matriz agem elemento a elemento.',C:'Linha de A vezes coluna de B: multiplique par a par e some.'})[k],cover:()=>{BK=SCNS.agro[K][c.e];return bg()+lab(200,28,c.nm)+pn(60,42,280,176)+mxs([[3,5,2],[4,1,6],[2,7,3]],200,56,64,52,28)+tx(200,250,'3 linhas × 3 colunas',26,'#14603a')}},
 {gen(k){if(k==='A'){const i=rnd(1,3);return{k,M:rM(3,3,1,9),i,j:pick([1,2,3].filter(x=>x!==i))}}if(k==='B')return{k,A:rM(2,2,1,6),B:rM(2,2,0,5),m:rnd(2,4)};return{k,A:rM(2,2,1,5),B:rM(2,2,2,9)}},
 steps(v){if(v.k==='A'){const{M,i,j}=v,s=`${c.ti} As linhas são os ${c.li} e as colunas, os ${c.co}. Linhas da matriz: ${rx(M)}.`,rs=M[i-1].reduce((a,b)=>a+b,0),cs=M.reduce((a,r)=>a+r[i-1],0),tr=M[0][0]+M[1][1]+M[2][2],at=M[0][2]+M[1][1]+M[2][0];return[
 N(`Qual é o elemento a${sbs(i)}${sbs(j)} (linha ${i}, coluna ${j})?`,s,M[i-1][j-1],c.un,'Primeiro a linha, depois a coluna.',`Linha ${i}, coluna ${j}.`,`Linha ${i}, coluna ${j}: ${M[i-1][j-1]} ${c.un}.`,fbs(M[i-1][j-1],[[M[j-1][i-1],'Esse é o elemento da linha e coluna trocadas.'],[rs,'Esse é a soma da linha inteira.']])),
@@ -2082,13 +2254,13 @@ const{A,B}=v,P=(i,j)=>A[i][0]*B[0][j]+A[i][1]*B[1][j],[p1,p2]=c.it,s=`A tem as q
 N('Quanto vale o elemento (1, 1) de A·B?',s,P(0,0),'reais','Linha 1 de A vezes coluna 1 de B.',`${A[0][0]}·${B[0][0]} + ${A[0][1]}·${B[1][0]}.`,`${A[0][0]}·${B[0][0]} + ${A[0][1]}·${B[1][0]} = ${P(0,0)} reais.`,fbs(P(0,0),[[A[0][0]*B[0][0],'Falta somar o outro produto.'],[A[0][0]*B[0][0]+A[0][1]*B[0][1],'A linha de A vai com a coluna de B, e não com a linha.']])),
 N('Quanto vale o elemento (2, 2) de A·B?',s,P(1,1),'reais','Linha 2 de A vezes coluna 2 de B.',`${A[1][0]}·${B[0][1]} + ${A[1][1]}·${B[1][1]}.`,`${A[1][0]}·${B[0][1]} + ${A[1][1]}·${B[1][1]} = ${P(1,1)} reais.`,fbs(P(1,1),[[A[1][1]*B[1][1],'Falta somar o outro produto.'],[A[1][0]*B[1][0]+A[1][1]*B[1][1],'Use a coluna 2 de B.']])),
 N('Quanto vale a soma da linha 1 de A·B?',s,P(0,0)+P(0,1),'reais','Calcule (1, 1) e (1, 2) e some.',`${P(0,0)} + ${P(0,1)}.`,`${P(0,0)} + ${P(0,1)} = ${P(0,0)+P(0,1)} reais.`,fbs(P(0,0)+P(0,1),[[P(0,0),'Falta o elemento (1, 2).'],[P(0,0)+P(1,1),'Esse é a soma de elementos de linhas diferentes.']]))]},
-scene(r){const v=r.v,i=r.i,ok=r.ok,t=c.nm;if(v.k==='A'){const{M,i:a,j:b}=v;return i===0?sM(t,M,ok?[[a-1,b-1]]:null,null,`a${sbs(a)}${sbs(b)} = ${ok?M[a-1][b-1]:'?'}`):i===1?sM(t,M,null,a-1,`soma da linha ${a} = ${ok?M[a-1].reduce((x,y)=>x+y,0):'?'}`):sM(t,M,ok?[[0,0],[1,1],[2,2]]:null,null,`diagonal = ${ok?M[0][0]+M[1][1]+M[2][2]:'?'}`)}
+scene(r){BK=SCNS.agro[K][c.e];const v=r.v,i=r.i,ok=r.ok,t=c.nm;if(v.k==='A'){const{M,i:a,j:b}=v;return i===0?sM(t,M,ok?[[a-1,b-1]]:null,null,`a${sbs(a)}${sbs(b)} = ${ok?M[a-1][b-1]:'?'}`):i===1?sM(t,M,null,a-1,`soma da linha ${a} = ${ok?M[a-1].reduce((x,y)=>x+y,0):'?'}`):sM(t,M,ok?[[0,0],[1,1],[2,2]]:null,null,`diagonal = ${ok?M[0][0]+M[1][1]+M[2][2]:'?'}`)}
 if(v.k==='B'){const{A,B,m}=v;return i===0?s2(t,A,B,'+',`c₁₂ = ${ok?A[0][1]+B[0][1]:'?'}`,'',ok?[[0,1]]:null):i===1?sM(t,A,ok?[[1,1]]:null,null,`${m} × a₂₂ = ${ok?m*A[1][1]:'?'}`):sM(t,A,ok?[[0,1]]:null,null,`(Aᵀ)₂₁ = ${ok?A[0][1]:'?'}`,'a transposta troca linhas por colunas')}
 const{A,B}=v,P=(a,b)=>A[a][0]*B[0][b]+A[a][1]*B[1][b];return i===0?s2(t,A,B,'×',`(1, 1) = ${ok?P(0,0):'?'}`,'linha 1 de A × coluna 1 de B'):i===1?s2(t,A,B,'×',`(2, 2) = ${ok?P(1,1):'?'}`,'linha 2 de A × coluna 2 de B'):s2(t,A,B,'×',`${ok?P(0,0)+P(0,1):'?'} reais`,'soma da linha 1 do produto')}})}
 
 /* ---------- determinantes ---------- */
-function mkDT(c){return base(c,{tr:'Plano cartesiano e Matrizes',deg:{A:['Determinante 2×2','Diagonal menos diagonal'],B:['Regra de Sarrus','Matriz 3×3'],C:['Use o determinante','Área e alinhamento']},
-say:k=>({A:'Em 2×2: diagonal principal menos diagonal secundária.',B:'Sarrus: some as 3 diagonais e tire as 3 anti-diagonais.',C:'Área do triângulo: metade do módulo do determinante.'})[k],cover:()=>sM(c.nm,[[3,2],[1,4]],null,null,'3·4 − 2·1 = 10')},
+function mkDT(c){const K='dt';return base(c,{tr:'Plano cartesiano e Matrizes',deg:{A:['Determinante 2×2','Diagonal menos diagonal'],B:['Regra de Sarrus','Matriz 3×3'],C:['Use o determinante','Área e alinhamento']},
+say:k=>({A:'Em 2×2: diagonal principal menos diagonal secundária.',B:'Sarrus: some as 3 diagonais e tire as 3 anti-diagonais.',C:'Área do triângulo: metade do módulo do determinante.'})[k],cover:()=>{BK=SCNS.agro[K][c.e];return sM(c.nm,[[3,2],[1,4]],null,null,'3·4 − 2·1 = 10')}},
 {gen(k){if(k==='A'){const b=rnd(1,5),m=rnd(1,4),d=rnd(2,5),a=rnd(1,9);return{k,a,b,d,cc:d*m,m,kk:pick([2,3])}}
 if(k==='B'){let M;do{M=rM(3,3,0,4)}while(det3(M)===0);return{k,M}}
 let a,b,m,d,cc;do{a=rnd(1,4);b=rnd(1,6);m=rnd(2,3);cc=a*m;d=rnd(1,9)}while(a*d-b*cc===0||Math.abs(a*d-b*cc)%2);return{k,a,b,cc,d,m}},
@@ -2104,14 +2276,14 @@ const{a,b,cc,d,m}=v,D=a*d-b*cc,s=`${c.tri} O(0, 0), P(${a}, ${b}) e Q(${cc}, ${d
 N('Qual é o determinante das linhas (a, b) e (c, d) dos pontos P e Q?',s,D,'',`Use ad − bc com P(${a}, ${b}) e Q(${cc}, ${d}).`,`${a}·${d} − ${b}·${cc}.`,`${a}·${d} − ${b}·${cc} = ${f(D)}.`,fbs(D,[[a*d+b*cc,'Falta o sinal de menos.'],[-D,'Esse tem o sinal trocado.']])),
 N(`Qual é a área do triângulo O, P, Q, em ${c.ua}?`,s,Math.abs(D)/2,c.ua,'A área é o módulo do determinante dividido por 2.',`|${f(D)}| ÷ 2.`,`|${f(D)}| ÷ 2 = ${Math.abs(D)/2} ${c.ua}.`,fbs(Math.abs(D)/2,[[Math.abs(D),'Falta dividir por 2: o determinante dá o paralelogramo.'],[a*d/2,'Falta tirar b·c do determinante.']])),
 N(`Um ponto R(${cc}, k) deve ficar na reta que passa por O e P (alinhados: o determinante ${a}·k − ${b}·${cc} vale 0). Qual é o valor de k?`,s,b*m,'',`Iguale ${cf(a)}k − ${b*cc} a zero.`,`${cf(a)}k = ${b*cc}.`,`${cf(a)}k = ${b*cc} ⇒ k = ${b*cc} ÷ ${a} = ${b*m}.`,fbs(b*m,[[b*cc,'Falta dividir por '+a+'.'],[d,'Esse é a ordenada de Q, e não a de R.']]))]},
-scene(r){const v=r.v,i=r.i,ok=r.ok,t=c.nm;if(v.k==='A'){const{a,b,d,cc,kk}=v,D=a*d-b*cc;return i===0?sM(t,[[a,b],[cc,d]],null,null,`${a}·${d} − ${b}·${cc} = ${ok?f(D):'?'}`):i===1?sM(t,[['x',b],[cc,d]],null,null,`x = ${ok?b*v.m:'?'}`,'determinante 0'):sM(t,[[kk*a,kk*b],[kk*cc,kk*d]],null,null,`det = ${ok?f(kk*kk*D):'?'}`,`${kk}·A`)}
+scene(r){BK=SCNS.agro[K][c.e];const v=r.v,i=r.i,ok=r.ok,t=c.nm;if(v.k==='A'){const{a,b,d,cc,kk}=v,D=a*d-b*cc;return i===0?sM(t,[[a,b],[cc,d]],null,null,`${a}·${d} − ${b}·${cc} = ${ok?f(D):'?'}`):i===1?sM(t,[['x',b],[cc,d]],null,null,`x = ${ok?b*v.m:'?'}`,'determinante 0'):sM(t,[[kk*a,kk*b],[kk*cc,kk*d]],null,null,`det = ${ok?f(kk*kk*D):'?'}`,`${kk}·A`)}
 if(v.k==='B'){const{M}=v,pos=M[0][0]*M[1][1]*M[2][2]+M[0][1]*M[1][2]*M[2][0]+M[0][2]*M[1][0]*M[2][1],ng=M[0][2]*M[1][1]*M[2][0]+M[0][0]*M[1][2]*M[2][1]+M[0][1]*M[1][0]*M[2][2];return i===0?sM(t,M,ok?[[0,0],[1,1],[2,2]]:null,null,`diagonais = ${ok?pos:'?'}`):i===1?sM(t,M,ok?[[0,2],[1,1],[2,0]]:null,null,`anti-diagonais = ${ok?ng:'?'}`):sM(t,M,null,null,`${pos} − ${ng} = ${ok?f(pos-ng):'?'}`)}
 const{a,b,cc,d}=v,D=a*d-b*cc;return i===0?tri([[a,b],[cc,d]],`det = ${ok?f(D):'?'}`,t):i===1?tri([[a,b],[cc,d]],`área = ${ok?Math.abs(D)/2:'?'} ${c.ua}`,t):tri([[a,b],[cc,v.b*v.m]],`k = ${ok?b*v.m:'?'}`,t)}})}
 const det3=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
 
 /* ---------- sistemas lineares ---------- */
-function mkSL(c){const vb=c.vb||'custam',vs=c.vs||'custa',pr=c.pr===undefined?'R$ ':c.pr,sf=c.sf||'',un=c.un||'reais',vv=n=>pr+n+sf,[A,B,C]=c.it;return base(c,{tr:'Equações do 1º grau e Matrizes e determinantes',deg:{A:['Resolva o sistema 2×2','Compare as compras'],B:['Resolva o sistema 3×3','Tire um total do outro'],C:['Use o determinante','Regra de Cramer']},
-say:k=>({A:'Subtraia uma compra da outra: sobra uma incógnita.',B:'Compare os totais para isolar um item de cada vez.',C:'x = Dₓ ÷ D. Se D = 0, não há solução única.'})[k],cover:()=>eqs(c.nm,['x + y = 14','2x + y = 22'],'x = 8 e y = 6')},
+function mkSL(c){const K='sl',vb=c.vb||'custam',vs=c.vs||'custa',pr=c.pr===undefined?'R$ ':c.pr,sf=c.sf||'',un=c.un||'reais',vv=n=>pr+n+sf,[A,B,C]=c.it;return base(c,{tr:'Equações do 1º grau e Matrizes e determinantes',deg:{A:['Resolva o sistema 2×2','Compare as compras'],B:['Resolva o sistema 3×3','Tire um total do outro'],C:['Use o determinante','Regra de Cramer']},
+say:k=>({A:'Subtraia uma compra da outra: sobra uma incógnita.',B:'Compare os totais para isolar um item de cada vez.',C:'x = Dₓ ÷ D. Se D = 0, não há solução única.'})[k],cover:()=>{BK=SCNS.agro[K][c.e];return eqs(c.nm,['x + y = 14','2x + y = 22'],'x = 8 e y = 6')}},
 {gen(k){if(k==='A'){const x=rnd(3,9),y=rnd(1,9);return{k,x,y}}if(k==='B')return{k,x:rnd(1,6),y:rnd(1,6),z:rnd(1,6)};let a,b,m,d,x,y;do{a=rnd(1,4);b=rnd(1,5);m=rnd(1,3);d=rnd(1,5);x=rnd(1,6);y=rnd(1,6)}while(a*d-b*a*m===0);return{k,a,b,m,d,x,y,cc:a*m}},
 steps(v){if(v.k==='A'){const{x,y}=v,s=`1 ${A} e 1 ${B} ${vb} ${vv(x+y)}. 2 ${plz(A)} e 1 ${B} ${vb} ${vv(2*x+y)}.`;return[
 N(`Quanto ${vs} 1 ${A}?`,s,x,un,'Tire a 1ª compra da 2ª: sobra 1 '+A+'.',`${2*x+y} − ${x+y}.`,`${vv(2*x+y)} − ${vv(x+y)} = ${vv(x)}.`,fbs(x,[[y,'Esse é o do outro item.'],[2*x+y,'Esse é o total da 2ª compra.']])),
@@ -2126,29 +2298,29 @@ N('Qual é o determinante D dos coeficientes (ad − bc)?',s,D,'','Só os coefic
 N('Qual é o valor de Dₓ = e·d − b·g? (e e g são os números depois do sinal de igual)',s,Dx,'',`Troque a coluna de x pelos números ${e} e ${g}.`,`${e}·${d} − ${b}·${g}.`,`${e}·${d} − ${b}·${g} = ${f(Dx)}.`,fbs(Dx,[[e*d+b*g,'Falta o sinal de menos.'],[D,'Esse é o D, e não o Dₓ.']])),
 N('Pela regra de Cramer, qual é o valor de x?',s,x,'','x = Dₓ ÷ D.',`${f(Dx)} ÷ ${f(D)}.`,`x = ${f(Dx)} ÷ ${f(D)} = ${x}.`,fbs(x,[[Dx,'Falta dividir por D.'],[y,'Esse é o valor de y.']])),
 N(`Se trocarmos o ${d} da 2ª equação por k, para que valor de k o sistema deixa de ter solução única (D = 0)?`,s,b*m,'',`Iguale ${a}·k − ${b}·${cc} a zero.`,`${a}k = ${b*cc}.`,`${cf(a)}k − ${b*cc} = 0 ⇒ k = ${b*cc} ÷ ${a} = ${b*m}.`,fbs(b*m,[[b*cc,'Falta dividir por '+a+'.'],[d,'Esse é o valor atual, que dá D diferente de 0.']]))]},
-scene(r){const v=r.v,i=r.i,ok=r.ok,t=c.nm;if(v.k==='A'){const{x,y}=v;return i===0?eqs(t,[`1 ${A} + 1 ${B} = ${x+y}`,`2 ${plz(A)} + 1 ${B} = ${2*x+y}`],`${sh(A)} = ${ok?x:'?'}`):i===1?eqs(t,[`${x} + y = ${x+y}`],`${B} = ${ok?y:'?'}`):eqs(t,[`${x} e ${y} por unidade`],`3·${x} + 2·${y} = ${ok?3*x+2*y:'?'}`)}
+scene(r){BK=SCNS.agro[K][c.e];const v=r.v,i=r.i,ok=r.ok,t=c.nm;if(v.k==='A'){const{x,y}=v;return i===0?eqs(t,[`1 ${A} + 1 ${B} = ${x+y}`,`2 ${plz(A)} + 1 ${B} = ${2*x+y}`],`${sh(A)} = ${ok?x:'?'}`):i===1?eqs(t,[`${x} + y = ${x+y}`],`${B} = ${ok?y:'?'}`):eqs(t,[`${x} e ${y} por unidade`],`3·${x} + 2·${y} = ${ok?3*x+2*y:'?'}`)}
 if(v.k==='B'){const{x,y,z}=v;return i===0?eqs(t,[`${sh(A)} + ${sh(B)} + ${sh(C)} = ${x+y+z}`,`${sh(A)} + ${sh(B)} = ${x+y}`],`${sh(C)} = ${ok?z:'?'}`):i===1?eqs(t,[`${sh(A)} + ${sh(B)} + ${sh(C)} = ${x+y+z}`,`${sh(B)} + ${sh(C)} = ${y+z}`],`${sh(A)} = ${ok?x:'?'}`):eqs(t,[`${sh(A)} = ${x} e ${sh(C)} = ${z}`],`${sh(B)} = ${ok?y:'?'}`)}
 const{a,b,cc,d,x,y}=v,e=a*x+b*y,g=cc*x+d*y,D=a*d-b*cc,Dx=e*d-b*g,L=[`${a===1?'':a}x + ${b===1?'':b}y = ${e}`,`${cc===1?'':cc}x + ${d===1?'':d}y = ${g}`];return i===0?eqs(t,L,`D = ${ok?f(D):'?'}`):i===1?eqs(t,L,`Dₓ = ${ok?f(Dx):'?'}`):i===2?eqs(t,L,`x = ${ok?x:'?'}`):eqs(t,L,`k = ${ok?v.b*v.m:'?'}`)}})}
 
 /* ---------- os cinco exercícios de cada conteúdo ---------- */
 const MT=[
-mkMT({nm:'O armazém de grãos',tt:'Quantas sacas há em cada armazém?',intro:'A cooperativa guarda numa tabela quantas sacas cada armazém tem de cada grão. Essa tabela é uma matriz.',li:'armazéns',co:'grãos',un:'sacas',ti:'A matriz mostra quantas sacas cada armazém guarda de cada grão.',d2:'As matrizes A e B guardam as sacas de duas safras.',it:['saco de semente','saco de adubo','saco de calcário'],p2:['atacado','varejo'],out:'Anote num quadro quantos ovos 3 vizinhos têm em cada dia da semana. Monte a matriz e some uma linha.'}),
-mkMT({nm:'Os talhões da fazenda',tt:'Quantas toneladas cada talhão produziu?',intro:'A fazenda anota numa tabela a produção de cada talhão em cada safra. A tabela é uma matriz.',li:'talhões',co:'safras',un:'toneladas',ti:'A matriz mostra a produção, em toneladas, de cada talhão em cada safra.',d2:'As matrizes A e B guardam a produção de dois anos.',it:['saco de milho','saco de soja','saco de trigo'],p2:['atacado','varejo'],out:'Meça 3 canteiros da horta em 3 datas e monte a matriz com os comprimentos das plantas.'}),
-mkMT({nm:'O leite da fazenda',tt:'Quantos litros cada curral rendeu em cada dia?',intro:'O tanque de leite anota os litros que cada curral entregou em cada dia. Essa tabela é uma matriz.',li:'currais',co:'dias',un:'litros',ti:'A matriz mostra os litros de leite de cada curral em cada dia.',d2:'As matrizes A e B guardam o leite de duas semanas.',it:['frasco de vermífugo','dose de vacina','saco de sal'],p2:['atacado','varejo'],out:'Anote os litros de água que a sua casa gasta em 3 dias e monte uma matriz. Some uma linha.'}),
-mkMT({nm:'Os pivôs de irrigação',tt:'Quantas horas cada pivô trabalhou em cada mês?',intro:'A fazenda anota as horas de trabalho de cada pivô de irrigação em cada mês. A tabela é uma matriz.',li:'pivôs',co:'meses',un:'horas',ti:'A matriz mostra as horas de trabalho de cada pivô em cada mês.',d2:'As matrizes A e B guardam as horas de dois anos.',it:['saco de adubo','saco de semente','saco de calcário'],p2:['atacado','varejo'],out:'Marque num calendário as horas que você estuda em 3 dias de 2 semanas. Monte a matriz.'}),
-mkMT({nm:'A feira do produtor',tt:'Quantas caixas cada banca vendeu em cada dia?',intro:'A feira anota quantas caixas cada banca vendeu em cada dia de feira. A tabela é uma matriz.',li:'bancas',co:'dias de feira',un:'caixas',ti:'A matriz mostra quantas caixas cada banca vendeu em cada dia de feira.',d2:'As matrizes A e B guardam as vendas de dois meses.',it:['caixa de tomate','caixa de alface','caixa de cenoura'],p2:['atacado','varejo'],out:'Pergunte a 3 colegas quantas frutas comem em 3 dias. Monte a matriz e some uma coluna.'})];
+mkMT({e:0,nm:'O armazém de grãos',tt:'Quantas sacas há em cada armazém?',intro:'A cooperativa guarda numa tabela quantas sacas cada armazém tem de cada grão. Essa tabela é uma matriz.',li:'armazéns',co:'grãos',un:'sacas',ti:'A matriz mostra quantas sacas cada armazém guarda de cada grão.',d2:'As matrizes A e B guardam as sacas de duas safras.',it:['saco de semente','saco de adubo','saco de calcário'],p2:['atacado','varejo'],out:'Anote num quadro quantos ovos 3 vizinhos têm em cada dia da semana. Monte a matriz e some uma linha.'}),
+mkMT({e:1,nm:'Os talhões da fazenda',tt:'Quantas toneladas cada talhão produziu?',intro:'A fazenda anota numa tabela a produção de cada talhão em cada safra. A tabela é uma matriz.',li:'talhões',co:'safras',un:'toneladas',ti:'A matriz mostra a produção, em toneladas, de cada talhão em cada safra.',d2:'As matrizes A e B guardam a produção de dois anos.',it:['saco de milho','saco de soja','saco de trigo'],p2:['atacado','varejo'],out:'Meça 3 canteiros da horta em 3 datas e monte a matriz com os comprimentos das plantas.'}),
+mkMT({e:2,nm:'O leite da fazenda',tt:'Quantos litros cada curral rendeu em cada dia?',intro:'O tanque de leite anota os litros que cada curral entregou em cada dia. Essa tabela é uma matriz.',li:'currais',co:'dias',un:'litros',ti:'A matriz mostra os litros de leite de cada curral em cada dia.',d2:'As matrizes A e B guardam o leite de duas semanas.',it:['frasco de vermífugo','dose de vacina','saco de sal'],p2:['atacado','varejo'],out:'Anote os litros de água que a sua casa gasta em 3 dias e monte uma matriz. Some uma linha.'}),
+mkMT({e:3,nm:'Os pivôs de irrigação',tt:'Quantas horas cada pivô trabalhou em cada mês?',intro:'A fazenda anota as horas de trabalho de cada pivô de irrigação em cada mês. A tabela é uma matriz.',li:'pivôs',co:'meses',un:'horas',ti:'A matriz mostra as horas de trabalho de cada pivô em cada mês.',d2:'As matrizes A e B guardam as horas de dois anos.',it:['saco de adubo','saco de semente','saco de calcário'],p2:['atacado','varejo'],out:'Marque num calendário as horas que você estuda em 3 dias de 2 semanas. Monte a matriz.'}),
+mkMT({e:4,nm:'A feira do produtor',tt:'Quantas caixas cada banca vendeu em cada dia?',intro:'A feira anota quantas caixas cada banca vendeu em cada dia de feira. A tabela é uma matriz.',li:'bancas',co:'dias de feira',un:'caixas',ti:'A matriz mostra quantas caixas cada banca vendeu em cada dia de feira.',d2:'As matrizes A e B guardam as vendas de dois meses.',it:['caixa de tomate','caixa de alface','caixa de cenoura'],p2:['atacado','varejo'],out:'Pergunte a 3 colegas quantas frutas comem em 3 dias. Monte a matriz e some uma coluna.'})];
 const DT=[
-mkDT({nm:'O talhão triangular',tt:'O talhão cabe na mistura de adubo?',intro:'O agrônomo usa uma matriz para a mistura de adubos. Com determinante 0, a mistura não tem solução única. O mesmo cálculo dá a área de um talhão triangular.',ob:'A matriz da mistura de adubos',tri:'Um talhão triangular tem vértices (em m) em',ua:'m²',out:'Marque 3 pontos num mapa do quarteirão e calcule a área do triângulo pelo determinante.'}),
-mkDT({nm:'A mistura de ração',tt:'A ração tem uma receita única?',intro:'Misturar milho, farelo e sal gera uma matriz de proporções. O determinante diz se há uma receita só. Ele também mede a área de um piquete triangular.',ob:'A matriz da mistura de ração',tri:'Um piquete triangular tem vértices (em m) em',ua:'m²',out:'Marque 3 pontos num papel quadriculado e calcule a área do triângulo pelo determinante.'}),
-mkDT({nm:'O mapa da fazenda',tt:'Três estacas ficam em linha reta?',intro:'No mapa da fazenda, três pontos estão alinhados quando o determinante das coordenadas é 0. O mesmo cálculo dá a área de um açude triangular.',ob:'A matriz das coordenadas do mapa',tri:'Um açude triangular tem vértices (em m) em',ua:'m²',out:'Use o determinante para ver se 3 árvores do pátio estão alinhadas. Meça com uma trena.'}),
-mkDT({nm:'A rota do trator',tt:'Quantos metros quadrados o trator já lavrou?',intro:'A rota do trator forma um triângulo no pasto. O determinante das coordenadas dos vértices dá a área lavrada.',ob:'A matriz da rota do trator',tri:'Um canteiro triangular tem vértices (em m) em',ua:'m²',out:'Desenhe um canteiro triangular no caderno com coordenadas e calcule a área.'}),
-mkDT({nm:'O sistema de irrigação',tt:'A irrigação cobre toda a área triangular?',intro:'A água dos aspersores se divide por um sistema com matriz. Se o determinante é 0, falta informação. O determinante também mede a área irrigada.',ob:'A matriz do sistema de irrigação',tri:'Uma área irrigada triangular tem vértices (em m) em',ua:'m²',out:'Marque no pátio 3 pontos que formem um triângulo e calcule a área pelo determinante.'})];
+mkDT({e:0,nm:'O talhão triangular',tt:'O talhão cabe na mistura de adubo?',intro:'O agrônomo usa uma matriz para a mistura de adubos. Com determinante 0, a mistura não tem solução única. O mesmo cálculo dá a área de um talhão triangular.',ob:'A matriz da mistura de adubos',tri:'Um talhão triangular tem vértices (em m) em',ua:'m²',out:'Marque 3 pontos num mapa do quarteirão e calcule a área do triângulo pelo determinante.'}),
+mkDT({e:1,nm:'A mistura de ração',tt:'A ração tem uma receita única?',intro:'Misturar milho, farelo e sal gera uma matriz de proporções. O determinante diz se há uma receita só. Ele também mede a área de um piquete triangular.',ob:'A matriz da mistura de ração',tri:'Um piquete triangular tem vértices (em m) em',ua:'m²',out:'Marque 3 pontos num papel quadriculado e calcule a área do triângulo pelo determinante.'}),
+mkDT({e:2,nm:'O mapa da fazenda',tt:'Três estacas ficam em linha reta?',intro:'No mapa da fazenda, três pontos estão alinhados quando o determinante das coordenadas é 0. O mesmo cálculo dá a área de um açude triangular.',ob:'A matriz das coordenadas do mapa',tri:'Um açude triangular tem vértices (em m) em',ua:'m²',out:'Use o determinante para ver se 3 árvores do pátio estão alinhadas. Meça com uma trena.'}),
+mkDT({e:3,nm:'A rota do trator',tt:'Quantos metros quadrados o trator já lavrou?',intro:'A rota do trator forma um triângulo no pasto. O determinante das coordenadas dos vértices dá a área lavrada.',ob:'A matriz da rota do trator',tri:'Um canteiro triangular tem vértices (em m) em',ua:'m²',out:'Desenhe um canteiro triangular no caderno com coordenadas e calcule a área.'}),
+mkDT({e:4,nm:'O sistema de irrigação',tt:'A irrigação cobre toda a área triangular?',intro:'A água dos aspersores se divide por um sistema com matriz. Se o determinante é 0, falta informação. O determinante também mede a área irrigada.',ob:'A matriz do sistema de irrigação',tri:'Uma área irrigada triangular tem vértices (em m) em',ua:'m²',out:'Marque no pátio 3 pontos que formem um triângulo e calcule a área pelo determinante.'})];
 const SL=[
-mkSL({nm:'A compra na casa agropecuária',tt:'Quanto custa cada saco?',intro:'O produtor comprou insumos e só guardou os totais das notas. Com as notas dá para montar um sistema e achar o preço de cada saco.',it:['saco de milho','saco de soja','saco de adubo'],out:'Pergunte o preço total de 2 combos de lanche da cantina e ache o preço de cada item.'}),
-mkSL({nm:'A pesagem das sacas',tt:'Quanto pesa cada saca?',intro:'No armazém, as sacas foram pesadas em grupos e só os totais foram anotados. Um sistema acha o peso de cada saca.',it:['saca de milho','saca de soja','saca de feijão'],vb:'pesam',vs:'pesa',pr:'',sf:' kg',un:'kg',out:'Pese 2 mochilas juntas e depois uma sozinha. Ache a massa da outra pelo sistema.'}),
-mkSL({nm:'A feira do produtor',tt:'Quanto vale cada caixa?',intro:'A banca vendeu caixas em combos e só anotou os totais. Dá para achar o preço de cada caixa por um sistema.',it:['caixa de tomate','caixa de alface','caixa de cenoura'],out:'Compare 2 notas do mercado com itens repetidos e ache o preço de cada item.'}),
-mkSL({nm:'Os insumos da pecuária',tt:'Quanto custa cada insumo do gado?',intro:'A fazenda comprou vermífugo, vacina e sal mineral em notas diferentes. Pelos totais, achamos o preço de cada insumo.',it:['frasco de vermífugo','dose de vacina','saco de sal'],out:'Monte um sistema com 2 compras suas na papelaria e ache o preço de cada item.'}),
-mkSL({nm:'A ração do rebanho',tt:'Quanto custa cada saco de ração?',intro:'O produtor comprou farelo, milho e sal mineral em três notas. Pelos totais dá para achar o preço de cada saco.',it:['saco de farelo','saco de milho','saco de sal mineral'],out:'Invente um sistema com 3 frutas de preços diferentes e peça a um colega para resolver.'})];
+mkSL({e:0,nm:'A compra na casa agropecuária',tt:'Quanto custa cada saco?',intro:'O produtor comprou insumos e só guardou os totais das notas. Com as notas dá para montar um sistema e achar o preço de cada saco.',it:['saco de milho','saco de soja','saco de adubo'],out:'Pergunte o preço total de 2 combos de lanche da cantina e ache o preço de cada item.'}),
+mkSL({e:1,nm:'A pesagem das sacas',tt:'Quanto pesa cada saca?',intro:'No armazém, as sacas foram pesadas em grupos e só os totais foram anotados. Um sistema acha o peso de cada saca.',it:['saca de milho','saca de soja','saca de feijão'],vb:'pesam',vs:'pesa',pr:'',sf:' kg',un:'kg',out:'Pese 2 mochilas juntas e depois uma sozinha. Ache a massa da outra pelo sistema.'}),
+mkSL({e:2,nm:'A feira do produtor',tt:'Quanto vale cada caixa?',intro:'A banca vendeu caixas em combos e só anotou os totais. Dá para achar o preço de cada caixa por um sistema.',it:['caixa de tomate','caixa de alface','caixa de cenoura'],out:'Compare 2 notas do mercado com itens repetidos e ache o preço de cada item.'}),
+mkSL({e:3,nm:'Os insumos da pecuária',tt:'Quanto custa cada insumo do gado?',intro:'A fazenda comprou vermífugo, vacina e sal mineral em notas diferentes. Pelos totais, achamos o preço de cada insumo.',it:['frasco de vermífugo','dose de vacina','saco de sal'],out:'Monte um sistema com 2 compras suas na papelaria e ache o preço de cada item.'}),
+mkSL({e:4,nm:'A ração do rebanho',tt:'Quanto custa cada saco de ração?',intro:'O produtor comprou farelo, milho e sal mineral em três notas. Pelos totais dá para achar o preço de cada saco.',it:['saco de farelo','saco de milho','saco de sal mineral'],out:'Invente um sistema com 3 frutas de preços diferentes e peça a um colega para resolver.'})];
 /* fórmulas */
 const FOR={mt:[['Elementos','aᵢⱼ está na linha i e na coluna j.',[['Posição','linha primeiro, coluna depois'],['Diagonal principal','a₁₁, a₂₂, a₃₃…'],['Transposta','(Aᵀ)ᵢⱼ = aⱼᵢ']]],['Operações','Soma e número vezes matriz agem elemento a elemento.',[['Soma','(A + B)ᵢⱼ = aᵢⱼ + bᵢⱼ'],['Número vezes matriz','(k·A)ᵢⱼ = k · aᵢⱼ']]],['Produto','Linha de A vezes coluna de B.',[['Elemento (i, j)','aᵢ₁·b₁ⱼ + aᵢ₂·b₂ⱼ + …'],['Cuidado','A·B pode ser diferente de B·A']]]],
 dt:[['Determinante 2×2','Diagonal principal menos diagonal secundária.',[['Fórmula','ad − bc'],['k·A (2×2)','det = k² · det A'],['det = 0','a matriz não tem inversa']]],['Regra de Sarrus (3×3)','Três diagonais menos três anti-diagonais.',[['Diagonais','a₁₁a₂₂a₃₃ + a₁₂a₂₃a₃₁ + a₁₃a₂₁a₃₂'],['Anti-diagonais','a₁₃a₂₂a₃₁ + a₁₁a₂₃a₃₂ + a₁₂a₂₁a₃₃'],['det','diagonais − anti-diagonais']]],['Geometria','O determinante mede área e alinhamento.',[['Área do triângulo','|det| ÷ 2 (vértices O, P, Q)'],['Três pontos alinhados','det = 0']]]],
