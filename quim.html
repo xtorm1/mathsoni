@@ -475,9 +475,9 @@ V(`${c.al} estão nos pontos (0, 0), (${a2}, ${b2}) e (${c2}, k). Para ficarem e
 V(`Duas matrizes de mesma ordem têm determinantes ${p} e ${q}. Qual é o determinante do produto A·B?`,p*q,[p+q,p*q+p,Math.abs(p-q)],`det(A·B) = det A · det B = ${p} · ${q} = ${p*q}.`,'',{h:'O determinante do produto é o produto dos determinantes.'})]}]});
 
 CT.push({id:'sl',ano:2,ic:'⚖️',nm:'Sistemas lineares',tt:'Qual a massa de cada vidraria?',
-idea:'Sistema linear é um conjunto de equações com várias incógnitas ao mesmo tempo. Para resolver, combine as equações (soma, subtração, substituição) até sobrar uma incógnita. O determinante D do sistema diz quantas soluções há: D ≠ 0, uma só; D = 0, nenhuma ou infinitas. A regra de Cramer dá x = Dₓ/D e y = Dᵧ/D.',
-f:['2×2: ax + by = e; cx + dy = f','D = ad − bc','D ≠ 0: solução única (possível e determinado)','D = 0: sem solução ou infinitas','Cramer: x = Dₓ/D; y = Dᵧ/D','Dₓ = e·d − b·f; Dᵧ = a·f − e·c','3×3: some ou subtraia equações para eliminar'],
-an:['Resolva o sistema 2×2','Resolva o sistema 3×3','Use o determinante'],
+idea:'Sistema linear é um conjunto de equações com várias incógnitas ao mesmo tempo. Para resolver, combine as equações (soma, subtração, substituição) até sobrar uma incógnita. Cada equação 2×2 é uma reta, e a solução é o ponto onde as retas se cruzam. O determinante D diz como elas estão: D ≠ 0, se cruzam em um ponto (uma solução); D = 0, são paralelas (nenhuma solução) ou são a mesma reta (infinitas). A regra de Cramer dá x = Dₓ/D e y = Dᵧ/D.',
+f:['2×2: ax + by = e; cx + dy = f','D = ad − bc','D ≠ 0: retas concorrentes, solução única (SPD)','D = 0: retas paralelas, sem solução (SI)','D = 0: retas coincidentes, infinitas soluções (SPI)','Cramer: x = Dₓ/D; y = Dᵧ/D','Dₓ = e·d − b·f; Dᵧ = a·f − e·c','3×3: some ou subtraia equações para eliminar'],
+an:['Resolva o sistema 2×2','Resolva o sistema 3×3','Classifique e use o determinante'],
 ctx:[{nm:'Vidrarias na balança',in:'O técnico pesou vidrarias em grupos e só anotou os totais. Monte um sistema para achar a massa de cada peça.',it:['béquer','balão','tubo'],vb:'pesam',vs:'pesa',pr:'',sf:' g',un:'g'},
 {nm:'Compra de reagentes',in:'O laboratório comprou reagentes e só guardou os totais das notas. Ache o preço de cada frasco.',it:['frasco de ácido','frasco de base','frasco de solvente']},
 {nm:'Cilindros de gás',in:'O almoxarifado pesou cilindros de gás em grupos. Pelos totais, ache a massa de cada cilindro.',it:['cilindro de oxigênio','cilindro de nitrogênio','cilindro de hélio'],vb:'pesam',vs:'pesa',pr:'',sf:' kg',un:'kg'},
@@ -486,15 +486,17 @@ ctx:[{nm:'Vidrarias na balança',in:'O técnico pesou vidrarias em grupos e só 
 gen:[(c)=>{const[A,B]=c.it,vb=c.vb||'custam',vs=c.vs||'custa',pr=c.pr===undefined?'R$ ':c.pr,sf=c.sf||'',un=c.un||'R$',v=n=>pr+n+sf,x=R(3,9),y=R(1,x-1),x2=R(2,9),y2=R(1,9),x3=R(2,9),y3=R(1,9);return[
 V(`1 ${A} e 1 ${B} ${vb} juntos ${v(x+y)}. 1 ${A} ${vs} ${v(x-y)} a mais que 1 ${B}. Quanto ${vs} 1 ${A}, em ${un}?`,x,[y,x+y,x-y],`x + y = ${x+y} e x − y = ${x-y}. Somando: 2x = ${2*x}, logo x = ${x}.`,'',{h:'Some as duas equações: o y some.'}),
 V(`1 ${A} e 1 ${B} ${vb} ${v(x2+y2)}. 2 ${plu(A)} e 1 ${B} ${vb} ${v(2*x2+y2)}. Quanto ${vs} 1 ${A}, em ${un}?`,x2,[y2,2*x2+y2,x2+y2],`Subtraindo as compras: x = ${2*x2+y2} − ${x2+y2} = ${x2}.`,'',{h:'Tire uma compra da outra.'}),
-V(`1 ${A} e 1 ${B} ${vb} ${v(x3+y3)}. 2 ${plu(A)} e 1 ${B} ${vb} ${v(2*x3+y3)}. Quanto ${vs} 1 ${B}, em ${un}?`,y3,[x3,2*x3+y3,x3+y3],`x = ${x3}. Então y = ${x3+y3} − ${x3} = ${y3}.`,'',{h:'Ache o primeiro valor e volte numa das compras.'})]},
+K(`As duas retas da figura são as equações de um sistema. Qual é a solução (x, y), isto é, o ponto onde elas se cruzam?`,`(${x3}, ${y3})`,[`(${y3}, ${x3})`,`(${x3+1}, ${y3})`,`(${x3}, ${y3+1})`],`A solução é o ponto comum às duas retas: x = ${x3} e y = ${y3}.`,{html:linesFig([{a:2,b:1,e:2*x3+y3},{a:1,b:2,e:x3+2*y3}],{mark:null}),h:'Veja onde as retas se cruzam e leia x e y nos eixos.'})]},
 (c)=>{const[A,B,C]=c.it,vb=c.vb||'custam',vs=c.vs||'custa',pr=c.pr===undefined?'R$ ':c.pr,sf=c.sf||'',un=c.un||'R$',v=n=>pr+n+sf,x=R(1,6),y=R(1,6),z=R(1,6),S=x+y+z,T=x+y,U=y+z,hd=`1 ${A}, 1 ${B} e 1 ${C} ${vb} juntos ${v(S)}. 1 ${A} e 1 ${B} ${vb} ${v(T)}. 1 ${B} e 1 ${C} ${vb} ${v(U)}.`;return[
 V(`${hd} Quanto ${vs} 1 ${C}, em ${un}?`,z,[x,y,S-U],`z = ${S} − ${T} = ${z}.`,'',{h:'Tire do total o par que não inclui esse item.'}),
 V(`${hd} Quanto ${vs} 1 ${A}, em ${un}?`,x,[y,z,S-T],`x = ${S} − ${U} = ${x}.`,'',{h:'Tire do total o par que não inclui o item.'}),
 V(`${hd} Quanto ${vs} 1 ${B}, em ${un}?`,y,[x,z,T+U],`Com x = ${x} e z = ${z}: y = ${S} − ${x} − ${z} = ${y}.`,'',{h:'Ache dois valores e use o total.'})]},
-(c)=>{const g=()=>{let a,b,cc,d,x,y;do{a=R(1,5);b=R(1,5);cc=R(1,5);d=R(1,5);x=R(1,6);y=R(1,6)}while(a*d-b*cc===0);return{a,b,cc,d,x,y,e:a*x+b*y,f:cc*x+d*y}};const s1=g(),s2=g(),s3=g(),m=R(2,5),n=R(2,5),s=R(1,6),Dx=s3.e*s3.d-s3.b*s3.f,D3=s3.a*s3.d-s3.b*s3.cc;return[
-V(`No sistema ${eq2(s1.a,s1.b,s1.e,'x','y')}; ${eq2(s1.cc,s1.d,s1.f,'x','y')}, qual é o determinante D dos coeficientes?`,s1.a*s1.d-s1.b*s1.cc,[s1.a*s1.d+s1.b*s1.cc,s1.a+s1.d,s1.b*s1.cc-s1.a*s1.d],`D = ${s1.a}·${s1.d} − ${s1.b}·${s1.cc} = ${f(s1.a*s1.d-s1.b*s1.cc)}.`,'',{neg:true,h:'D = ad − bc, só com os coeficientes de x e y.'}),
-V(`O sistema x + ${m}y = ${s}; ${n}x + ky = ${n*s} tem infinitas soluções quando D = 0. Qual é o valor de k?`,m*n,[m+n,n*s,m*n+1],`D = 1·k − ${m}·${n} = 0 ⇒ k = ${m*n}.`,'',{h:'Iguale k − m·n a zero.'}),
-V(`No sistema ${eq2(s3.a,s3.b,s3.e,'x','y')}; ${eq2(s3.cc,s3.d,s3.f,'x','y')}, a regra de Cramer dá D = ${D3} e Dₓ = ${Dx}. Qual é o valor de x?`,s3.x,[Dx,D3,s3.y],`x = Dₓ/D = ${Dx}/${D3} = ${s3.x}.`,'',{h:'Divida Dₓ por D.'})]}]});
+(c)=>{const T3=['Possível e determinado (uma solução)','Impossível (nenhuma solução)','Possível e indeterminado (infinitas soluções)'];const mk=ty=>{const a=R(1,2),b=R(1,2),k=R(2,3);if(ty===0){const px=R(1,7),py=R(1,7);let a2,b2;do{a2=R(1,3);b2=R(1,3)}while(a2*b-b2*a===0);return{L:[{a,b,e:a*px+b*py},{a:a2,b:b2,e:a2*px+b2*py}],ty}}if(ty===1){const e1=R(4,9);let e2;do{e2=R(4,12)}while(e2===e1);return{L:[{a,b,e:e1},{a:a*k,b:b*k,e:e2*k}],ty}}const e1=R(4,10);return{L:[{a,b,e:e1},{a:a*k,b:b*k,e:e1*k}],ty}};
+const q1=mk(R(0,2)),q2=mk(R(0,2)),q3=mk(R(0,2)),r1=T3[q1.ty],fg=ty=>ty===0?'retas que se cruzam (D ≠ 0)':ty===1?'retas paralelas (D = 0)':'a mesma reta (D = 0)';const sD=q=>q.L[0].a*q.L[1].b-q.L[0].b*q.L[1].a;const Dx=s3=>s3;
+const s3=(()=>{let a,b,cc,d,x,y;do{a=R(1,5);b=R(1,5);cc=R(1,5);d=R(1,5);x=R(1,6);y=R(1,6)}while(a*d-b*cc===0);return{a,b,cc,d,x,y,e:a*x+b*y,f:cc*x+d*y}})(),Dx3=s3.e*s3.d-s3.b*s3.f,D3=s3.a*s3.d-s3.b*s3.cc;return[
+K(`As duas retas da figura são as equações de um sistema. Que tipo de sistema é este?`,r1,T3.filter(t=>t!==r1),`${r1.split(' (')[0]}: ${fg(q1.ty)}.`,{html:linesFig(q1.L,{dash:q1.ty===2}),h:'Cruzam em um ponto? São paralelas? São a mesma reta?'}),
+K(`No sistema ${eqT(q2.L[0].a,q2.L[0].b,q2.L[0].e)}; ${eqT(q2.L[1].a,q2.L[1].b,q2.L[1].e)}, o determinante é D = ${sD(q2)}. Que tipo de sistema é este?`,T3[q2.ty],T3.filter(t=>t!==T3[q2.ty]),q2.ty===0?`D ≠ 0: as retas se cruzam em um só ponto, então há uma única solução.`:q2.ty===1?`D = 0 e os termos livres não são proporcionais: as retas são paralelas, sem solução.`:`D = 0 e os termos livres são proporcionais: é a mesma reta, com infinitas soluções.`,{h:'D ≠ 0 é um ponto; D = 0, compare a 2ª equação com a 1ª multiplicada por um número.'}),
+V(`No sistema ${eq2(s3.a,s3.b,s3.e,'x','y')}; ${eq2(s3.cc,s3.d,s3.f,'x','y')}, a regra de Cramer dá D = ${D3} e Dₓ = ${Dx3}. Qual é o valor de x?`,s3.x,[Dx3,D3,s3.y],`x = Dₓ/D = ${Dx3}/${D3} = ${s3.x}.`,'',{h:'Divida Dₓ por D.'})]}]});
 /* ===== 3º ANO ===== */
 const sub=(c,k)=>k===0?String(c):`${c} − ${pi(k)}`;
 const CTX3=(a)=>a;
@@ -928,6 +930,23 @@ function FIG2(t){let m;const U='(m|cm|dm)';
 function FIG(t0){let t=String(t0).replace(/<[^>]*>/g,'').replace(/−/g,'-').replace(/\s+/g,' ');const px=/\d px/.test(t);
  t=t.replace(/(\d) px/g,'$1 m').replace(/cabo de aço/g,'cabo').replace(/\b(?:fio|corda|cabo) mede/g,'cabo de aço mede').replace(/escada de apoio/g,'escada de manutenção');
  let h=FIG1(t)||FIG2(t);if(h&&px)h=h.replace(/(\d) m</g,'$1 px<');return h}
+
+/* ===== sistemas 2×2 e posição das retas ===== */
+const SLC=['#d9433a','#2d6bd9'];
+const eqT=(a,b,e)=>`${a===1?'':a}x + ${b===1?'':b}y = ${e}`;
+function linesFig(L,o){o=o||{};const x0=36,y0=262,s=24,X=x=>x0+x*s,Y=y=>y0-y*s;let g='<defs><clipPath id="clp"><rect x="'+X(0)+'" y="'+Y(10)+'" width="'+10*s+'" height="'+10*s+'"/></clipPath></defs>';
+ for(let i=0;i<=10;i++){g+=FL(`M${X(i)} ${Y(0)}V${Y(10)}M${X(0)} ${Y(i)}H${X(10)}`,i===0?2.4:.8,i===0?'#16261c':'#b8c4d0')+`<text x="${X(i)}" y="${Y(0)+14}" font-size="10" text-anchor="middle" fill="#55616e">${i}</text>`+(i?`<text x="${X(0)-6}" y="${Y(i)+3}" font-size="10" text-anchor="end" fill="#55616e">${i}</text>`:'')}
+ g+='<g clip-path="url(#clp)">';
+ L.forEach((l,i)=>{let p,q;if(l.b===0){p=[l.e/l.a,-2];q=[l.e/l.a,12]}else{p=[-2,(l.e-l.a*-2)/l.b];q=[12,(l.e-l.a*12)/l.b]}g+=FL(`M${X(p[0])} ${Y(p[1])}L${X(q[0])} ${Y(q[1])}`,i&&o.dash?3:4,SLC[i],'none',i&&o.dash?'stroke-dasharray="8 7"':'')});
+ g+='</g>';if(o.mark)g+=FC(X(o.mark[0]),Y(o.mark[1]),6,'#fff','#16261c',3);
+ L.forEach((l,i)=>{g+=FT(168,Y(0)+38+i*18,eqT(l.a,l.b,l.e),14,SLC[i])});
+ return FS(320,y0+78,g)}
+function demoSL(){const P=(k,d)=>{const ln=(x1,y1,x2,y2,c,da)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${da||300}" ><animate attributeName="stroke-dashoffset" from="300" to="0" dur="1.6s" fill="freeze"/></line>`;
+ const bx=`<rect x="${k*100+8}" y="8" width="84" height="84" rx="8" fill="#fff" stroke="#16261c" stroke-width="2"/>`,ox=k*100+8;
+ return bx+(d==0?ln(ox+8,ox*0+80,ox+78,ox*0+22,SLC[0])+ln(ox+10,ox*0+24,ox+76,ox*0+82,SLC[1])+FC(ox+43,52,5,'#fff','#16261c',2.5):d==1?ln(ox+8,40,ox+78,18,SLC[0])+ln(ox+8,78,ox+78,56,SLC[1]):ln(ox+8,76,ox+78,24,SLC[0])+`<line x1="${ox+8}" y1="76" x2="${ox+78}" y2="24" stroke="${SLC[1]}" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>`)};
+ const cap=(k,a,b)=>FT(k*100+50,112,a,12,'#16261c')+FT(k*100+50,128,b,12,'#7c2d12');
+ return FS(300,138,P(0,0)+P(1,1)+P(2,2)+cap(0,'D ≠ 0','concorrentes')+cap(1,'D = 0','paralelas')+cap(2,'D = 0','coincidentes'))}
+(()=>{const c=CT.find(x=>x.id==='sl');if(c)c.demo=demoSL})();
 /* ===== "Não entendi" ===== */
 const NE={
 cj:['Cada círculo é um grupo. O meio é quem está nos dois grupos; fora dos círculos é quem não está em nenhum.|Exemplo: 3 só em A, 2 nos dois, 4 só em B. Quem está em A? 3 + 2 = 5 (o meio entra). Quem está em A ou B? 3 + 2 + 4 = 9.',
@@ -1031,7 +1050,7 @@ dt:['Na matriz 2×2, o determinante é ad − bc: diagonal principal menos diago
  'O determinante também mede área: o triângulo com vértices (0, 0), (a, b) e (c, d) tem área |ad − bc| ÷ 2. Se der 0, os pontos estão alinhados.|Exemplo: (0, 0), (4, 0) e (0, 6): det = 24, área = 12.'],
 sl:['Sistema linear: várias equações valem ao mesmo tempo. Some ou subtraia as equações para sumir uma incógnita.|Exemplo: x + y = 9 e x − y = 3. Somando: 2x = 12, então x = 6 e y = 3.',
  'No 3×3, ache uma incógnita comparando os totais e volte nas outras equações.|Exemplo: x + y + z = 10 e x + y = 7. Subtraindo: z = 3.',
- 'O determinante D do sistema diz quantas soluções há: D ≠ 0, uma só. Na regra de Cramer, x = Dₓ ÷ D.|Exemplo: D = 5 e Dₓ = 15 ⇒ x = 15 ÷ 5 = 3.']
+ 'Cada equação é uma reta. D ≠ 0: as retas se cruzam em um ponto (uma solução). D = 0: ou são paralelas (nenhuma solução, termos livres não proporcionais) ou são a mesma reta (infinitas soluções, tudo proporcional). Na regra de Cramer, x = Dₓ ÷ D.|Exemplo: x + y = 4 e 2x + 2y = 8 têm D = 0 e são a mesma reta; x + y = 4 e 2x + 2y = 10 têm D = 0 e são paralelas.']
 };
 /* ===== biblioteca de cenas ilustradas (400×300) ===== */
 const SCN=(()=>{
@@ -1407,7 +1426,7 @@ function home(){const a=VW.ano,l=CT.filter(c=>c.ano===a),n=nAct(),tot=CT.length*
 ${!EMB||MSP.eu().staff?'<div class="row"><button data-wipe>Recomeçar do zero</button></div>':''}</section>${nav(0)}`}
 function cont(){const c=CT.find(x=>x.id===VW.c),d=actsDone(c);
  return topb('home',esc(c.nm))+`<section class="w"><div><h2>${esc(c.nm)}</h2><p style="margin-top:6px">5 exercícios, cada um com 3 atividades e 1 desafio. Você já concluiu ${d} de 20.</p></div>
-<div class="idea"><h3>💡 A ideia</h3><p style="margin-top:4px">${esc(c.idea)}</p></div><button data-fml="${c.id}">📐 Tabela de fórmulas</button>
+<div class="idea"><h3>💡 A ideia</h3><p style="margin-top:4px">${esc(c.idea)}</p></div>${c.demo?`<div class="idea"><h3>🎞️ Veja animado</h3>${c.demo()}</div>`:''}<button data-fml="${c.id}">📐 Tabela de fórmulas</button>
 ${c.ctx.map((x,i)=>{const dd=KS.filter(k=>bst(c,i,k)!==undefined).length;return`<button class="deg ${dd===4?'ok':''}" data-p="${i}"><i>${i+1}</i><span>${esc(x.nm)}</span><small>${dd===4?'Concluído':dd?dd+' de 4 atividades':'Ainda não começou'}</small></button>`}).join('')}
 <p class="mut">Pode escolher qualquer um. Os números mudam a cada tentativa.</p></section>`}
 function proj(){const c=CT.find(x=>x.id===VW.c),x=c.ctx[VW.e];
@@ -1436,7 +1455,7 @@ function res(){const c=S.c,nk=KS.find(k=>bst(c,S.e,k)===undefined);return topb('
 ${S.nm.length?`<div class="msg"><h3>Medalha nova!</h3>${S.nm.map(m=>`<p>${m[1]} <b>${m[2]}</b>. ${m[3]}.</p>`).join('')}</div>`:''}
 ${nk?`<button class="go" data-k="${nk}">Próxima: ${nk==='D'?'Desafio':'Atividade '+nk}</button>`:`<div class="msg"><h3>🏆 Exercício completo!</h3><p>As 4 atividades estão feitas.</p></div>${VW.e<4?`<button class="go" data-p="${VW.e+1}">Próximo exercício</button>`:''}`}
 <button data-k="${S.k}">Refazer com números novos</button><button data-go="proj">Voltar ao exercício</button></section>`}
-function quem(){const av=D.av||pick(AVA);const first=EMB?!D.av:!D.nm;return`<div class="top"><div>${first?(EMB?'<button data-sair2>← MathSoni</button>':''):'<button data-go="home">Voltar</button>'}<span>Perfil</span></div></div><section class="w"><div><h1>${first?(EMB?'Olá, '+esc(D.nm)+'!':'Olá!'):'Seu perfil'}</h1><p style="margin-top:8px">${EMB?(first?'Aqui a matemática é da informática. Escolha o seu avatar para o Info. O do MathSoni não muda.':'Este avatar aparece só no Info.'):first?'Aqui a matemática é da informática. Diga seu primeiro nome e escolha um avatar.':'Nome e avatar aparecem só neste aparelho.'}</p></div>${EMB?'':`<label style="display:grid;gap:4px;font-weight:700">Primeiro nome ou apelido<input type="text" id="nm" maxlength="16" value="${esc(D.nm)}" autocomplete="off"></label>`}<div class="avs" role="group" aria-label="Avatar">${AVA.map(a=>`<button type="button" data-av="${a}" aria-pressed="${a===av}">${a}</button>`).join('')}</div><div><button class="go" data-avok>${first?'Começar':'Guardar'}</button></div>${EMB?'<p class="mut">Os troféus, as medalhas e o ranking do Info são separados dos do MathSoni.</p>':'<p class="mut">Use só o primeiro nome ou um apelido.</p>'}</section>`}
+function quem(){const av=D.av||pick(AVA);const first=EMB?!D.av:!D.nm;return`<div class="top"><div>${first?(EMB?'<button data-sair2>← MathSoni</button>':''):'<button data-go="home">Voltar</button>'}<span>Perfil</span></div></div><section class="w"><div><h1>${first?(EMB?'Olá, '+esc(D.nm)+'!':'Olá!'):'Seu perfil'}</h1><p style="margin-top:8px">${EMB?(first?'Aqui a matemática é da química. Escolha o seu avatar para o Info. O do MathSoni não muda.':'Este avatar aparece só no Quím.'):first?'Aqui a matemática é da química. Diga seu primeiro nome e escolha um avatar.':'Nome e avatar aparecem só neste aparelho.'}</p></div>${EMB?'':`<label style="display:grid;gap:4px;font-weight:700">Primeiro nome ou apelido<input type="text" id="nm" maxlength="16" value="${esc(D.nm)}" autocomplete="off"></label>`}<div class="avs" role="group" aria-label="Avatar">${AVA.map(a=>`<button type="button" data-av="${a}" aria-pressed="${a===av}">${a}</button>`).join('')}</div><div><button class="go" data-avok>${first?'Começar':'Guardar'}</button></div>${EMB?'<p class="mut">Os troféus, as medalhas e o ranking do Quím são separados dos do MathSoni.</p>':'<p class="mut">Use só o primeiro nome ou um apelido.</p>'}</section>`}
 let rkV='c',rkT='',L9=[],L9t=0,L9e=0;
 function rank(){if(EMB&&Date.now()-L9t>3e5&&!rank.on){rank.on=1;listaR().then(()=>{rank.on=0;if(VW.v==='rank'){const y=scrollY;render();scrollTo(0,y)}})}
  const k=cyc(),fim=Date.UTC(2026,11,14,3)+(k+1)*14*864e5,dl=Math.max(0,Math.floor((fim-Date.now())/864e5)),a=arN(D.pts),ya=anoB();
