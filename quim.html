@@ -947,6 +947,25 @@ function demoSL(){const P=(k,d)=>{const ln=(x1,y1,x2,y2,c,da)=>`<line x1="${x1}"
  const cap=(k,a,b)=>FT(k*100+50,112,a,12,'#16261c')+FT(k*100+50,128,b,12,'#7c2d12');
  return FS(300,138,P(0,0)+P(1,1)+P(2,2)+cap(0,'D ≠ 0','concorrentes')+cap(1,'D = 0','paralelas')+cap(2,'D = 0','coincidentes'))}
 (()=>{const c=CT.find(x=>x.id==='sl');if(c)c.demo=demoSL})();
+
+/* ===== Regra de Sarrus animada ===== */
+function sarrusSVG(){const M=[[2,1,3],[0,4,1],[1,2,5]],cx=c=>34+c*46,cy=r=>62+r*38;let g='';
+ const A=(b,d)=>`<animate attributeName="opacity" from="0" to="1" begin="${b}s" dur="${d||.4}s" fill="freeze"/>`;
+ g+=FT(160,24,'Regra de Sarrus (matriz 3×3)',15,'#16261c');
+ g+=FL(`M24 40v108h-6M24 40h-6`,3)+FL(`M${cx(2)+22} 40v108h6M${cx(2)+22} 40h6`,3);
+ for(let r=0;r<3;r++)for(let c=0;c<5;c++){const v=M[r][c%3];g+=`<text x="${cx(c)}" y="${cy(r)+8}" text-anchor="middle" font-size="22" font-weight="800" font-family="system-ui,sans-serif" fill="${c<3?'#16261c':'#8a94a0'}" ${c>=3?'opacity="0"':''}>${v}${c>=3?A(.3+(c-3)*.3):''}</text>`}
+ const dg=(c,up,col,b,lab)=>{const x1=cx(c),y1=up?cy(2):cy(0),x2=cx(c+2),y2=up?cy(0):cy(2);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="16" stroke-linecap="round" opacity="0">${A(b,.5).replace('to="1"','to=".38"')}</line>`};
+ const DN=[[2,0,5],[1,1,1],[3,4,2]].map((t,i)=>t),UP=[[3,0,1],[2,1,2],[1,4,5]];
+ const prod=a=>a[0]*a[1]*a[2];
+ // diagonais descendentes (verde)
+ [0,1,2].forEach(i=>{const b=1.4+i*1.2;g+=dg(i,false,'#2f9e44',b);const t=DN[i];g+=`<text x="85" y="${222+i*22}" text-anchor="middle" font-size="15" font-weight="800" font-family="system-ui,sans-serif" fill="#2f7d32" opacity="0">${t[0]}·${t[1]}·${t[2]} = ${prod(t)}${A(b+.2)}</text>`});
+ [0,1,2].forEach(i=>{const b=5.2+i*1.2;g+=dg(i,true,'#d9433a',b);const t=UP[i];g+=`<text x="245" y="${222+i*22}" text-anchor="middle" font-size="15" font-weight="800" font-family="system-ui,sans-serif" fill="#b91c1c" opacity="0">${t[0]}·${t[1]}·${t[2]} = ${prod(t)}${A(b+.2)}</text>`});
+ g+=FT(85,196,'↘ somar',14,'#2f7d32','middle').replace('<text','<text opacity="0"').replace('</text>',A(1.2)+'</text>')+FT(245,196,'↗ subtrair',14,'#b91c1c','middle').replace('<text','<text opacity="0"').replace('</text>',A(5)+'</text>');
+ g+=`<text x="165" y="306" text-anchor="middle" font-size="16" font-weight="800" font-family="system-ui,sans-serif" fill="#16261c" opacity="0">D = (0 + 1 + 24) − (0 + 4 + 20) = 1${A(9.4,.6)}</text>`;
+ return `<svg viewBox="0 0 330 322" style="width:min(100%,360px);height:auto;display:block;margin:0 auto" role="img" aria-label="Animação da regra de Sarrus">${g}</svg>`}
+function sarrusRe(){const e=document.getElementById('sarr');if(e)e.innerHTML=sarrusSVG()}
+function demoDT(){return `<div id="sarr" style="text-align:center">${sarrusSVG()}</div><p style="font-size:13px;margin:4px 0 8px">Copie as duas primeiras colunas à direita. Some os produtos das três diagonais que descem e subtraia os das três que sobem.</p><button type="button" onclick="sarrusRe()">▶ Repetir animação</button>`}
+(()=>{const c=CT.find(x=>x.id==='dt');if(c)c.demo=demoDT})();
 /* ===== "Não entendi" ===== */
 const NE={
 cj:['Cada círculo é um grupo. O meio é quem está nos dois grupos; fora dos círculos é quem não está em nenhum.|Exemplo: 3 só em A, 2 nos dois, 4 só em B. Quem está em A? 3 + 2 = 5 (o meio entra). Quem está em A ou B? 3 + 2 + 4 = 9.',
