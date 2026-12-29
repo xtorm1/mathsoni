@@ -188,7 +188,7 @@ idea:'f(x) = a·x + b. O b é o valor fixo (taxa inicial) e o a é quanto cresce
 f:['f(x) = a·x + b','b: onde corta o eixo y (valor para x = 0)','Raiz: x = −b/a','Equilíbrio: oferta = demanda (D(p) = O(p))','Demanda: cai quando o preço sobe (inclinação negativa)','Oferta: sobe quando o preço sobe (inclinação positiva)'],
 an:['Marque os pontos do gráfico','Leia a regra','Oferta e demanda'],
 ctx:[{nm:'Frete por quilômetro',u:'km',m:'R$',in:'A transportadora cobra uma taxa de saída e mais um valor por quilômetro rodado até a obra.'},{nm:'Aluguel de betoneira',u:'dias',m:'R$',in:'A locadora cobra uma taxa de entrega e um valor por dia de aluguel.'},{nm:'Projeto do engenheiro',u:'horas',m:'R$',in:'O engenheiro cobra uma taxa inicial e um valor por hora.'},{nm:'Concreto usinado',u:'m³',m:'R$',in:'A usina cobra o frete e mais um valor por metro cúbico de concreto.'},{nm:'Pintura por área',u:'m²',m:'R$',in:'O pintor cobra a taxa de deslocamento e mais um valor por metro quadrado pintado.'}],
-gen:[(c)=>{const a=R(2,5),b=R(2,8),xs=[0,1,2,3,4],T={};xs.forEach(x=>T[x]=a*x+b);const ys=[];for(let y=0;y<=a*4+b+2;y++)ys.push(y);
+gen:[(c)=>{const a=R(1,2),b=R(1,5),xs=[0,1,2,3,4,5],T={};xs.forEach(x=>T[x]=a*x+b);const ys=[];for(let y=0;y<=a*5+b+1;y++)ys.push(y);
  return[PLOT(xs,ys,T,c.u,'custo ('+c.m+')',`f(x) = ${a}x + ${b}: a reta sobe ${a} a cada passo, partindo de ${b}.`,`Marque no gráfico o custo de cada valor de ${c.u}: custo = ${a}·${c.u} + ${b}.`),
  V(`Custo = ${a}x + ${b}. Quanto custa com x = 6?`,6*a+b,[6*a,a+6+b,6*(a+b)],`${a}·6 + ${b} = ${6*a+b}.`,'',{h:'Troque x por 6.'}),
  V(`Na regra custo = ${a}x + ${b}, quanto vale o custo fixo (com x = 0)?`,b,[a,a+b],`Com x = 0 só sobra o ${b}.`,'',{h:'O que é cobrado mesmo sem usar nada?'})]},
@@ -1651,13 +1651,15 @@ function bind(){R0.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.d
  q('[data-avok]',()=>{const n=EMB?D.nm:(R0.querySelector('#nm').value||'').trim();if(!n){R0.querySelector('#nm').focus();return}const a=R0.querySelector('[data-av][aria-pressed=true]');D.nm=n;D.av=a?a.dataset.av:AVA[0];save();go('home')});
  if(VW.v==='run'){R0.querySelectorAll('.pt2').forEach(c=>c.onclick=()=>plotTap(+c.dataset.i,+c.dataset.j));q('#chk',plotChk)}}
 /* gráfico ponto a ponto */
-function plotHTML(q){const P=q.plot,W=330,pl_=46,pr=14,pt=14,pb=40,H=Math.min(340,pt+pb+P.ys.length*18+10);const gx=i=>pl_+i*(W-pl_-pr)/(P.xs.length-1),gy=j=>H-pb-j*(H-pt-pb)/(P.ys.length-1);
+function plotHTML(q){const P=q.plot,W=330,pl_=46,pr=14,pt=14,pb=40,x0=Math.min(...P.xs),x1=Math.max(...P.xs),xr=Math.max(1,x1-x0),yr=Math.max(1,P.ys.length-1);
+ const u=Math.min((W-pl_-pr)/xr,(330-pt-pb)/yr,36),pw=xr*u,H=Math.round(pt+pb+yr*u),ox=pl_+((W-pl_-pr)-pw)/2,gx=x=>ox+(x-x0)*u,gy=j=>H-pb-j*u,rr=Math.max(6,Math.min(13,u/2)),st=Math.max(1,Math.ceil(14/u));
  let s=`<svg viewBox="0 0 ${W} ${H}" class="fig"><rect x="1" y="1" width="${W-2}" height="${H-2}" rx="10" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/>`;
- P.ys.forEach((y,j)=>{s+=`<line x1="${pl_}" x2="${W-pr}" y1="${gy(j)}" y2="${gy(j)}" stroke="currentColor" stroke-opacity=".15"/>`;if(P.ys.length<=12||j%2===0)s+=`<text x="${pl_-6}" y="${gy(j)+4}" font-size="11" fill="currentColor" text-anchor="end">${y}</text>`});
- P.xs.forEach((x,i)=>{s+=`<line y1="${pt}" y2="${H-pb}" x1="${gx(i)}" x2="${gx(i)}" stroke="currentColor" stroke-opacity=".15"/><text x="${gx(i)}" y="${H-pb+16}" font-size="12" fill="currentColor" text-anchor="middle">${x}</text>`});
- s+=`<text x="${(W+pl_)/2}" y="${H-6}" font-size="12" fill="currentColor" text-anchor="middle">${esc(P.xl)}</text><text x="12" y="${H/2}" font-size="12" fill="currentColor" transform="rotate(-90 12 ${H/2})" text-anchor="middle">${esc(P.yl)}</text>`;
- const ok=S.ans;P.xs.forEach((x,i)=>{if(S.sel[i]!==undefined)s+=`<circle cx="${gx(i)}" cy="${gy(S.sel[i])}" r="7" fill="${ok?'#14a05a':S.wrong&&S.wrong.includes(i)?'#e11d48':'#ffc928'}" stroke="currentColor" stroke-width="2"/>`});
- if(!ok)P.xs.forEach((x,i)=>P.ys.forEach((y,j)=>s+=`<circle class="pt2" data-i="${i}" data-j="${j}" cx="${gx(i)}" cy="${gy(j)}" r="${Math.max(7,Math.min(13,(H-pt-pb)/P.ys.length/2))}" fill="#0b5fa8" fill-opacity=".12" style="cursor:pointer"/>`));
+ P.ys.forEach((y,j)=>{s+=`<line x1="${gx(x0)}" x2="${gx(x1)}" y1="${gy(j)}" y2="${gy(j)}" stroke="currentColor" stroke-opacity="${j===0?.5:.15}"/>`;if(j%st===0)s+=`<text x="${gx(x0)-13}" y="${gy(j)+4}" font-size="11" fill="currentColor" text-anchor="end">${y}</text>`});
+ for(let x=x0;x<=x1;x++)s+=`<line y1="${gy(0)}" y2="${gy(yr)}" x1="${gx(x)}" x2="${gx(x)}" stroke="currentColor" stroke-opacity="${x===0?.5:.15}"/>`;
+ P.xs.forEach(x=>{s+=`<text x="${gx(x)}" y="${H-pb+16}" font-size="12" fill="currentColor" text-anchor="middle">${x}</text>`});
+ s+=`<text x="${(gx(x0)+gx(x1))/2}" y="${H-6}" font-size="12" fill="currentColor" text-anchor="middle">${esc(P.xl)}</text><text x="12" y="${H/2}" font-size="12" fill="currentColor" transform="rotate(-90 12 ${H/2})" text-anchor="middle">${esc(P.yl)}</text>`;
+ const ok=S.ans;P.xs.forEach((x,i)=>{if(S.sel[i]!==undefined)s+=`<circle cx="${gx(x)}" cy="${gy(S.sel[i])}" r="${Math.min(7,rr)}" fill="${ok?'#14a05a':S.wrong&&S.wrong.includes(i)?'#e11d48':'#ffc928'}" stroke="currentColor" stroke-width="2"/>`});
+ if(!ok)P.xs.forEach((x,i)=>P.ys.forEach((y,j)=>s+=`<circle class="pt2" data-i="${i}" data-j="${j}" cx="${gx(x)}" cy="${gy(j)}" r="${rr}" fill="#0b5fa8" fill-opacity=".12" style="cursor:pointer"/>`));
  s+='</svg>';return s+(ok?'':`<p class="mut">Toque no ponto certo de cada coluna. Tocar de novo muda o ponto.</p><button class="go" id="chk">Conferir pontos</button>`)}
 function plotTap(i,j){S.sel[i]=S.sel[i]===j?undefined:j;S.wrong=null;S.fb=null;render()}
 function plotChk(){const q=S.qs[S.i],P=q.plot;const wrong=[];P.xs.forEach((x,i)=>{if(S.sel[i]===undefined||P.ys[S.sel[i]]!==P.T[x])wrong.push(i)});
