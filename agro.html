@@ -124,6 +124,8 @@ for(const k of'ABC')if(D.done[k]){D.done['euc-'+k]=D.done[k];delete D.done[k]}
 if(D.run&&!D.run.p)D.run.p='euc';Object.assign(D,eu());
 if(D.rv!==5){D.run=null;D.held=null;if(D.rev&&!D.rev.end)delete D.rev;D.rv=5} /* os roteiros mudaram: recomeça só o degrau que estava aberto */
 const save=n=>{if(!n)D.up=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+/* nova pontuação (5 / 2 / 1): quem ainda está na antiga recomeça os troféus, mas mantém medalhas e sequência */
+const SV0=1798500000000;if((D.w0||0)<SV0){const{av,ach,dsq,trees}=D;D=Object.assign(zero(),eu(),{av,ach,dsq,trees:trees||[],w0:Date.now(),rs:1});save();setTimeout(()=>{if(D.rs&&D.id)logo()},1500)}
 /* ciclo de 14 dias igual ao do MathSoni: começou em 14/12/2026, 0h de Brasília */
 const cycle=()=>Math.floor((Date.now()-Date.UTC(2026,11,14,3))/(14*864e5));
 
@@ -2574,7 +2576,7 @@ in5:[['Um terço','O cone é um terço do cilindro de mesma base e altura. A pir
 Object.assign(EXPL,CBX.EXP,CBM.EXP);for(const k in EXPL)PR[k].exp=EXPL[k];
 
 /* ---------- desafio: o problema inteiro, sem passos (modelo na função afim) ---------- */
-const PTD=50,PTA=30;
+const PTD=30,PTA=18;
 const crd=(x,t,l,c)=>`<rect x="${x}" y="34" width="172" height="150" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="${x+86}" y="66" text-anchor="middle" font-size="18" font-weight="900" fill="${c}">${t}</text>`+l.map((q,i)=>`<text x="${x+86}" y="${100+i*28}" text-anchor="middle" font-size="16" font-weight="700" fill="#16261c">${q}</text>`).join('');
 const crds=(a,b,q)=>`<rect width="400" height="300" fill="#dcecc8"/>${crd(20,a[0],a[1],'#a23a22')}${crd(208,b[0],b[1],'#14603a')}<rect x="20" y="206" width="360" height="66" rx="14" fill="#ffc928" stroke="#16261c" stroke-width="3"/><text x="200" y="246" text-anchor="middle" font-size="19" font-weight="900" fill="#16261c">${q}</text>`;
 const mai=t=>t[0].toUpperCase()+t.slice(1);
@@ -2752,10 +2754,10 @@ Object.assign(D9,CBX.D9x,CBM.D9x);for(const p in D9)DZ[p]=mkD9(p,D9[p]);
 for(const p in DZ){const g0=DZ[p].gen,st=x=>DZ[p].steps(x);DZ[p].gen=t=>{let v,d,i=0;do{v=g0(t);d=st(v)[0]}while((d.fb(d.a)||!(Math.abs(d.a)<1e9))&&++i<60);return v}}
 const st0=(p,v)=>v.k==='D'?DZ[p].steps(v):PR[p].steps(v),stp=(p,v)=>exato(p+JSON.stringify(v),()=>st0(p,v)),ats=p=>DZ[p]?['A','B','C','D']:['A','B','C'];
 /* passos que valem: ver a solução ou eliminar todas as alternativas não rende ponto */
-const pts1=(p,s,r)=>{const w=s.t==='tab'?Math.ceil(r.w/2):r.w;if(DZ[p]){if(r.ok===2||s.t==='ch'&&w>=s.o.length-1||s.t==='tab'&&w>=3)return 0;if(s.t==='ch')return Math.max(.3,(w?.5:1)-.2*r.hint)}return[1,.8,.6][w+r.hint]||.5};
+const pts1=(p,s,r)=>{const w=s.t==='tab'?Math.ceil(r.w/2):r.w;if(DZ[p]){if(r.ok===2||s.t==='ch'&&w>=s.o.length-1||s.t==='tab'&&w>=3)return 0;if(s.t==='ch')return Math.max(.2,(w?.4:1)-.2*r.hint)}return[1,.4,.2][w+r.hint]||.2};
 /* desafio: errou duas vezes, abre em passos; depois vem outro, com números novos */
 function desNext(r){const v=r.v,S=steps();if(v.f==='p'){if(++r.i<S.length){limpa(r);save();run();return scrollTo(0,0)}const aj=r.aj||1;D.run=novo(r.p,'D',v.dt??v.t);D.run.aj=aj;D.run.v2=1;save();run();return scrollTo(0,0)}
-fim(r,Math.round(r.aj?PTA:PTD*(r.w?.5:1)))}
+fim(r,Math.round(r.aj?PTA:PTD*(r.w?.4:1)))}
 const limpa=r=>Object.assign(r,{ne:0,tx:[],ans:null,txtErr:0,x:[],w:0,hint:0,msg:'',ok:0,txt:'',g:0,ln:0,pw:0,pm:null});
 function abrePassos(){const r=D.run;r.v.f='p';r.i=0;r.aj=(r.aj||0)+1;limpa(r);save();run();scrollTo(0,0)}
 function desBox(r,s){const l=r.w>=2,ab=`<button data-pas ${l?'class="go"':''}>Resolver em passos</button>`;
@@ -2980,7 +2982,7 @@ R.innerHTML=top('p')+`<div class="scene"><svg viewBox="${p.yard?'0 60 400 240':'
 ${['A','B','C'].map(k=>{const d=dn(D.cur,k),on=r&&r.p===D.cur&&r.v.k===k;return`<button class="deg ${d?'ok':''}" data-run="${k}"><i>${k}</i><span>${p.deg[k][0]}</span><small>${on?'Continuar de onde parou':d?`Concluída. Melhor resultado: ${d.best} de 30`:p.deg[k][1]}</small></button>`}).join('')}
 ${DZ[D.cur]?(()=>{const d=dn(D.cur,'D'),on=r&&r.p===D.cur&&r.v.k==='D';return`<button class="deg dsf ${d?'ok':''}" data-run="D"><i>★</i><span>Desafio</span><small>${on?'Continuar de onde parou':d?`Resolvido. Melhor resultado: ${d.best} de ${PTD}`:'O problema inteiro: você decide as contas'}</small></button>`})():''}
 ${p.yard?`<button class="deg ${D.trees.length?'ok':''}" data-go="yard"><i>${D.trees.length||'+'}</i><span>Leve para o pátio</span><small>${D.trees.length?'Suas árvores medidas':'Monte o clinômetro e meça uma árvore de verdade'}</small></button>`:`<div><h3>Fora da tela</h3><p>${p.out}</p></div>`}
-<p class="mut">${DZ[D.cur]?`Cada atividade vale até 30 troféus, e o desafio, ${PTD}. Passo em que você vê a solução não dá troféu. Se refizer e for melhor, você ganha a diferença. Já entendeu o assunto? Vá direto ao desafio.`:'Pode começar por qualquer atividade: as três valem os mesmos 30 troféus. Refazer no mesmo ciclo de 14 dias rende 10%, com outros números.'}</p>
+<p class="mut">${DZ[D.cur]?`Cada atividade vale até 15 troféus, e o desafio, ${PTD}. Acertar de primeira vale 100%, de segunda 40% e de terceira 20%. Passo em que você vê a solução não dá troféu. Se refizer e for melhor, você ganha a diferença. Já entendeu o assunto? Vá direto ao desafio.`:'Pode começar por qualquer atividade: as três valem os mesmos 15 troféus. Refazer no mesmo ciclo de 14 dias rende 10%, com outros números.'}</p>
 <div class="msg"><h3>Travou na conta?</h3><p style="margin:4px 0 12px">No MathSoni, treine ${p.tr}. Depois volte: o exercício continua de onde parou.</p><button data-sair>Voltar ao MathSoni</button></div></section>`}
 const table=v=>{const c=v.a,a=[];for(let i=Math.max(1,c-2);a.length<6;i++)a.push(i);return`<div class="tg"><table><tr><th>Ângulo</th>${a.map(x=>`<td>${x}°</td>`).join('')}</tr><tr><th>Tangente</th>${a.map(x=>`<td>${f(tan2(x),2)}</td>`).join('')}</tr></table></div>`};
 const svg=()=>{const r=D.run,s=steps()[r.i];return s.t==='tab'?tabScene(s,r):s.draw?s.draw(r.ok):cenaE(()=>(r.v.k==='D'?DZ[r.p]:PR[r.p]).scene(r))};
@@ -3019,9 +3021,9 @@ function next(){if(D.run.rv)return nextRev();const r=D.run,v0=r.v,S=steps(),s=S[
 if(s.h){(r.log=r.log||[]).push({q:s.q,w:s.t==='tab'?Math.ceil(r.w/2):r.w,h:r.hint,v:r.ok===2?1:0,d:s.sol})}if(v0.k==='D')return desNext(r);
 if(s.h)r.sc.push(pts1(r.p,s,r));
 if(++r.i<S.length){Object.assign(r,{ne:0,tx:[],ans:null,txtErr:0,x:[],w:0,hint:0,msg:'',ok:0,txt:'',g:0,ln:0,pw:0,pm:null});save();run();scrollTo(0,0);return}
-fim(r,Math.round(30*r.sc.reduce((a,b)=>a+b,0)/r.sc.length))}
+fim(r,Math.round(15*r.sc.reduce((a,b)=>a+b,0)/r.sc.length))}
 function fim(r,q){const k=r.v.k,p=PR[r.p],des=k==='D',nv=!!DZ[r.p],id=r.p+'-'+k,c=cycle(),o=D.done[id],rep=o&&o.cyc===c,cb=rep?o.cb??o.best:0,g=!rep?q:nv?Math.max(0,q-cb):Math.ceil(q*.1);
-D.done[id]={best:Math.max(q,o?o.best:0),cb:Math.max(q,cb),cyc:c,n:(o?o.n:0)+1};if(o&&q>o.best)D.sup=(D.sup||0)+1;const ar=ganha(g,r.p);marca(r.p);D.run=null;const pz=premio(ar);save();logo();if(q>=15)MSP.rega();view='end';
+D.done[id]={best:Math.max(q,o?o.best:0),cb:Math.max(q,cb),cyc:c,n:(o?o.n:0)+1};if(o&&q>o.best)D.sup=(D.sup||0)+1;const ar=ganha(g,r.p);marca(r.p);D.run=null;const pz=premio(ar);save();logo();if(q>=8)MSP.rega();view='end';
 const nx={A:'B',B:'C',C:nv?'D':''}[k],say=des?r.aj?'Você abriu os passos, entendeu o caminho e depois resolveu outro sozinho. Volte daqui a alguns dias e tente sem abrir.':'Você decidiu as contas por conta própria. É isso que a prova e o trabalho pedem.':p.say(k,r),lg=des?null:r.log;
 R.innerHTML=top()+`<section class="w"><h2>${des?'Desafio resolvido':`Atividade ${k} concluída`}</h2><p class="big">+${g} ${g===1?'troféu':'troféus'}</p>${premioH(pz)}${rep?nv?`<p>${g?`Desta vez você fez ${q}, e antes, ${cb}. Você ganha a diferença.`:`Desta vez você fez ${q}. Seu melhor resultado continua sendo ${cb}, e ele já está contado.`}</p>`:`<p>Você já tinha concluído esta atividade neste ciclo, então vale 10% de ${q}.</p>`:''}<p>${say}</p>${resumo(lg)}<div class="row">${nx?`<button class="go" data-run="${nx}">${nx==='D'?'Ir para o desafio':`Ir para a atividade ${nx}`}</button>`:p.yard?'<button class="go" data-go="yard">Levar para o pátio</button>':`<button class="go" data-go="cont">Próximo exercício</button>`}<button data-go="proj">Ver o exercício</button></div></section>`;scrollTo(0,0)}
 let ym='',yv={};
@@ -3092,15 +3094,15 @@ if((v.trees||[]).length>(n.trees||[]).length)r.trees=v.trees;return r}
 async function puxa(){const B=MSP.db();if(!B)return false;try{const s=await tm(B.doc('agrop/'+D.id).get(),6000);let o=null;if(s&&s.exists)try{o=JSON.parse(s.data().d)}catch(e){}
 if(o&&(o.up||0)!==empU){const r=D.run,h=D.held,q=junta(D,o);D=Object.assign(zero(),q,eu());if((q.up||0)===(o.up||0)&&q.pts===o.pts)empU=o.up||0;else D.up=Date.now();if(r){D.run=r;D.held=h}if(D.rv!==5){D.run=null;D.held=null;D.rv=5}}puxou=1;roda();save(1);return true}catch(e){return false}}
 const resumoP=()=>{roda();const c=cycle(),ck={};for(let k=Math.max(0,c-6);k<=c;k++)if((D.ck||{})[k])ck[k]=D.ck[k];const dv=Object.entries(D.ne||{}).filter(([,x])=>!x.a).map(([k])=>CN(CO(k.split('-')[0])));
-return{n:D.nm,cl:D.cl,a:D.av,st:MSP.eu().staff?1:0,p:D.pts,k:D.cy.k,t:D.cy.t,c1:D.cy[1],c2:D.cy[2],c3:D.cy[3],w:D.cy.n,y:D.ya.y,yt:D.ya.t,y1:D.ya[1],y2:D.ya[2],y3:D.ya[3],yw:D.ya.n,ck,m:Object.keys(D.ach||{}).length,na:Object.keys(D.done).length,ne:exF(),dv:dv.length,dc:[...new Set(dv)].slice(0,3).join(', '),u:Date.now()}};
+return{n:D.nm,cl:D.cl,a:D.av,st:MSP.eu().staff?1:0,p:D.pts,k:D.cy.k,t:D.cy.t,c1:D.cy[1],c2:D.cy[2],c3:D.cy[3],w:D.cy.n,y:D.ya.y,yt:D.ya.t,y1:D.ya[1],y2:D.ya[2],y3:D.ya[3],yw:D.ya.n,ck,m:Object.keys(D.ach||{}).length,na:Object.keys(D.done).length,sv:2,ne:exF(),dv:dv.length,dc:[...new Set(dv)].slice(0,3).join(', '),u:Date.now()}};
 /* manda para o banco: primeiro lê o que já existe lá, para nunca apagar o feito em outro aparelho */
 async function manda(){clearTimeout(empT);const B=MSP.db();if(!B||!D.id||!D.av)return false;if(!await puxa())return false;const u=D.up||0;if(u===empU)return true;
-try{const{log,...c}=D;await tm(B.doc('agrop/'+D.id).set({n:D.nm,u,d:JSON.stringify(c)}));if(D.pts>0||Object.keys(D.done).length)await tm(B.doc('agro/'+D.id).set(resumoP()));empU=u;return true}catch(e){return false}}
+try{const{log,...c}=D;await tm(B.doc('agrop/'+D.id).set({n:D.nm,u,d:JSON.stringify(c)}));if(D.pts>0||D.rs||Object.keys(D.done).length)await tm(B.doc('agro/'+D.id).set(resumoP()));empU=u;return true}catch(e){return false}}
 const logo=()=>{clearTimeout(empT);empT=setTimeout(manda,2500)};
 async function listaR(f){if(!f&&Date.now()-L9t<3e5)return;const B=MSP.db();if(!B){L9e=1;return}try{const s=await tm(B.collection('agro').limit(500).get()),c=cycle();
-L9=s.docs.map(d=>{const x=d.data()||{};return{id:d.id,nm:String(x.n||'').slice(0,20),cl:String(x.cl||'').slice(0,12),av:AVA.includes(x.a)?x.a:'🌱',st:x.st?1:0,pts:nn(x.p),cy:{k:x.k,t:nn(x.t),1:nn(x.c1),2:nn(x.c2),3:nn(x.c3),n:nn(x.w)},ya:{y:x.y,t:nn(x.yt),1:nn(x.y1),2:nn(x.y2),3:nn(x.y3),n:nn(x.yw)},ck:Object.fromEntries(Object.entries(x.ck||{}).map(([k,v])=>[k,[nn(v&&v[0]),nn(v&&v[1])]])),na:nn(x.na),ne:nn(x.ne),dv:nn(x.dv),dc:String(x.dc||'').slice(0,120),u:nn(x.u)}}).filter(p=>p.nm&&!MSP.blk(p.id));L9t=Date.now();L9e=0}catch(e){L9e=1}}
+L9=s.docs.filter(d=>(d.data()||{}).sv===2).map(d=>{const x=d.data()||{};return{id:d.id,nm:String(x.n||'').slice(0,20),cl:String(x.cl||'').slice(0,12),av:AVA.includes(x.a)?x.a:'🌱',st:x.st?1:0,pts:nn(x.p),cy:{k:x.k,t:nn(x.t),1:nn(x.c1),2:nn(x.c2),3:nn(x.c3),n:nn(x.w)},ya:{y:x.y,t:nn(x.yt),1:nn(x.y1),2:nn(x.y2),3:nn(x.y3),n:nn(x.yw)},ck:Object.fromEntries(Object.entries(x.ck||{}).map(([k,v])=>[k,[nn(v&&v[0]),nn(v&&v[1])]])),na:nn(x.na),ne:nn(x.ne),dv:nn(x.dv),dc:String(x.dc||'').slice(0,120),u:nn(x.u)}}).filter(p=>p.nm&&!MSP.blk(p.id));L9t=Date.now();L9e=0}catch(e){L9e=1}}
 const guardaPS=()=>{};
-const ARN=[[0,'Horta da Escola','🌱'],[150,'Curral','🐄'],[500,'Pomar','🍊'],[1200,'Lavoura','🌽'],[2500,'Colheita','🚜'],[4500,'Silo','🌾'],[7500,'Cooperativa','🤝'],[12000,'Fazenda Modelo','🏡'],[18000,'Lenda do Campo','👑']],arN=t=>{let i=0;ARN.forEach((a,k)=>{if(t>=a[0])i=k});return i},arT=i=>`Arena ${i+1}: ${ARN[i][1]}`;
+const ARN=[[0,'Horta da Escola','🌱'],[80,'Curral','🐄'],[250,'Pomar','🍊'],[600,'Lavoura','🌽'],[1250,'Colheita','🚜'],[2250,'Silo','🌾'],[3750,'Cooperativa','🤝'],[6000,'Fazenda Modelo','🏡'],[9000,'Lenda do Campo','👑']],arN=t=>{let i=0;ARN.forEach((a,k)=>{if(t>=a[0])i=k});return i},arT=i=>`Arena ${i+1}: ${ARN[i][1]}`;
 const AVA=['👩🏾‍🌾','👨🏾‍🌾','👩🏻‍🌾','👨🏻‍🌾','👩🏽‍🔬','👨🏿‍🔬','🧑🏽‍🎓','👩🏿‍🎓','👱🏻‍♀️','🧑🏾‍🦱','👩🏽‍🦰','🤠','🐂','🐎','🐔','🦜','🌽','🚜'];
 const CY9=Date.UTC(2026,11,14,3),dBR=t=>{const d=new Date(t-108e5);return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')},cyL=k=>dBR(CY9+k*12096e5)+' a '+dBR(CY9+(k+1)*12096e5-1e3),anoB=()=>new Date(Date.now()-108e5).getUTCFullYear(),serP=p=>[1,2,3].find(z=>P[z].some(x=>x[2]===CO(p)));
 const zr=x=>({...x,t:0,n:0,1:0,2:0,3:0});
@@ -3124,7 +3126,7 @@ const MDL=[['Estudo',[
 ['e3','🧺','Cesto cheio','Conclua 3 exercícios',3,exF],['e10','📦','Carga pronta','Conclua 10 exercícios',10,exF],['e40','🚚','Frota na estrada','Conclua 40 exercícios',40,exF],
 ['c1','🌾','Primeira colheita','Feche 1 conteúdo inteiro',1,()=>ctF()],['c5','🚜','Boa safra','Feche 5 conteúdos',5,()=>ctF()],['s1','🥉','1º ano completo','Feche todos os conteúdos do 1º ano',ctN(1),()=>ctF(1)],['s2','🥈','2º ano completo','Feche todos os conteúdos do 2º ano',ctN(2),()=>ctF(2)],['s3','🥇','3º ano completo','Feche todos os conteúdos do 3º ano',ctN(3),()=>ctF(3)]]],
 ['Capricho',[
-['p1','🎯','Na mosca','Faça 30 de 30 em uma atividade',1,()=>cnt((k,o)=>!k.endsWith('D')&&o.best>=30)],['p10','🏹','Boa mira','Faça 30 de 30 em 10 atividades',10,()=>cnt((k,o)=>!k.endsWith('D')&&o.best>=30)],['p50','💎','Trabalho fino','Faça 30 de 30 em 50 atividades',50,()=>cnt((k,o)=>!k.endsWith('D')&&o.best>=30)],
+['p1','🎯','Na mosca','Faça 15 de 15 em uma atividade',1,()=>cnt((k,o)=>!k.endsWith('D')&&o.best>=15)],['p10','🏹','Boa mira','Faça 15 de 15 em 10 atividades',10,()=>cnt((k,o)=>!k.endsWith('D')&&o.best>=15)],['p50','💎','Trabalho fino','Faça 15 de 15 em 50 atividades',50,()=>cnt((k,o)=>!k.endsWith('D')&&o.best>=15)],
 ['d1','⭐','Resolveu sozinho','Acerte 1 desafio de primeira',1,()=>cnt((k,o)=>k.endsWith('D')&&o.best>=PTD)],['d10','🌟','Cabeça de técnico','Acerte 10 desafios de primeira',10,()=>cnt((k,o)=>k.endsWith('D')&&o.best>=PTD)],['d40','🧠','Mestre dos desafios','Acerte 40 desafios de primeira',40,()=>cnt((k,o)=>k.endsWith('D')&&o.best>=PTD)],
 ['u1','📈','Superação','Refaça uma atividade e melhore o resultado',1,()=>D.sup||0],['u10','💪','Não desiste','Melhore o resultado 10 vezes',10,()=>D.sup||0]]],
 ['Constância',[
