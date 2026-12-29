@@ -259,7 +259,7 @@ V(`Uma barra de manteiga de ${2**k} g é cortada ao meio, de novo e de novo. Qua
 V(`Num alimento, a concentração de H⁺ é 10⁻${sup(e)} mol/L. O pH vale −log₁₀ da concentração. Qual é o pH?`,e,[10**e,e+1,e-1],`pH = −log₁₀ 10⁻${sup(e)} = ${e}.`,'',{h:'O expoente de 10, sem o sinal de menos.'})]}]});
 /* ===== 2º ANO ===== */
 /* --- PA --- */
-CT.push({id:'pa',ano:2,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quanto sobe a temperatura minuto a minuto?',
+CT.push({id:'pa',ano:1,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quanto sobe a temperatura minuto a minuto?',
 idea:'Na PA, cada termo é o anterior mais um valor fixo, a razão r. É o que acontece com a temperatura que sobe a ritmo constante, com pratos numerados de 5 em 5 e com fatias que ganham calorias. Para somar muitos termos, junte o primeiro com o último.',
 f:['aₙ = a₁ + (n − 1)·r','r = a₂ − a₁','Sₙ = (a₁ + aₙ)·n / 2','Soma 1 a n: n(n+1)/2'],
 an:['Ache o termo','Some os termos','Descubra o que falta'],
@@ -278,7 +278,7 @@ V(`A água parte de ${a} °C e sobe ${r} °C por leitura. Em qual leitura ela ch
 V(`A água sobe ${r} °C por leitura e na leitura ${n} está a ${an} °C. Qual era a temperatura na 1ª leitura?`,a,[an-n*r,an-r,an+(n-1)*r],`${an} − ${n-1}·${r} = ${a}.`,'',{h:'Desfaça os saltos.'})]}]});
 
 /* --- PG --- */
-CT.push({id:'pg',ano:2,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantas leveduras depois de cada hora?',
+CT.push({id:'pg',ano:1,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantas leveduras depois de cada hora?',
 idea:'Na PG, cada termo é o anterior multiplicado por um valor fixo, a razão q. Leveduras na massa, diluições de suco e a água de lavagem que se reduz à metade crescem ou caem assim; uma sopa cuja diferença de temperatura cai pela metade tem razão ½.',
 f:['aₙ = a₁ · qⁿ⁻¹','q = a₂ / a₁','Sₙ = a₁(qⁿ − 1)/(q − 1)','Bactérias na hora n: 2ⁿ (dobrando)'],
 an:['Ache o termo','A razão','Soma e horas'],

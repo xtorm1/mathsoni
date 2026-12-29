@@ -259,7 +259,7 @@ V(`Uma tábua de ${2**k} cm é cortada ao meio, de novo e de novo. Quantos corte
 V(`Num concurso de ${2**k} projetos, metade é eliminada a cada rodada. Quantas rodadas até o vencedor?`,k,[2**k/2,k-1,k+1],`log₂ ${2**k} = ${k}.`,'',{h:'Quantas vezes dá para dividir por 2 até sobrar 1?'})]}]});
 /* ===== 2º ANO ===== */
 /* --- PA --- */
-CT.push({id:'pa',ano:2,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quantos tijolos a obra assenta semana a semana?',
+CT.push({id:'pa',ano:1,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quantos tijolos a obra assenta semana a semana?',
 idea:'Na PA, cada termo é o anterior mais um valor fixo, a razão r. É o que acontece com degraus de uma escada, fiadas que perdem tijolos a cada linha e metas de obra que crescem sempre o mesmo valor. Para somar muitos termos, junte o primeiro com o último.',
 f:['aₙ = a₁ + (n − 1)·r','r = a₂ − a₁','Sₙ = (a₁ + aₙ)·n / 2','Soma 1 a n: n(n+1)/2'],
 an:['Ache o termo','Some os termos','Descubra o que falta'],
@@ -278,7 +278,7 @@ V(`A meta começa em ${a} mil tijolos e sobe ${r} mil tijolos por semana. Em que
 V(`A meta sobe ${r} mil tijolos por semana e na semana ${n} está em ${an} mil tijolos. Qual era a meta da semana 1?`,a,[an-n*r,an-r,an+(n-1)*r],`${an} − ${n-1}·${r} = ${a}.`,'',{h:'Desfaça os saltos.'})]}]});
 
 /* --- PG --- */
-CT.push({id:'pg',ano:2,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantas vezes o concreto dobra de volume a cada etapa?',
+CT.push({id:'pg',ano:1,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantas vezes o concreto dobra de volume a cada etapa?',
 idea:'Na PG, cada termo é o anterior multiplicado por um valor fixo, a razão q. Fissuras que se ramificam, dívidas com juros e uma máquina que perde metade do valor crescem assim: razão ½ quando cai pela metade.',
 f:['aₙ = a₁ · qⁿ⁻¹','q = a₂ / a₁','Sₙ = a₁(qⁿ − 1)/(q − 1)','Fissuras na etapa n: 2ⁿ (dobrando)'],
 an:['Ache o termo','A razão','Soma e etapas'],

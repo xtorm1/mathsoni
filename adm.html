@@ -259,7 +259,7 @@ V(`Uma equipe de ${2**k} pessoas se divide ao meio a cada reunião. Quantas reun
 V(`Num torneio de ${2**k} produtos, metade é eliminada a cada rodada. Quantas rodadas até o campeão?`,k,[2**k/2,k-1,k+1],`log₂ ${2**k} = ${k}.`,'',{h:'Quantas vezes dá para dividir por 2 até sobrar 1?'})]}]});
 /* ===== 2º ANO ===== */
 /* --- PA --- */
-CT.push({id:'pa',ano:2,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quanto cresce a meta de vendas mês a mês?',
+CT.push({id:'pa',ano:1,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quanto cresce a meta de vendas mês a mês?',
 idea:'Na PA, cada termo é o anterior mais um valor fixo, a razão r. É o que acontece com metas que crescem o mesmo valor, parcelas com acréscimo fixo e senhas de atendimento. Para somar muitos termos, junte o primeiro com o último.',
 f:['aₙ = a₁ + (n − 1)·r','r = a₂ − a₁','Sₙ = (a₁ + aₙ)·n / 2','Soma 1 a n: n(n+1)/2'],
 an:['Ache o termo','Some os termos','Descubra o que falta'],
@@ -278,7 +278,7 @@ V(`A meta começa em R$ ${a} mil e sobe R$ ${r} mil por mês. Em que mês chega 
 V(`A meta sobe R$ ${r} mil por mês e no mês ${n} está em R$ ${an} mil. Qual era a meta do mês 1?`,a,[an-n*r,an-r,an+(n-1)*r],`${an} − ${n-1}·${r} = ${a}.`,'',{h:'Desfaça os saltos.'})]}]});
 
 /* --- PG --- */
-CT.push({id:'pg',ano:2,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantos clientes depois de cada rodada de indicações?',
+CT.push({id:'pg',ano:1,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantos clientes depois de cada rodada de indicações?',
 idea:'Na PG, cada termo é o anterior multiplicado por um valor fixo, a razão q. Indicações em cadeia, boatos e lucros que dobram crescem assim; uma máquina que perde metade do valor também: razão ½.',
 f:['aₙ = a₁ · qⁿ⁻¹','q = a₂ / a₁','Sₙ = a₁(qⁿ − 1)/(q − 1)','Clientes na rodada n: 2ⁿ (dobrando)'],
 an:['Ache o termo','A razão','Soma e rodadas'],

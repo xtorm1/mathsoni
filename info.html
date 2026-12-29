@@ -257,7 +257,7 @@ V(`Uma busca binária em ${2**k} itens ordenados faz no máximo quantas divisõe
 V(`Uma imagem com ${2**(k%5+3)} cores precisa de quantos bits por pixel?`,k%5+3,[2**(k%5+3),k%5+4,k%5+2],`log₂ ${2**(k%5+3)} = ${k%5+3}.`,'',{h:'Quantos bits para escolher uma entre essas cores?'})]}]});
 /* ===== 2º ANO ===== */
 /* --- PA --- */
-CT.push({id:'pa',ano:2,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quantos endereços e linhas de código em sequência?',
+CT.push({id:'pa',ano:1,ic:'🪜',nm:'Progressão aritmética (PA)',tt:'Quantos endereços e linhas de código em sequência?',
 idea:'Na PA, cada termo é o anterior mais um valor fixo, a razão r. É o que acontece com IPs em sequência (…10, …11, …12), com portas, com linhas por dia. Para somar muitos termos, junte o primeiro com o último.',
 f:['aₙ = a₁ + (n − 1)·r','r = a₂ − a₁','Sₙ = (a₁ + aₙ)·n / 2','Soma 1 a n: n(n+1)/2'],
 an:['Ache o termo','Some os termos','Descubra o que falta'],
@@ -276,7 +276,7 @@ V(`Numa PA, a₁ = ${a} e razão ${r}. Qual é o número n para o termo valer ${
 V(`Numa PA de razão ${r}, o termo a_${n} vale ${an}. Qual é o primeiro termo?`,a,[an-n*r,an-r,an+(n-1)*r],`${an} − ${n-1}·${r} = ${a}.`,'',{h:'Desfaça os saltos.'})]}]});
 
 /* --- PG --- */
-CT.push({id:'pg',ano:2,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantos hosts cabem em cada sub-rede?',
+CT.push({id:'pg',ano:1,ic:'🌳',nm:'Progressão geométrica (PG)',tt:'Quantos hosts cabem em cada sub-rede?',
 idea:'Na PG, cada termo é o anterior multiplicado por um valor fixo, a razão q. Sub-redes, nós de uma árvore e cópias de backup dobram a cada nível: potências de 2.',
 f:['aₙ = a₁ · qⁿ⁻¹','q = a₂ / a₁','Sₙ = a₁(qⁿ − 1)/(q − 1)','Endereços numa sub-rede: 2^(bits de host)'],
 an:['Ache o termo','A razão','Soma e sub-redes'],
