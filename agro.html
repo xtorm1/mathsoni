@@ -1101,8 +1101,81 @@ a:x=>`A clareira é redonda, com R = ${f(x)} m, e os 6 mourões principais ficam
 mkCMP({th:'antena',nm:'O alcance da antena',tt:'Que forma aproveita melhor o sinal da antena?',sub:'Triângulo, quadrado e hexágono dentro do mesmo círculo.',intro:'A antena cobre um círculo de raio R. Você pode marcar dentro dele um terreno em triângulo, em quadrado ou em hexágono. Qual aproveita mais o sinal?',xs:rg(20,200,10),q:'Terreno em',out:'Recorte três círculos iguais de papel. Em um, faça o maior triângulo; nos outros, o maior quadrado e o maior hexágono. Compare as sobras.'}),
 mkCMP({out3:1,th:'pivo',nm:'A cerca em volta do pivô',tt:'Que cerca em volta do pivô gasta menos arame?',sub:'Triângulo, quadrado e hexágono em volta do mesmo círculo.',intro:'O pivô molha um círculo de raio r, e a cerca precisa ficar por fora, encostada nele. Com três, quatro ou seis lados, muda o arame e muda a terra perdida.',xs:rg(20,300,10),q:'Cerca em',out:'Passe um barbante em volta de um copo, formando um quadrado e depois um hexágono, sempre encostado. Qual gastou menos barbante?'})];
 
+/* --- Porcentagem na figura (explorador visual, igual nos cursos) --- */
+(()=>{
+const nf=x=>String(Math.round(x*100)/100).replace('.',','),gcd=(a,b)=>b?gcd(b,a%b):a;
+const VS=[40,80,120,160,200,240],SC=[[50,55],[80,100],[200,150],[40,50],[250,200],[60,63]];
+const NOM={0:'nada',1:'um centésimo',5:'um vinte avos',10:'um décimo',20:'um quinto',25:'um quarto',50:'a metade',75:'três quartos',100:'o inteiro'};
+const TABS=[['g','Partes de 100'],['v','% de um valor'],['a','Aumento e desconto'],['q','Quanto por cento?'],['j','Juros']];
+const nums=t=>(String(t||'').replace(/(\d)\.(?=\d{3})/g,'$1').match(/\d+(?:,\d+)?/g)||[]).map(x=>+x.replace(',','.'));
+function init(root){const av=nums(root.dataset.avoid);const vs=VS.filter(v=>!av.includes(v)),sc=SC.filter(s=>!av.includes(s[0])&&!av.includes(s[1]));
+ root._s={t:'g',p:25,V:(vs.length?vs:VS)[Math.floor(Math.random()*(vs.length||VS.length))],sg:1,pa:10,qi:0,sc:sc.length>2?sc:SC,i:10,n:4}}
+const chip=(a,txt,on)=>`<button type="button" data-pc="${a}" aria-pressed="${on}" class="pcb">${txt}</button>`;
+const chips=(k,arr,cur,suf='%')=>`<div class="pcr">${arr.map(x=>chip(k+':'+x,x+suf,x===cur)).join('')}</div>`;
+const rng=(k,min,max,step,v)=>`<input type="range" data-pcr="${k}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${k}" style="width:100%;accent-color:var(--pa)">`;
+function view(s){
+ if(s.t==='g'){const p=s.p,g=gcd(p,100),fr=p===0?'0':(100/g===1?'1':`${p/g}/${100/g}`);
+  const cells=Array.from({length:100},(_,i)=>`<i style="aspect-ratio:1;border-radius:3px;background:${i<p?'var(--pa)':'var(--soft)'};border:1px solid ${i<p?'var(--pa)':'var(--line)'}"></i>`).join('');
+  return`<div style="display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:300px;margin:0 auto">${cells}</div>
+  <p style="text-align:center;margin:10px 0 2px"><b class="pcbig">${p}%</b></p>
+  <p style="text-align:center;margin:0"><b>${p}%</b> = ${p}/100 = ${fr} = ${nf(p/100)}${NOM[p]?` · ${NOM[p]} da figura`:''}</p>
+  <p class="mut" style="text-align:center;margin:6px 0 0">${p} quadradinhos pintados de 100. Cada quadradinho vale 1%.</p>`}
+ if(s.t==='v'){const p=s.pa,V=s.V,x=V*p/100,on=Math.round(p/5);
+  const seg=Array.from({length:20},(_,i)=>`<i style="flex:1;height:44px;background:${i<on?'var(--pa)':'var(--soft)'};border:1px solid ${i<on?'var(--pa)':'var(--line)'};${i?'margin-left:-1px':''}"></i>`).join('');
+  return`<p style="margin:0 0 6px">O inteiro é <b>R$ ${nf(V)}</b>. Cada pedacinho da barra vale 5%.</p>
+  <div style="display:flex">${seg}</div>
+  <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px" class="mut"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:13px" class="mut"><span>0</span><span>${nf(V/4)}</span><span>${nf(V/2)}</span><span>${nf(V*3/4)}</span><span>${nf(V)}</span></div>
+  <p style="text-align:center;margin:12px 0 2px"><b>${p}% de ${nf(V)}</b> = ${nf(V)} ÷ 100 · ${p} = <b class="pcbig" style="font-size:30px">${nf(x)}</b></p>`}
+ if(s.t==='a'){const p=s.pa>25?25:s.pa,V=s.V,m=100+s.sg*p,N=V*m/100,W=130,col=s.sg>0?'#f59e0b':'#b91c1c';
+  const bar=(w,inner,lab)=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><div style="width:${w/W*100}%;display:flex;height:40px;flex:none">${inner}</div><span style="font-size:14px;font-weight:800">${lab}</span></div>`;
+  const base=`<i style="flex:100;background:var(--pa);border-radius:6px 0 0 6px"></i>`;
+  const orig=bar(100,`<i style="flex:1;background:var(--pa);border-radius:6px"></i>`,'100%');
+  const nw=s.sg>0?bar(m,`<i style="flex:100;background:var(--pa);border-radius:6px 0 0 6px"></i><i style="flex:${p};background:${col};border-radius:0 6px 6px 0"></i>`,m+'%'):bar(100,`<i style="flex:${m};background:var(--pa);border-radius:6px 0 0 6px"></i><i style="flex:${p};background:repeating-linear-gradient(45deg,${col}55,${col}55 5px,transparent 5px,transparent 10px);border:2px dashed ${col};border-radius:0 6px 6px 0;box-sizing:border-box"></i>`,m+'%');
+  return`<p style="margin:0 0 6px">Preço: <b>R$ ${nf(V)}</b> (100%). ${s.sg>0?'Aumento':'Desconto'} de <b>${p}%</b>.</p>${orig}${nw}
+  <p style="text-align:center;margin:10px 0 2px">100% ${s.sg>0?'+':'−'} ${p}% = <b>${m}%</b> = × ${nf(m/100)}</p>
+  <p style="text-align:center;margin:0">${nf(V)} · ${nf(m/100)} = <b class="pcbig" style="font-size:30px">R$ ${nf(N)}</b></p>`}
+ if(s.t==='q'){const[a,b]=s.sc[s.qi],d=Math.abs(b-a),up=b>a,r=d/a*100,W=Math.max(a,b),col=up?'#f59e0b':'#b91c1c';
+  const rowB=(lab,w,inner)=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:70px;font-size:14px;font-weight:800">${lab}</span><div style="flex:1"><div style="width:${w/W*100}%;display:flex;height:40px">${inner}</div></div></div>`;
+  return`<p style="margin:0 0 6px">O que mudou, em relação ao valor antigo?</p>
+  ${rowB('Antigo '+a,a,`<i style="flex:1;background:var(--pa);border-radius:6px"></i>`)}
+  ${rowB('Novo '+b,b,up?`<i style="flex:${a};background:var(--pa);border-radius:6px 0 0 6px"></i><i style="flex:${d};background:${col};border-radius:0 6px 6px 0"></i>`:`<i style="flex:${b};background:var(--pa);border-radius:6px 0 0 6px"></i><i style="flex:${d};background:repeating-linear-gradient(45deg,${col}55,${col}55 5px,transparent 5px,transparent 10px);border:2px dashed ${col};border-radius:0 6px 6px 0;box-sizing:border-box"></i>`)}
+  <p style="text-align:center;margin:10px 0 2px">Mudança: <b>${d}</b> (${up?'subiu':'caiu'}). Em relação ao antigo: ${d} ÷ ${a} = ${nf(d/a)}</p>
+  <p style="text-align:center;margin:0">${nf(d/a)} · 100 = <b class="pcbig" style="font-size:30px">${nf(r)}%</b> ${up?'de aumento':'de desconto'}</p>`}
+ const i=s.i/100,n=s.n,C=100,sim=k=>C*(1+i*k),com=k=>C*Math.pow(1+i,k),mx=com(n),H=130,bw=Math.min(22,Math.floor(260/(n+1)/2.4));
+ const cols=Array.from({length:n+1},(_,k)=>{const x=20+k*(280/(n+1)),hs=sim(k)/mx*H,hc=com(k)/mx*H;
+  return`<rect x="${x}" y="${150-hs}" width="${bw}" height="${hs}" rx="3" style="fill:var(--pa)"/><rect x="${x+bw+2}" y="${150-hc}" width="${bw}" height="${hc}" rx="3" style="fill:var(--ph)"/><text x="${x+bw}" y="166" text-anchor="middle" font-size="11" style="fill:var(--mut)">${k}</text>`}).join('');
+ return`<p style="margin:0 0 4px">Capital <b>R$ 100</b>, taxa <b>${s.i}%</b> ao período, <b>${n}</b> períodos.</p>
+ <svg viewBox="0 0 320 172" style="width:100%;height:auto;display:block" role="img" aria-label="Juros simples e compostos">${cols}</svg>
+ <div style="display:flex;gap:14px;justify-content:center;font-size:14px;font-weight:800"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--pa)"></i> Simples</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--ph)"></i> Composto</span></div>
+ <p style="text-align:center;margin:8px 0 2px">Simples: 100 · (1 + ${nf(i)} · ${n}) = <b>R$ ${nf(sim(n))}</b></p>
+ <p style="text-align:center;margin:0">Composto: 100 · ${nf(1+i)}<sup>${n}</sup> = <b>R$ ${nf(com(n))}</b></p>
+ <p class="mut" style="text-align:center;margin:6px 0 0">O composto cresce mais porque o juro de cada período também rende juro.</p>`}
+function ctrl(s){
+ const tabs=`<div class="pcr">${TABS.map(([k,l])=>chip('t:'+k,l,s.t===k)).join('')}</div>`;
+ let c='';
+ if(s.t==='g')c=chips('p',[1,5,10,20,25,50,75,100],s.p)+rng('p',0,100,1,s.p);
+ else if(s.t==='v')c=chips('pa',[5,10,20,25,50,75],s.pa)+rng('pa',5,100,5,s.pa);
+ else if(s.t==='a')c=`<div class="pcr">${chip('sg:1','Aumento',s.sg>0)}${chip('sg:-1','Desconto',s.sg<0)}</div>`+chips('pa',[5,10,20,25],Math.min(s.pa,25));
+ else if(s.t==='q')c=`<div class="pcr">${s.sc.map((x,k)=>chip('qi:'+k,x[0]+' → '+x[1],k===s.qi)).join('')}</div>`;
+ else c=chips('i',[5,10,20],s.i)+`<div class="pcr">${[1,2,3,4,5,6].map(k=>chip('n:'+k,k+(k>1?' períodos':' período'),k===s.n)).join('')}</div>`;
+ return tabs+`<div class="pcc">${c}</div>`}
+function render(root){if(!root._s)init(root);const s=root._s;root.innerHTML=ctrl(s)+`<div class="pcv" style="margin-top:12px">${view(s)}</div>`}
+function upd(root){const s=root._s;root.querySelectorAll('[data-pc]').forEach(b=>{const[k,v]=b.dataset.pc.split(':');const cur={t:s.t,p:s.p,pa:s.t==='a'?Math.min(s.pa,25):s.pa,sg:s.sg,qi:s.qi,i:s.i,n:s.n}[k];b.setAttribute('aria-pressed',String(cur)===v)});root.querySelector('.pcv').innerHTML=view(s)}
+if(!window.__pct){window.__pct=1;
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pc]');if(!b)return;const root=b.closest('[data-pcw]');if(!root||!root._s)return;const[k,v]=b.dataset.pc.split(':'),s=root._s;
+  if(k==='t'){s.t=v;if(v==='a'&&s.pa>25)s.pa=10;render(root);return}
+  s[k]=+v;if(k==='pa'&&s.t==='a'&&s.pa>25)s.pa=25;upd(root)});
+ document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-pcr]');if(!r)return;const root=r.closest('[data-pcw]');if(!root||!root._s)return;root._s[r.dataset.pcr]=+r.value;upd(root)})}
+const CSS=`<style>[data-pcw]{--pa:var(--ac,var(--green));--ph:var(--hl,var(--red))}.pcr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}:is(#app,#agro) .pcb{min-height:38px;padding:6px 10px;font-size:14px;border-radius:10px}:is(#app,#agro) .pcb[aria-pressed=true]{background:var(--pa);border-color:var(--pa);color:var(--on)}.pcbig{font-size:44px;line-height:1;color:var(--pa)}</style>`;
+window.pctHTML=(avoid)=>{const id='pcw'+Math.random().toString(36).slice(2,7);setTimeout(()=>{const r=document.getElementById(id);if(r&&!r._s)render(r)},0);return CSS+`<div id="${id}" data-pcw data-avoid="${String(avoid||'').replace(/"/g,'&quot;')}"></div>`};
+window.pctDlg=(avoid)=>{const d=document.createElement('dialog');d.innerHTML=`<div class="dh"><h3>👁️ Veja na figura</h3><button data-x>Fechar</button></div><div class="db"><p class="mut" style="margin:0">Mexa à vontade: os números daqui são só de exemplo.</p>${window.pctHTML(avoid)}</div>`;d.onclick=e=>{if(e.target===d||(e.target.hasAttribute&&e.target.hasAttribute('data-x'))){d.close();d.remove()}};(typeof R0!=='undefined'?R0:document.body).appendChild(d);d.showModal();const r=d.querySelector('[data-pcw]');if(r)render(r)};
+try{if(Array.isArray(CT)){const c=CT.find(x=>x.id==='ju');if(c){c.demo=()=>window.pctHTML('');c.demoT='👁️ Veja na figura'}}}catch(e){}
+})();
+
+const quadroJU=()=>{let a='';try{const s=steps()[D.run.i];a=((s.q||'')+' '+(s.s||'')).replace(/<[^>]+>/g,' ')}catch(e){}return`<dialog id="ag-dlg" aria-label="Porcentagem na figura"><div class="dh"><h2>👁️ Veja na figura</h2><button data-fx="0">Fechar</button></div><div class="db"><p class="mut">Mexa à vontade: os números daqui são só de exemplo.</p>${window.pctHTML(a)}</div></dialog>`};
 /* ---------- tabela de fórmulas, a um toque de qualquer exercício de geometria ---------- */
-function formulas(){const k0=CO(D.run&&D.run.rv?D.run.p:D.cur);if(k0==='nu'||k0==='iv')return quadro(k0);if(CBX.FOR[k0])return CBX.quadroCB(k0);if(CBM.FOR[k0])return CBM.quadroCB(k0);const F3=[['','Triângulo','Quadrado','Hexágono'],['r (apótema)','ℓ√3 ÷ 6','ℓ ÷ 2','ℓ√3 ÷ 2'],['R','ℓ√3 ÷ 3','ℓ√2 ÷ 2','ℓ'],['Altura ou diagonal maior','ℓ√3 ÷ 2','ℓ√2','2ℓ'],['Perímetro','3ℓ','4ℓ','6ℓ'],['Área','ℓ²√3 ÷ 4','ℓ²','3ℓ²√3 ÷ 2'],['Área do círculo de dentro','πℓ² ÷ 12','πℓ² ÷ 4','3πℓ² ÷ 4'],['Área do círculo de fora','πℓ² ÷ 3','πℓ² ÷ 2','πℓ²']],
+function formulas(){const k0=CO(D.run&&D.run.rv?D.run.p:D.cur);if(k0==='ju')return quadroJU();if(k0==='nu'||k0==='iv')return quadro(k0);if(CBX.FOR[k0])return CBX.quadroCB(k0);if(CBM.FOR[k0])return CBM.quadroCB(k0);const F3=[['','Triângulo','Quadrado','Hexágono'],['r (apótema)','ℓ√3 ÷ 6','ℓ ÷ 2','ℓ√3 ÷ 2'],['R','ℓ√3 ÷ 3','ℓ√2 ÷ 2','ℓ'],['Altura ou diagonal maior','ℓ√3 ÷ 2','ℓ√2','2ℓ'],['Perímetro','3ℓ','4ℓ','6ℓ'],['Área','ℓ²√3 ÷ 4','ℓ²','3ℓ²√3 ÷ 2'],['Área do círculo de dentro','πℓ² ÷ 12','πℓ² ÷ 4','3πℓ² ÷ 4'],['Área do círculo de fora','πℓ² ÷ 3','πℓ² ÷ 2','πℓ²']],
 G=[['Quadrado','área: ℓ²; diagonal: ℓ√2'],['Triângulo equilátero','área: ℓ²√3 ÷ 4; altura: ℓ√3 ÷ 2'],['Hexágono regular','área: 3ℓ²√3 ÷ 2'],['Retângulo','base × altura'],['Triângulo','base × altura ÷ 2'],['Paralelogramo','base × altura'],['Trapézio','(base maior + base menor) × altura ÷ 2'],['Losango','diagonal × diagonal ÷ 2'],['Círculo','área: π × raio²; volta: 2 × π × raio'],['Setor de ângulo a','área: a/360 × π × raio²'],['Arco de ângulo a','a/360 × 2 × π × raio']],
 ck=CO((D.run&&D.run.rv?D.run.p:D.cur)),ic=ck==='ic',tE=EK.sort((a,b)=>(b===ck)-(a===ck)).map(k=>`<h3>${FE[k][0]}</h3><p>${FE[k][1]}</p>${FE[k][2].map(ftb).join('')}`).join('')+(FE[ck]?'<p>Deixe π e as raízes na resposta. Só quando a questão pedir um número, use π = 3, √2 = 1,4 e √3 = 1,7.</p>':''),tI=`<h3>Triângulo equilátero, quadrado e hexágono regular</h3><div class="fg">${[3,4,6].map(n=>`<svg viewBox="70 10 260 285" role="img" aria-label="${NG[n]} com r e R">${reg({n,m:'both',th:'cuia',r:'r',R:'R',l:'ℓ'}).replace(/font-size="14"/g,'font-size="36"').replace(/stroke-width="4" paint-order/g,'stroke-width="9" paint-order')}</svg>`).join('')}</div><p><b>r</b>: raio do círculo de dentro (apótema), do centro ao meio do lado. <b>R</b>: raio do círculo de fora, do centro a um canto. <b>ℓ</b>: lado. Todas as fórmulas partem do lado.</p><div class="tg"><table class="ft">${F3.map((l,i)=>`<tr>${l.map((t,j)=>i===0||j===0?`<th>${t}</th>`:`<td>${t}</td>`).join('')}</tr>`).join('')}</table></div><p>Se você tem r ou R e quer o lado, troque o valor na fórmula e isole o ℓ. Deixe π e as raízes na resposta. Só quando a questão pedir um número, use π = 3, √2 = 1,4 e √3 = 1,7.</p>`,tB=`<h3>Áreas e setores</h3><table class="ft">${G.map(l=>`<tr><th>${l[0]}</th><td>${l[1]}</td></tr>`).join('')}</table>`;
 return`<dialog id="ag-dlg" aria-label="Tabela de fórmulas"><div class="dh"><h2>Fórmulas</h2><button data-fx="0">Fechar</button></div><div class="db">${FE[ck]?tE+tB+tI:ic?tI+tB:tB+tI}</div></dialog>`}
@@ -1932,7 +2005,7 @@ const cartoesN=()=>`<div class="scene" style="border-radius:16px;overflow:hidden
 const miniQ=(ca,cb,a,b)=>`<svg viewBox="0 0 120 30" role="img" aria-label="Bolinha ${ca?'fechada':'aberta'} e bolinha ${cb?'fechada':'aberta'}"><path d="M4 15H116" stroke="currentColor" stroke-width="2"/><path d="M${a==null?4:28} 15H${b==null?116:92}" stroke="#a23a22" stroke-width="6"/>${a==null?'':`<circle cx="28" cy="15" r="8" fill="${ca?'#a23a22':'#fff'}" stroke="#a23a22" stroke-width="3"/>`}${b==null?'':`<circle cx="92" cy="15" r="8" fill="${cb?'#a23a22':'#fff'}" stroke="#a23a22" stroke-width="3"/>`}</svg>`;
 const quadroI=()=>`<p><b>Bolinha fechada</b> (cheia): o número entra. <b>Bolinha aberta</b> (vazia): o número não entra.</p><table class="ft iv9"><tr><th>Desenho</th><th>Escrita</th><th>Sinal</th></tr>${[[1,1,2,8],[0,0,2,8],[1,0,2,8],[0,1,2,8]].map(([c,d,a,b])=>`<tr><td>${miniQ(c,d,a,b)}</td><td>${ivS(a,b,c,d,0)}${c&&d?'':'<br>'+ivS(a,b,c,d,1)}</td><td>${ivX(a,b,c,d)}</td></tr>`).join('')}<tr><td>${miniQ(1,0,2,null)}</td><td>${ivS(2,INF,1,0,0)}<br>${ivS(2,INF,1,0,1)}</td><td>x ≥ 2</td></tr><tr><td>${miniQ(0,0,null,8)}</td><td>${ivS(-INF,8,0,0,0)}<br>${ivS(-INF,8,0,0,1)}</td><td>x &lt; 8</td></tr></table><p>Quando a ponta não entra, há duas formas certas: colchete de costas ou parêntese. Cada livro usa uma.</p><h3>As palavras</h3><table class="ft">${[['pelo menos 2; 2 ou mais','fechada no 2, para a direita'],['mais de 2; acima de 2','aberta no 2, para a direita'],['no máximo 8; 8 ou menos','fechada no 8, para a esquerda'],['menos de 8; abaixo de 8','aberta no 8, para a esquerda']].map(l=>`<tr><th>${l[0]}</th><td>${l[1]}</td></tr>`).join('')}</table><h3>Juntar, cruzar e tirar</h3><table class="ft">${[['A ∪ B, união','o que está em pelo menos um'],['A ∩ B, interseção','o que está nos dois'],['A − B, diferença','o que está em A e não está em B']].map(l=>`<tr><th>${l[0]}</th><td>${l[1]}</td></tr>`).join('')}</table>`;
 const quadro=k=>`<dialog id="ag-dlg" aria-label="${k==='nu'?'Conjuntos numéricos':'Intervalos'}"><div class="dh"><h2>${k==='nu'?'Conjuntos':'Intervalos'}</h2><button data-fx="0">Fechar</button></div><div class="db">${k==='nu'?cartoesN():quadroI()}</div></dialog>`;
-const temQ=k=>GEO.includes(k)||k==='nu'||k==='iv'||!!CBX.FOR[k]||!!CBM.FOR[k],rotQ=k=>k==='nu'?'Conjuntos':k==='iv'?'Intervalos':'Fórmulas';
+const temQ=k=>GEO.includes(k)||k==='nu'||k==='iv'||k==='ju'||!!CBX.FOR[k]||!!CBM.FOR[k],rotQ=k=>k==='nu'?'Conjuntos':k==='iv'?'Intervalos':k==='ju'?'👁️ Figura':'Fórmulas';
 
 /* ====== 2º ano: análise combinatória, binômio de Newton e probabilidades ====== */
 const CBX=(()=>{
