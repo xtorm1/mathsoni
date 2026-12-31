@@ -126,6 +126,7 @@ if(D.rv!==5){D.run=null;D.held=null;if(D.rev&&!D.rev.end)delete D.rev;D.rv=5} /*
 const save=n=>{if(!n)D.up=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 /* nova pontuação (5 / 2 / 1): quem ainda está na antiga recomeça os troféus, mas mantém medalhas e sequência */
 const SV0=1798500000000;if((D.w0||0)<SV0){const{av,ach,dsq,trees}=D;D=Object.assign(zero(),eu(),{av,ach,dsq,trees:trees||[],w0:Date.now(),rs:1});save();setTimeout(()=>{if(D.rs&&D.id)logo()},1500)}
+D.st=D.st||{};
 /* ciclo de 14 dias igual ao do MathSoni: começou em 14/12/2026, 0h de Brasília */
 const cycle=()=>Math.floor((Date.now()-Date.UTC(2026,11,14,3))/(14*864e5));
 
@@ -2929,10 +2930,13 @@ ${bush(18,192,9)}${bush(40,190,7)}${bush(384,188,10)}${bush(-70,190,11)}${bush(-
 const top=(t)=>`<div class="top"><div><button data-go="${t==='c'?'home':t==='p'?'cont':'proj'}">Voltar</button><span>${t==='c'?temQ(CO(D.cur))?'':'Exercícios':PR[D.cur].nm}</span>${temQ(CO(D.cur))?`<button data-fx="1" style="margin-left:auto">${rotQ(CO(D.cur))}</button>`:''}<span ${temQ(CO(D.cur))?'style="margin-left:0"':''}>🏆 ${f(D.pts)}</span></div></div>`;
 const dcx=p=>ats(p).filter(k=>dn(p,k)).length,dct=k=>CT[k].reduce((t,p)=>t+dcx(p),0),tot=k=>CT[k].reduce((t,p)=>t+ats(p).length,0),nextEx=k=>CT[k].find(p=>dcx(p)&&dcx(p)<ats(p).length)||CT[k].find(p=>!dcx(p))||CT[k][0];
 const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const fmtD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?m[3]+'/'+m[2]:''};
+function tarefasAg(){let T=[];try{T=MSP&&MSP.tarefas?MSP.tarefas('agro')||[]:[]}catch(e){}const h=T.map(t=>{const p=P[1].concat(P[2],P[3]).find(x=>x[2]===t.cont);if(!p||!CT[t.cont])return'';const dn=((D.st[t.cont]||{}).l||[]).filter(x=>x>=t.ts).length,ok=dn>=t.n;return`<button class="deg ${ok?'ok':''}" data-c="${t.cont}"><i style="font-size:17px">${ok?'✅':'📌'}</i><span>Tarefa de casa: ${p[0]}</span><small>${Math.min(dn,t.n)} de ${t.n} atividades${t.due?' · até '+fmtD(t.due):''}</small></button>`}).join('');return h?`<div style="display:grid;gap:10px">${h}</div>`:''}
+window.addEventListener('online',()=>{try{logo()}catch(e){}});window.addEventListener('offline',()=>{try{if(view==='home')home()}catch(e){}});
 function home(){const s=D.serie,op=P[s].filter(p=>p[2]),soon=P[s].filter(p=>!p[2]),n=Object.keys(D.done).length;
 const fc=op.find(p=>dct(p[2])&&dct(p[2])<tot(p[2]))||op.find(p=>!dct(p[2]))||op[0],fe=nextEx(fc[2]),q=PR[fe];
 R.innerHTML=`<header class="hero">${HERO[s]()}<div><button data-sair class="vm">← MathSoni</button><h1>MathSoni Agro</h1><p>Matemática do campo para o ensino médio técnico</p></div></header>
-<section class="w cn">${cartaoP()}<p class="mut" style="margin-top:-8px">${n} de ${NP} atividades concluídas.</p>
+<section class="w cn">${cartaoP()}<p class="mut" style="margin-top:-8px">${n} de ${NP} atividades concluídas.</p>${navigator.onLine?'':'<div class="msg"><p>📴 Sem internet. Tudo fica salvo no aparelho e sobe sozinho quando a conexão voltar.</p></div>'}${tarefasAg()}
 <div class="tabs" role="group" aria-label="Série">${[1,2,3].map(i=>`<button data-s="${i}" aria-pressed="${i===s}">${i}º ano</button>`).join('')}</div>
 <div class="open"><h2>${q.tt}</h2><p><b>${fc[0]}.</b> ${q.sub}</p><button data-p="${fe}">${dcx(fe)?`Continuar (${dcx(fe)} de ${ats(fe).length} atividades)`:'Começar exercício'}</button></div>
 ${cartaoRev()}${neCt()}
@@ -3023,7 +3027,7 @@ if(s.h)r.sc.push(pts1(r.p,s,r));
 if(++r.i<S.length){Object.assign(r,{ne:0,tx:[],ans:null,txtErr:0,x:[],w:0,hint:0,msg:'',ok:0,txt:'',g:0,ln:0,pw:0,pm:null});save();run();scrollTo(0,0);return}
 fim(r,Math.round(15*r.sc.reduce((a,b)=>a+b,0)/r.sc.length))}
 function fim(r,q){const k=r.v.k,p=PR[r.p],des=k==='D',nv=!!DZ[r.p],id=r.p+'-'+k,c=cycle(),o=D.done[id],rep=o&&o.cyc===c,cb=rep?o.cb??o.best:0,g=!rep?q:nv?Math.max(0,q-cb):Math.ceil(q*.1);
-D.done[id]={best:Math.max(q,o?o.best:0),cb:Math.max(q,cb),cyc:c,n:(o?o.n:0)+1};if(o&&q>o.best)D.sup=(D.sup||0)+1;const ar=ganha(g,r.p);marca(r.p);D.run=null;const pz=premio(ar);save();logo();if(q>=8)MSP.rega();view='end';
+D.done[id]={best:Math.max(q,o?o.best:0),cb:Math.max(q,cb),cyc:c,n:(o?o.n:0)+1};{const st=D.st[r.p]=D.st[r.p]||{a:0,e:0,n:0,l:[]},sc=r.sc||[],ac=des?(r.w?0:1):sc.filter(x=>x>=1).length;st.a+=ac;st.e+=des?1-ac:Math.max(0,sc.length-ac);st.n++;st.l=[...(st.l||[]),Date.now()].slice(-12);st.t=Date.now()}if(o&&q>o.best)D.sup=(D.sup||0)+1;const ar=ganha(g,r.p);marca(r.p);D.run=null;const pz=premio(ar);save();logo();if(q>=8)MSP.rega();view='end';
 const nx={A:'B',B:'C',C:nv?'D':''}[k],say=des?r.aj?'Você abriu os passos, entendeu o caminho e depois resolveu outro sozinho. Volte daqui a alguns dias e tente sem abrir.':'Você decidiu as contas por conta própria. É isso que a prova e o trabalho pedem.':p.say(k,r),lg=des?null:r.log;
 R.innerHTML=top()+`<section class="w"><h2>${des?'Desafio resolvido':`Atividade ${k} concluída`}</h2><p class="big">+${g} ${g===1?'troféu':'troféus'}</p>${premioH(pz)}${rep?nv?`<p>${g?`Desta vez você fez ${q}, e antes, ${cb}. Você ganha a diferença.`:`Desta vez você fez ${q}. Seu melhor resultado continua sendo ${cb}, e ele já está contado.`}</p>`:`<p>Você já tinha concluído esta atividade neste ciclo, então vale 10% de ${q}.</p>`:''}<p>${say}</p>${resumo(lg)}<div class="row">${nx?`<button class="go" data-run="${nx}">${nx==='D'?'Ir para o desafio':`Ir para a atividade ${nx}`}</button>`:p.yard?'<button class="go" data-go="yard">Levar para o pátio</button>':`<button class="go" data-go="cont">Próximo exercício</button>`}<button data-go="proj">Ver o exercício</button></div></section>`;scrollTo(0,0)}
 let ym='',yv={};
@@ -3090,7 +3094,7 @@ const mais=(x,y,c)=>!x||y&&y[c]>x[c]?{...y}:{...x},cN=(n.cy||{}).k,yN=(n.ya||{})
 let gan=0;for(const k in v.done||{}){const o=v.done[k],m=r.done[k];if(!m){r.done[k]=o;const g=nn(o.best),z=serP(k.slice(0,-2));gan+=g;for(const[x,ok]of[[r.cy,r.cy.k===cN&&o.cyc===cN],[r.ya,r.ya.y===yN]])if(ok){x.t=nn(x.t)+g;x[z]=nn(x[z])+g;x.n=nn(x.n)+1}}else r.done[k]={best:Math.max(nn(m.best),nn(o.best)),cyc:Math.max(m.cyc,o.cyc),cb:m.cyc===o.cyc?Math.max(nn(m.cb),nn(o.cb)):m.cyc>o.cyc?m.cb:o.cb,n:Math.max(nn(m.n),nn(o.n))}}
 for(const k in v.ck||{})if(!r.ck[k]||nn(v.ck[k][0])>nn(r.ck[k][0]))r.ck[k]=v.ck[k];
 r.pts=Math.max(nn(n.pts)+gan,nn(v.pts));for(const[x,y,c]of[[r.cy,v.cy,'k'],[r.ya,v.ya,'y']])if(y&&y[c]===x[c]&&nn(y.t)>x.t)Object.assign(x,y);if(r.cy.t)r.ck[r.cy.k]=[r.cy.t,r.cy.n];for(const k of['sup','neu','rvn','rvp'])r[k]=Math.max(nn(n[k]),nn(v[k]));if(nn(v.dsq?.b)>nn(n.dsq?.b))r.dsq={...(n.dsq||v.dsq),b:v.dsq.b};
-if((v.trees||[]).length>(n.trees||[]).length)r.trees=v.trees;return r}
+if((v.trees||[]).length>(n.trees||[]).length)r.trees=v.trees;{r.st={...(v.st||{})};const w=z=>nn(z&&z.n)*1e6+nn(z&&z.a)+nn(z&&z.e);for(const k in n.st||{}){const x=n.st[k],y=r.st[k];r.st[k]=!y||w(x)>=w(y)?x:y}}return r}
 async function puxa(){const B=MSP.db();if(!B)return false;try{const s=await tm(B.doc('agrop/'+D.id).get(),6000);let o=null;if(s&&s.exists)try{o=JSON.parse(s.data().d)}catch(e){}
 if(o&&(o.up||0)!==empU){const r=D.run,h=D.held,q=junta(D,o);D=Object.assign(zero(),q,eu());if((q.up||0)===(o.up||0)&&q.pts===o.pts)empU=o.up||0;else D.up=Date.now();if(r){D.run=r;D.held=h}if(D.rv!==5){D.run=null;D.held=null;D.rv=5}}puxou=1;roda();save(1);return true}catch(e){return false}}
 const resumoP=()=>{roda();const c=cycle(),ck={};for(let k=Math.max(0,c-6);k<=c;k++)if((D.ck||{})[k])ck[k]=D.ck[k];const dv=Object.entries(D.ne||{}).filter(([,x])=>!x.a).map(([k])=>CN(CO(k.split('-')[0])));
@@ -3222,7 +3226,7 @@ if('rel'in d){L9e=0;L9t=0;return VW[view]()}
 if(d.tt){tuS=d.tt;return turma()}
 if(d.av){R.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
 if(d.rk||d.rs||d.rt!=null){if(d.rk)rkV=d.rk;if(d.rs)rkS=+d.rs;if(d.rt!=null)rkT=d.rt;const y=scrollY;rank();scrollTo(0,d.rk?0:y);return}
-if(d.c){D.cur=CT[d.c][0];save();return go('cont')}
+if(d.c){D.cur=CT[d.c][0];for(const s of[1,2,3])if(P[s].some(p=>p[2]===d.c))D.serie=s;save();return go('cont')}
 if(d.p){D.cur=d.p;save();return go('proj')}
 if(d.s){D.serie=+d.s;save();const y=scrollY;home();scrollTo(0,y);$(`[data-s="${d.s}"]`).focus({preventScroll:true});return}
 if(d.wipe){ask=+d.wipe===1;if(d.wipe==='2'){const{av}=D;D=Object.assign(zero(),eu(),{av,w0:Date.now()});roda();save();manda()}return home()}
