@@ -2802,7 +2802,8 @@ const A='var(--ac)',B='#f59e0b',G='#2ea043',R='#d9473f';
 const chip=(k,v,txt,on)=>`<button type="button" class="mfc" data-mf="${k}:${v}" aria-pressed="${on}">${txt}</button>`;
 const chips=(k,arr,cur,suf='')=>`<div class="mfr">${arr.map(x=>chip(k,x,x+suf,x===cur)).join('')}</div>`;
 const pre=(k,labels,cur)=>`<div class="mfr">${labels.map((l,i)=>chip(k,i,l,i===cur)).join('')}</div>`;
-const rng=(k,min,max,step,v)=>`<input type="range" class="mfi" data-mfr="${k}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${k}">`;
+const bubSet=(r)=>{const b=r.parentNode&&r.parentNode.querySelector('.pcbub');if(!b)return;const mn=+r.min,mx=+r.max;b.style.left='calc(10px + (100% - 20px) * '+(mx===mn?0:(+r.value-mn)/(mx-mn))+')';b.textContent=(r.dataset.suf==='/'?r.value+'/'+r.max:r.value+'%')};
+const rng=(k,min,max,step,v,suf)=>`<div class="pcsl" style="position:relative;padding-top:20px"><span class="pcbub" style="position:absolute;top:0;left:calc(10px + (100% - 20px) * ${max===min?0:(v-min)/(max-min)});transform:translateX(-50%);font-size:12px;font-weight:800;opacity:.75;pointer-events:none;white-space:nowrap">${suf==='/'?v+'/'+max:v+'%'}</span><input type="range" class="mfi" data-mfr="${k}" data-suf="${suf||'%'}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${k}"></div>`;
 const P=(h)=>`<p style="text-align:center;margin:8px 0 0">${h}</p>`,Pm=(h)=>`<p class="mfm">${h}</p>`;
 const big=h=>`<b class="mfbig">${h}</b>`;
 const bar=(parts,fill,col,fill2,col2)=>`<div class="mfbar">${Array.from({length:parts},(_,i)=>`<i style="flex:1;background:${i<fill?col:(fill2&&i<fill+fill2?col2:'var(--card)')};${i?'border-left:1px solid var(--fg)':''}"></i>`).join('')}</div>`;
@@ -2841,7 +2842,7 @@ const pizza=(d,n)=>{const cx=100,cy=100,r=90;let o='';for(let i=0;i<d;i++){const
 const sf=(a,b)=>{const g=gcd(a,b);return g>1?`${a/g}/${b/g}`:''};
 T.fr={ti:'Frações',tabs:[['p','Partes'],['e','Equivalentes'],['s','Somar'],['x','Multiplicar']],
 init:()=>({t:'p',d:4,n:3,be:0,m:2,si:2,mi:0}),
-ctrl(s){if(s.t==='p')return`<div class="mfl">Partes da pizza (denominador)</div>`+chips('d',[2,3,4,5,6,8,10,12],s.d)+`<div class="mfl">Partes que você pegou (numerador) · toque nas fatias</div>`+rng('n',0,s.d,1,s.n);
+ctrl(s){if(s.t==='p')return`<div class="mfl">Partes da pizza (denominador)</div>`+chips('d',[2,3,4,5,6,8,10,12],s.d)+`<div class="mfl">Partes que você pegou (numerador) · toque nas fatias</div>`+rng('n',0,s.d,1,s.n,'/');
  if(s.t==='e'){const mx=Math.max(1,Math.min(4,Math.floor(24/BE[s.be][1])));return pre('be',BE.map(x=>x[0]+'/'+x[1]),s.be)+`<div class="mfl">Multiplicar em cima e embaixo por</div>`+chips('m',[1,2,3,4].filter(x=>x<=mx),Math.min(s.m,mx),'')}
  if(s.t==='s')return pre('si',SP.map(x=>x[0]+'/'+x[1]+' + '+x[2]+'/'+x[3]),s.si);
  return pre('mi',MP.map(x=>x[0]+'/'+x[1]+' × '+x[2]+'/'+x[3]),s.mi)},
@@ -2905,14 +2906,14 @@ function upd(root){const s=root._s,T0=T[root._k];const cn=root.querySelectorAll(
 if(!window.__mf){window.__mf=1;
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mf]');if(!b)return;const root=b.closest('[data-mfw]');if(!root||!root._s)return;const[k,v]=b.dataset.mf.split(':'),s=root._s;
   if(k==='t'){s.t=v;if(root._k==='pc'&&v==='a'&&s.pa>25)s.pa=10;render(root);return}
-  if(k==='n'&&root._k==='fr'){s.n=s.n===+v?+v-1:+v;upd(root);root.querySelector('[data-mfr="n"]').value=s.n;return}
+  if(k==='n'&&root._k==='fr'){s.n=s.n===+v?+v-1:+v;upd(root);{const r=root.querySelector('[data-mfr="n"]');r.value=s.n;bubSet(r)}return}
   s[k]=+v;
   if(root._k==='fr'&&k==='d'){if(s.n>s.d)s.n=s.d;render(root);return}
   if(root._k==='fr'&&k==='be'){render(root);return}
   if(root._k==='pc'&&k==='pa'&&s.t==='a'&&s.pa>25)s.pa=25;
   if(root._k==='pc'&&k==='sg'){render(root);return}
   upd(root)});
- document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-mfr]');if(!r)return;const root=r.closest('[data-mfw]');if(!root||!root._s)return;root._s[r.dataset.mfr]=+r.value;upd(root)})}
+ document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-mfr]');if(!r)return;const root=r.closest('[data-mfw]');if(!root||!root._s)return;root._s[r.dataset.mfr]=+r.value;bubSet(r);upd(root)})}
 const KEY={8:'pc',11:'fr',12:'md',13:'rz'};
 window.MF={html(k){return''},
  open(x){const k=KEY[x]||x;if(!T[k])return;let d=document.getElementById('mfd');if(d)d.remove();d=document.createElement('dialog');d.id='mfd';

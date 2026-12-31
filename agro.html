@@ -1112,7 +1112,9 @@ function init(root){const av=nums(root.dataset.avoid);const vs=VS.filter(v=>!av.
  root._s={t:'g',p:25,V:(vs.length?vs:VS)[Math.floor(Math.random()*(vs.length||VS.length))],sg:1,pa:10,qi:0,sc:sc.length>2?sc:SC,i:10,n:4}}
 const chip=(a,txt,on)=>`<button type="button" data-pc="${a}" aria-pressed="${on}" class="pcb">${txt}</button>`;
 const chips=(k,arr,cur,suf='%')=>`<div class="pcr">${arr.map(x=>chip(k+':'+x,x+suf,x===cur)).join('')}</div>`;
-const rng=(k,min,max,step,v)=>`<input type="range" data-pcr="${k}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${k}" style="width:100%;accent-color:var(--pa)">`;
+const bubF=(r)=>{const mn=+r.min,mx=+r.max,v=+r.value;return mn===mx?0:(v-mn)/(mx-mn)};
+const bubSet=(r)=>{const b=r.parentNode&&r.parentNode.querySelector('.pcbub');if(!b)return;b.style.left='calc(10px + (100% - 20px) * '+bubF(r)+')';b.textContent=(r.dataset.suf==='/'?r.value+'/'+r.max:r.value+'%')};
+const rng=(k,min,max,step,v)=>`<div class="pcsl" style="position:relative;padding-top:20px"><span class="pcbub" style="position:absolute;top:0;left:calc(10px + (100% - 20px) * ${(v-min)/(max-min)});transform:translateX(-50%);font-size:12px;font-weight:800;opacity:.75;pointer-events:none;white-space:nowrap">${v}%</span><input type="range" data-pcr="${k}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${k}" style="width:100%;accent-color:var(--pa)"></div>`;
 function view(s){
  if(s.t==='g'){const p=s.p,g=gcd(p,100),fr=p===0?'0':(100/g===1?'1':`${p/g}/${100/g}`);
   const cells=Array.from({length:100},(_,i)=>`<i style="aspect-ratio:1;border-radius:3px;background:${i<p?'var(--pa)':'var(--soft)'};border:1px solid ${i<p?'var(--pa)':'var(--line)'}"></i>`).join('');
@@ -1166,7 +1168,7 @@ if(!window.__pct){window.__pct=1;
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pc]');if(!b)return;const root=b.closest('[data-pcw]');if(!root||!root._s)return;const[k,v]=b.dataset.pc.split(':'),s=root._s;
   if(k==='t'){s.t=v;if(v==='a'&&s.pa>25)s.pa=10;render(root);return}
   s[k]=+v;if(k==='pa'&&s.t==='a'&&s.pa>25)s.pa=25;upd(root)});
- document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-pcr]');if(!r)return;const root=r.closest('[data-pcw]');if(!root||!root._s)return;root._s[r.dataset.pcr]=+r.value;upd(root)})}
+ document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-pcr]');if(!r)return;const root=r.closest('[data-pcw]');if(!root||!root._s)return;root._s[r.dataset.pcr]=+r.value;bubSet(r);upd(root)})}
 const CSS=`<style>[data-pcw]{--pa:var(--ac,var(--green));--ph:var(--hl,var(--red))}.pcr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}:is(#app,#agro) .pcb{min-height:38px;padding:6px 10px;font-size:14px;border-radius:10px}:is(#app,#agro) .pcb[aria-pressed=true]{background:var(--pa);border-color:var(--pa);color:var(--on)}.pcbig{font-size:44px;line-height:1;color:var(--pa)}</style>`;
 window.pctHTML=(avoid)=>{const id='pcw'+Math.random().toString(36).slice(2,7);setTimeout(()=>{const r=document.getElementById(id);if(r&&!r._s)render(r)},0);return CSS+`<div id="${id}" data-pcw data-avoid="${String(avoid||'').replace(/"/g,'&quot;')}"></div>`};
 window.pctDlg=(avoid)=>{const d=document.createElement('dialog');d.innerHTML=`<div class="dh"><h3>👁️ Veja na figura</h3><button data-x>Fechar</button></div><div class="db"><p class="mut" style="margin:0">Mexa à vontade: os números daqui são só de exemplo.</p>${window.pctHTML(avoid)}</div>`;d.onclick=e=>{if(e.target===d||(e.target.hasAttribute&&e.target.hasAttribute('data-x'))){d.close();d.remove()}};(typeof R0!=='undefined'?R0:document.body).appendChild(d);d.showModal();const r=d.querySelector('[data-pcw]');if(r)render(r)};
